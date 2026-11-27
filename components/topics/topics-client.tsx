@@ -419,6 +419,18 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
     }
   }
 
+  function selectAllConfirmed() {
+    const missing = topics.length - stats.selected;
+    const message =
+      stats.selected === 0
+        ? `Vas a llevar los ${topics.length} temas. Luego puedes dejar cualquiera tocando su bola. ¿Seguimos?`
+        : `Vas a llevar también los ${missing} temas que no llevas. Luego puedes dejar cualquiera tocando su bola. ¿Seguimos?`;
+
+    if (window.confirm(message)) {
+      void selectAll(true);
+    }
+  }
+
   function selectNone() {
     if (
       window.confirm(
@@ -432,7 +444,20 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
   const { burst, fire } = useConfetti();
   const [celebratedId, setCelebratedId] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [filter, setFilter] = useState<TopicFilter>("all");
+  // Once there are chosen topics the list shows only those: the rest are a
+  // tap away, under "No los llevo".
+  const [chosenFilter, setFilter] = useState<TopicFilter>(() =>
+    initialTopics.some((topic) => topic.isSelected) ? "selected" : "all",
+  );
+  const filter: TopicFilter =
+    chosenFilter === "selected" && stats.selected === 0 ? "all" : chosenFilter;
+  // The bombo has two modes: choosing (every ball, a tap takes it or leaves
+  // it) and yours (only your balls, a tap opens the topic).
+  const [picking, setPicking] = useState(() =>
+    initialTopics.every((topic) => !topic.isSelected),
+  );
+  const isPicking = picking || stats.selected === 0;
+  const bomboTopics = isPicking ? topics : topics.filter((topic) => topic.isSelected);
 
   const filterCounts = useMemo(() => {
     const counts: Record<TopicFilter, number> = {
@@ -441,12 +466,14 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
       started: 0,
       studied: 0,
       mastered: 0,
+      unselected: 0,
     };
 
     topics.forEach((topic) => {
       const state = getTopicBallState(topic);
 
       if (topic.isSelected) counts.selected += 1;
+      else counts.unselected += 1;
       if (state === "started") counts.started += 1;
       if (state === "studied") counts.studied += 1;
       if (state === "mastered") counts.mastered += 1;
@@ -477,9 +504,31 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
     void updateTopic(topic.baseTopicId, patch);
   }
 
+  function toggleFromBombo(topic: TopicItem) {
+    const hasProgress =
+      topic.summaryDone ||
+      topic.studiedDone ||
+      topic.reviewCount > 0 ||
+      topic.simulationCount > 0 ||
+      topic.personalNotes.trim() !== "";
+    const name = topic.topicNumber === null ? "este tema" : `el tema ${topic.topicNumber}`;
+
+    if (
+      topic.isSelected &&
+      hasProgress &&
+      !window.confirm(
+        `Vas a dejar de llevar ${name}. Lo que tengas apuntado (resumen, repasos, notas) no se borra. ¿Seguimos?`,
+      )
+    ) {
+      return;
+    }
+
+    changeTopic(topic, { isSelected: !topic.isSelected });
+  }
+
   function openFromBombo(topic: TopicItem) {
     if (!matchesFilter(topic, filter)) {
-      setFilter("all");
+      setFilter(topic.isSelected ? "selected" : "all");
     }
 
     setOpenId(topic.baseTopicId);
@@ -534,14 +583,14 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
               {stats.selected === 0
-                ? "Llévalos todos de un toque, o pulsa una bola del bombo y marca «Lo llevo». No hace falta llevarlos todos."
+                ? "Toca las bolas del bombo para elegirlos uno a uno, o llévalos todos de un toque. No hace falta llevarlos todos."
                 : "Cada bola cambia de color según lo preparado que tengas el tema."}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {stats.selected < topics.length ? (
                 <Button
                   disabled={bulkSaving}
-                  onClick={() => void selectAll(true)}
+                  onClick={selectAllConfirmed}
                   variant={stats.selected === 0 ? "primary" : "secondary"}
                 >
                   {stats.selected === 0 ? "Llevar todos" : "Llevar todos los demás"}
@@ -604,20 +653,58 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
       ) : null}
 
       <Card>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-extrabold text-slate-950">El bombo</h2>
-          <p className="text-sm text-slate-500">Pulsa una bola para abrir su tema</p>
+          {stats.selected > 0 ? (
+            <div
+              aria-label="Qué hace tocar una bola"
+              className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1"
+              role="group"
+            >
+              {[
+                { value: true, label: "Elegir temas" },
+                { value: false, label: "Mis temas" },
+              ].map((option) => (
+                <button
+                  aria-pressed={isPicking === option.value}
+                  className={[
+                    "h-10 rounded-lg px-3 text-sm font-bold transition-all",
+                    isPicking === option.value
+                      ? "bg-white text-violet-700 shadow-[0_2px_0_var(--color-slate-300)]"
+                      : "text-slate-500 hover:text-slate-800",
+                  ].join(" ")}
+                  key={option.label}
+                  onClick={() => setPicking(option.value)}
+                  type="button"
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
+        <p className="mt-2 text-sm text-slate-500">
+          {isPicking
+            ? "Toca una bola para llevar ese tema; vuelve a tocarla para dejarlo."
+            : `Tus ${stats.selected} temas. Toca una bola para abrir el tema.`}
+        </p>
         <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] justify-items-center gap-2">
-          {topics.map((topic, index) => {
+          {bomboTopics.map((topic, index) => {
             const state = getTopicBallState(topic);
+            const action = isPicking
+              ? topic.isSelected
+                ? "toca para dejarlo"
+                : "toca para llevarlo"
+              : "toca para abrirlo";
 
             return (
               <button
-                aria-label={`${getTopicLabel(topic)}: ${ballStateLabels[state]}`}
-                className="animate-drop rounded-full transition-transform hover:-translate-y-0.5 active:scale-90"
+                aria-label={`${getTopicLabel(topic)}: ${ballStateLabels[state]}, ${action}`}
+                aria-pressed={isPicking ? topic.isSelected : undefined}
+                className="animate-drop rounded-full transition-transform hover:-translate-y-0.5 active:scale-90 disabled:opacity-60"
+                disabled={isPicking && (bulkSaving || savingIds.has(topic.baseTopicId))}
                 key={topic.baseTopicId}
-                onClick={() => openFromBombo(topic)}
+                onClick={() => (isPicking ? toggleFromBombo(topic) : openFromBombo(topic))}
                 style={{ animationDelay: `${Math.min(index * 12, 900)}ms` }}
                 type="button"
               >
@@ -873,14 +960,15 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
   );
 }
 
-type TopicFilter = "all" | "selected" | "started" | "studied" | "mastered";
+type TopicFilter = "all" | "selected" | "started" | "studied" | "mastered" | "unselected";
 
 const filterOptions: Array<{ value: TopicFilter; label: string }> = [
-  { value: "all", label: "Todos" },
-  { value: "selected", label: "Elegidos" },
+  { value: "selected", label: "Los míos" },
   { value: "started", label: "En marcha" },
   { value: "studied", label: "Estudiados" },
   { value: "mastered", label: "Dominados" },
+  { value: "unselected", label: "No los llevo" },
+  { value: "all", label: "Todos" },
 ];
 
 const legendStates: BallState[] = [
@@ -905,6 +993,7 @@ const ballChipTone: Record<
 function matchesFilter(topic: TopicItem, filter: TopicFilter) {
   if (filter === "all") return true;
   if (filter === "selected") return topic.isSelected;
+  if (filter === "unselected") return !topic.isSelected;
 
   return getTopicBallState(topic) === filter;
 }

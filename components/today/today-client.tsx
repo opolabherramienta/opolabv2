@@ -5,7 +5,8 @@ import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ConfettiBurst, useConfetti } from "@/components/ui/Confetti";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Chip, ProgressRing } from "@/components/ui/Progress";
+import { fieldClasses } from "@/components/ui/Input";
+import { Chip, ProgressBar, ProgressRing } from "@/components/ui/Progress";
 import { getCompletionXp, summarizeGame } from "@/lib/study/gamification";
 import { syncSessionProgress } from "@/lib/study/progress-sync";
 import {
@@ -15,7 +16,12 @@ import {
   sessionKindLabels,
   type SessionKind,
 } from "@/lib/study/sessions";
-import { buildTodayView, formatMinutes, type TodaySession } from "@/lib/study/today";
+import {
+  buildTodayView,
+  buildWeekProgress,
+  formatMinutes,
+  type TodaySession,
+} from "@/lib/study/today";
 import { createClient } from "@/lib/supabase/client";
 
 type TodayClientProps = {
@@ -63,10 +69,25 @@ type RowProps = {
   note?: string;
   moveLabel?: string;
   onMove?: () => void;
+  /** "Mover a": any day from today on. */
+  minMoveKey?: string;
+  onMoveTo?: (dateKey: string) => void;
   onToggle: () => void;
 };
 
-function SessionRow({ busy, moveLabel, note, onMove, onToggle, session, xpOnComplete }: RowProps) {
+function SessionRow({
+  busy,
+  minMoveKey,
+  moveLabel,
+  note,
+  onMove,
+  onMoveTo,
+  onToggle,
+  session,
+  xpOnComplete,
+}: RowProps) {
+  const [pickingDay, setPickingDay] = useState(false);
+  const [moveKey, setMoveKey] = useState("");
   const { burst, fire } = useConfetti();
   const [xpPop, setXpPop] = useState<{ id: number; xp: number } | null>(null);
   const xpTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -161,18 +182,61 @@ function SessionRow({ busy, moveLabel, note, onMove, onToggle, session, xpOnComp
         </p>
       ) : null}
 
-      {onMove && moveLabel && !isCompleted ? (
-        <div className="mt-2 flex justify-end">
-          <button
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-violet-700 transition-colors hover:bg-violet-50 disabled:opacity-50"
-            disabled={busy}
-            onClick={onMove}
-            type="button"
-          >
-            <Icon name="calendar" size={17} />
-            {moveLabel}
-          </button>
+      {!isCompleted && ((onMove && moveLabel) || onMoveTo) ? (
+        <div className="mt-2 flex flex-wrap justify-end gap-1">
+          {onMove && moveLabel ? (
+            <button
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-violet-700 transition-colors hover:bg-violet-50 disabled:opacity-50"
+              disabled={busy}
+              onClick={onMove}
+              type="button"
+            >
+              <Icon name="calendar" size={17} />
+              {moveLabel}
+            </button>
+          ) : null}
+          {onMoveTo ? (
+            <button
+              aria-expanded={pickingDay}
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-violet-700 transition-colors hover:bg-violet-50 disabled:opacity-50"
+              disabled={busy}
+              onClick={() => setPickingDay((open) => !open)}
+              type="button"
+            >
+              <Icon name="chevron-right" size={17} />
+              Mover a…
+            </button>
+          ) : null}
         </div>
+      ) : null}
+
+      {onMoveTo && pickingDay && !isCompleted ? (
+        <form
+          className="mt-2 flex flex-wrap items-end justify-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!moveKey) return;
+            onMoveTo(moveKey);
+            setPickingDay(false);
+            setMoveKey("");
+          }}
+        >
+          <label className="grid min-w-0 gap-1 text-sm font-semibold text-slate-700">
+            Qué día
+            <input
+              autoFocus
+              className={`${fieldClasses} min-w-0`}
+              min={minMoveKey}
+              onChange={(event) => setMoveKey(event.target.value)}
+              required
+              type="date"
+              value={moveKey}
+            />
+          </label>
+          <Button disabled={busy || !moveKey} type="submit">
+            Mover
+          </Button>
+        </form>
       ) : null}
     </li>
   );
@@ -192,6 +256,7 @@ export function TodayClient({
   const [showAllOverdue, setShowAllOverdue] = useState(false);
 
   const view = useMemo(() => buildTodayView(sessions, todayKey), [sessions, todayKey]);
+  const week = useMemo(() => buildWeekProgress(sessions, todayKey), [sessions, todayKey]);
   const game = useMemo(
     () =>
       summarizeGame(
@@ -328,6 +393,15 @@ export function TodayClient({
             {headline}
           </h1>
           <p className="mt-1.5 text-base font-medium text-slate-600">{detail}</p>
+          {week.total > 0 ? (
+            <ProgressBar
+              className="mt-3 max-w-sm"
+              detail={`${week.done} de ${week.total} · ${week.percent} %`}
+              label="Esta semana"
+              tone="boli"
+              value={week.percent}
+            />
+          ) : null}
         </div>
         <div
           className={[
@@ -373,6 +447,8 @@ export function TodayClient({
               key={session.id}
               moveLabel="Dejar para mañana"
               onMove={() => move(session, tomorrowKey)}
+              minMoveKey={todayKey}
+              onMoveTo={(dateKey) => move(session, dateKey)}
               onToggle={() => toggle(session)}
               session={session}
               xpOnComplete={() => getCompletionXp(sessions, session)}
@@ -431,6 +507,8 @@ export function TodayClient({
                 moveLabel="Hacerla hoy"
                 note={`Era del ${formatDay(session.taskDate).toLowerCase()}`}
                 onMove={() => move(session, todayKey)}
+                minMoveKey={todayKey}
+                onMoveTo={(dateKey) => move(session, dateKey)}
                 onToggle={() => toggle(session)}
                 session={session}
                 xpOnComplete={() => getCompletionXp(sessions, session)}

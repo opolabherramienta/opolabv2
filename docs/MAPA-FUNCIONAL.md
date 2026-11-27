@@ -1,7 +1,8 @@
 # OpoLab: qué hace la app, pantalla a pantalla
 
 Auditoría funcional en lenguaje llano, para Silvia y para cualquiera que no
-programe. Hecha leyendo el código el 24 de noviembre de 2026. Si algo de
+programe. Hecha leyendo el código el 24 de noviembre de 2026 y corregida
+el 27 con lo arreglado el día 26. Si algo de
 aquí no coincide con lo que ves en la app, manda la app: díselo a Claude con
 `/silvia` y lo corregimos.
 
@@ -42,7 +43,8 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 
 Obligatorio antes de usar la app. Pide 9 cosas de golpe:
 - Etapa educativa, especialidad, comunidad autónoma.
-- Fecha del examen (**obligatoria**; ⚠️ muchos opositores no la saben aún).
+- Fecha del examen (opcional desde el 26 de noviembre; no admite fechas
+  pasadas).
 - Horas por semana (12 por defecto) y días de la semana que estudias.
 - Minutos por tema (60) y por práctico (90).
 - Objetivo principal (primera vuelta, repasar, prácticos, simulacros,
@@ -72,14 +74,14 @@ Resumen de cómo vas. Casi todo es para mirar.
   comunidad.
 - ✅ Esta semana: sesiones hechas de las previstas (de lunes a domingo).
 - ✅ Racha y nivel con su experiencia (ver "Racha, experiencia y niveles").
-- ✅ Tu bombo: todas las bolas coloreadas según cómo las llevas. ❌ No se
-  pueden pulsar aquí (sí en Temas).
+- ✅ Tu bombo: todas las bolas coloreadas según cómo las llevas. Tocar una
+  la elige o la quita (si ya tiene trabajo, pregunta antes).
 - ✅ Lo siguiente: las 5 próximas sesiones.
 - ✅ Botón "Crear mi plan" si aún no hay plan.
 - ⚠️ Al crear el plan desaparece la tarjeta con el resumen (y con ella el
   aviso de "no te da tiempo").
-- ❌ Primeros pasos guiados: si alguien pulsa "Crear mi plan" sin elegir
-  temas, sale un error.
+- ✅ Primeros pasos guiados el primer día (elegir temas y luego crear el
+  plan).
 
 ## El plan automático: cómo decide
 
@@ -103,8 +105,10 @@ Se crea desde Inicio o Calendario y se recalcula desde Calendario.
   ya estudiado. Texto: "escribe o canta el tema completo con el tiempo del
   examen, sin apuntes".
 - Planifica como mucho 40 semanas.
-- Si no da tiempo, avisa: "Harían falta unas X horas a la semana, o llevar
-  menos temas".
+- Con poco tiempo, el práctico y el simulacro siguen entrando si caben en
+  las horas de la semana; los temas nuevos se reparten lo que queda. No hay
+  aviso de "no te da tiempo"; si un tema no cabe, se dice que no cabe
+  todavía.
 - Recalcular sustituye las sesiones automáticas pendientes; respeta las que
   pusiste a mano y las hechas.
 
@@ -122,13 +126,14 @@ Fallos conocidos del plan (en arreglo, ver ESTADO.md):
 
 Lo que toca hoy, lo atrasado y un vistazo a mañana.
 - ✅ Marcar cada sesión como hecha (confeti y "+XP") o desmarcarla.
-- ✅ "Dejar para mañana".
+- ✅ "Dejar para mañana" y "Mover a…" (eliges el día, de hoy en adelante).
+- ✅ Barra "Esta semana": sesiones hechas de las de lunes a domingo, en %.
 - ✅ "Se te ha quedado atrás": lo pendiente de días pasados, con "Hacerla
   hoy".
 - ✅ Al completar: un tema nuevo pasa a "estudiado", un repaso o simulacro
   suma uno al tema, un práctico suma un intento.
-- ❌ Crear, editar o borrar sesiones (eso en Calendario), moverlas a otro
-  día que no sea mañana, ver el tema, cronómetro.
+- ❌ Crear, editar o borrar sesiones (eso en Calendario), ver el tema,
+  cronómetro.
 
 ## Temas
 
@@ -136,14 +141,16 @@ Elegir qué temas llevas y apuntar cómo los tienes.
 - ✅ El bombo con todas las bolas (75 en Biología y Geología). Colores: gris
   sin elegir, blanco elegido, amarillo en marcha, azul estudiado, verde
   dominado.
-- ✅ Filtros: todos, elegidos, en marcha, estudiados, dominados.
+- ✅ El bombo tiene dos modos: "Elegir temas" (todas las bolas; tocar una
+  la elige o la quita) y "Mis temas" (solo las tuyas; tocar abre el tema).
+- ✅ Filtros: los míos (el de entrada si ya has elegido), en marcha,
+  estudiados, dominados, no los llevo y todos.
 - ✅ En cada tema: "Lo llevo", "Resumen hecho", "Estudiado", contadores de
   repasos y simulacros, cuánto lo dominas (bajo, medio, alto), prioridad y
   notas libres. Se guarda solo.
-- ⚠️ **Elegir es de uno en uno**: 75 temas son unos 150 toques. ❌ No hay
-  "llevar todos".
-- ⚠️ **Marcar "Estudiado" aquí no cuenta en el plan**: no da experiencia ni
-  racha ni programa los repasos.
+- ✅ "Llevar todos" y "No llevar ninguno", los dos con confirmación.
+- ✅ Marcar "Estudiado" aquí cuenta: da experiencia y racha y programa los
+  repasos.
 - ❌ Buscador, añadir un tema propio, adjuntar archivos.
 
 ## Prácticos
@@ -165,7 +172,9 @@ El mes entero con tus sesiones.
   tipo, estado, notas) o borrarlas.
 - ✅ Añadir una sesión a mano (qué vas a hacer, tipo, día, notas).
 - ✅ Crear o recalcular el plan.
-- ⚠️ Borrar no pide confirmación.
+- ⚠️ Borrar una sesión suelta no pide confirmación.
+- ✅ "Borrar varias sesiones": esta semana, este mes o todo el plan
+  automático, con confirmación. Solo lo pendiente; lo hecho se queda.
 - ⚠️ Repasos y simulacros salen como "Tema", con el mismo color.
 - ❌ Una sesión puesta a mano no se puede ligar a un tema concreto.
 - ❌ Duración, hora o franjas horarias, sesiones que se repiten, arrastrar
@@ -173,9 +182,10 @@ El mes entero con tus sesiones.
 
 ## Progreso
 
-Porcentaje general y desglose. Solo para mirar.
-- ✅ Un porcentaje (media de temas estudiados, temas con resumen, prácticos
-  dominados y sesiones cumplidas) con frase según cómo vas.
+Cómo va la semana y desglose. Solo para mirar.
+- ✅ Un porcentaje: sesiones hechas de las de esta semana (de lunes a
+  domingo). Antes era una media de todo, que nunca llega a 100 % porque el
+  temario se repasa hasta el examen (Silvia, 27 de noviembre).
 - ✅ Bloques de temas, prácticos y sesiones.
 - ✅ "Tu siguiente paso": consejos según reglas fijas (p. ej. "recalcula el
   plan" si hay 5 o más atrasadas).
@@ -187,8 +197,9 @@ Porcentaje general y desglose. Solo para mirar.
 - ✅ Cambiar todo lo de la configuración inicial. Si cambias de
   especialidad, lo de la anterior se conserva por si vuelves.
 - ✅ Cambiar contraseña (⚠️ no pide la actual) y cerrar sesión.
-- ❌ Cambiar el nombre o el correo, borrar la cuenta, descargar tus datos,
-  avisos o recordatorios.
+- ✅ Borrar la cuenta (con doble confirmación; ⚠️ sin probar en opolab.net).
+- ❌ Cambiar el nombre o el correo, descargar tus datos, avisos o
+  recordatorios.
 
 ## Racha, experiencia y niveles
 
@@ -205,11 +216,12 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
 
 ## Lo que no existe todavía
 
-- Sugerencias: pantalla vacía, no está en el menú. Idea: convertirla en
-  "Cuéntanos qué falla".
+- ✅ "Cuéntanos qué falla": enlace al pie de cada pantalla, con su
+  formulario (⚠️ sin probar en opolab.net).
 - Panel de administración: pantallas vacías. Los temarios se cargan a mano
   por Dani. Lo siguiente que se hace es ver la lista de espera.
-- Aviso legal, privacidad y cookies; páginas de error propias.
+- ✅ Aviso legal, privacidad y cookies, y páginas de error propias (hechos
+  el 26 de noviembre).
 - Parte B (programación didáctica y exposición) y el Coach de exposición con
   IA, que será la parte de pago.
 - Datos por comunidad: número de bolas del sorteo y fechas de convocatoria

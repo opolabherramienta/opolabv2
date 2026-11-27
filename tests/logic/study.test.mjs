@@ -145,13 +145,18 @@ test('the week of today only gets its share of the weekly time', () => {
   assert.ok(minutesByWeek(tasks).get(0) <= 240);
 });
 
-test('practicals and mock exams only enter when topics still fit', () => {
+test('practicals and mock exams keep their place even with few hours', () => {
+  // The exam has both parts (Silvia, 27 November): topics share what is left.
   const few = plan({ weeklyHours: 3, topics: topics(20), practicals: twoPracticals }).summary;
-  assert.equal(few.practicals, 0);
-  assert.equal(few.simulations, 0);
-  assert.equal(few.practicalsLeftOut, true);
-  assert.equal(few.newTopics, 20);
-  assert.equal(few.reachesExam, true);
+  assert.ok(few.practicals > 0);
+  assert.ok(few.simulations > 0);
+  assert.equal(few.practicalsLeftOut, false);
+  assert.ok(few.newTopics > 0);
+
+  // A week shorter than one practical goes without it.
+  const tiny = plan({ weeklyHours: 1, topics: topics(5), practicals: twoPracticals }).summary;
+  assert.equal(tiny.practicals, 0);
+  assert.equal(tiny.practicalsLeftOut, true);
 
   const enough = plan({ weeklyHours: 12, practicals: twoPracticals }).summary;
   assert.ok(enough.practicals > 0 && enough.simulations > 0);
@@ -600,4 +605,25 @@ test('hoy: formato de minutos', () => {
   assert.equal(formatMinutes(45), '45 min');
   assert.equal(formatMinutes(60), '1 h');
   assert.equal(formatMinutes(90), '1 h 30 min');
+});
+
+test('the week percentage counts Monday to Sunday, without rests or cancelled', () => {
+  const { buildWeekProgress } = load('lib/study/today.ts');
+  const s = (taskDate, status, taskType = 'study_topic', title = 'Tema 1: x') => ({ taskDate, status, taskType, title });
+  // Thursday 26 November 2026: the week runs from the 23rd to the 29th.
+  const week = buildWeekProgress([
+    s('2026-11-23', 'completed'),
+    s('2026-11-25', 'pending'),
+    s('2026-11-29', 'completed', 'practical', 'Práctico: genética'),
+    s('2026-11-27', 'pending', 'rest', 'Descanso'),
+    s('2026-11-24', 'cancelled'),
+    s('2026-11-22', 'completed'),
+    s('2026-11-30', 'pending'),
+  ], '2026-11-26');
+  assert.equal(week.fromKey, '2026-11-23');
+  assert.equal(week.toKey, '2026-11-29');
+  assert.equal(week.done, 2);
+  assert.equal(week.total, 3);
+  assert.equal(week.percent, 67);
+  assert.equal(buildWeekProgress([], '2026-11-26').percent, 0);
 });

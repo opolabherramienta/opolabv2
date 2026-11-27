@@ -367,3 +367,73 @@ export async function generatePlanAction(
 
   return { error: "", summary: plan.summary };
 }
+
+export type ClearSessionsResult = { ok: true; deleted: string[] } | { ok: false; error: string };
+
+const CLEAR_CHUNK = 100;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Removes many pending sessions at once: the whole automatic plan, a week
+ * or a month. Done sessions never go (they carry the XP and the streak),
+ * whatever the browser sends.
+ */
+export async function clearSessionsAction(ids: string[]): Promise<ClearSessionsResult> {
+  const wanted = Array.isArray(ids)
+    ? [...new Set(ids.filter((id) => typeof id === "string" && UUID.test(id)))]
+    : [];
+
+  if (wanted.length === 0) {
+    return { ok: true, deleted: [] };
+  }
+
+  if (wanted.length > 2000) {
+    return { ok: false, error: "Son demasiadas sesiones de una vez. Hazlo por meses." };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { ok: false, error: "Tu sesión ha caducado. Vuelve a entrar." };
+  }
+
+  const deleted: string[] = [];
+  let failure: string | null = null;
+
+  for (let index = 0; index < wanted.length; index += CLEAR_CHUNK) {
+    const result = await supabase
+      .from("calendar_tasks")
+      .delete()
+      .eq("user_id", user.id)
+      .eq("status", "pending")
+      .in("id", wanted.slice(index, index + CLEAR_CHUNK))
+      .select("id");
+
+    if (result.error) {
+      failure = friendlyError(result.error);
+      break;
+    }
+
+    deleted.push(...((result.data ?? []) as Array<{ id: string }>).map((row) => row.id));
+  }
+
+  revalidatePath("/calendario");
+  revalidatePath("/dashboard");
+  revalidatePath("/hoy");
+  revalidatePath("/progreso");
+
+  if (failure) {
+    return {
+      ok: false,
+      error:
+        deleted.length > 0
+          ? `Se han borrado ${deleted.length} sesiones, pero no el resto. ${failure} Vuelve a intentarlo.`
+          : `No se pudo borrar. ${failure}`,
+    };
+  }
+
+  return { ok: true, deleted };
+}

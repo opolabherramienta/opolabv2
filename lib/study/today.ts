@@ -96,3 +96,48 @@ export function formatMinutes(minutes: number) {
 
   return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
 }
+
+export type WeekProgress = {
+  /** Monday and Sunday of the week, as YYYY-MM-DD. */
+  fromKey: string;
+  toKey: string;
+  done: number;
+  total: number;
+  /** 0 to 100, rounded; 0 when the week has nothing planned. */
+  percent: number;
+};
+
+/**
+ * How the week of `todayKey` is going: sessions done out of the ones planned
+ * from Monday to Sunday. Rests and cancelled sessions do not count. This is
+ * the percentage that means something (Silvia, 27 November): the whole
+ * syllabus is reviewed until the exam, so it never reaches 100 %.
+ */
+export function buildWeekProgress(
+  sessions: Array<{ taskDate: string | null; taskType: string | null; title: string | null; status: string | null }>,
+  todayKey: string,
+): WeekProgress {
+  const [year, month, day] = todayKey.split("-").map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const fromKey = addDays(todayKey, -((weekday + 6) % 7));
+  const toKey = addDays(fromKey, 6);
+  const week = sessions.filter((session) => {
+    const key = (session.taskDate ?? "").slice(0, 10);
+
+    return (
+      key >= fromKey &&
+      key <= toKey &&
+      session.status !== "cancelled" &&
+      getSessionKind(session.taskType ?? "", session.title ?? "") !== "rest"
+    );
+  });
+  const done = week.filter((session) => session.status === "completed").length;
+
+  return {
+    fromKey,
+    toKey,
+    done,
+    total: week.length,
+    percent: week.length > 0 ? Math.round((done / week.length) * 100) : 0,
+  };
+}

@@ -3,7 +3,7 @@ import { ProgressView } from "@/components/progress/progress-view";
 export default function DevPreviewProgreso() {
   return (
     <ProgressView
-      generalPercent={46}
+      week={{ done: 4, total: 9, percent: 44 }}
       loadError={null}
       nextTaskLabel="24 nov 2026"
       practicals={{ total: 6, notStarted: 2, worked: 2, mastered: 2, attempts: 11 }}

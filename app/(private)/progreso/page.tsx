@@ -1,5 +1,6 @@
 import { ProgressView } from "@/components/progress/progress-view";
 import { loadCalendarTasks } from "@/lib/study/load";
+import { buildWeekProgress } from "@/lib/study/today";
 import { madridDateKey } from "@/lib/study/sessions";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -58,13 +59,6 @@ function getLoadError(errors: Array<{ message: string } | null>) {
   return `No se pudieron cargar los datos de progreso. ${friendlyError(error)}`;
 }
 
-function safePercent(value: number, total: number) {
-  if (total <= 0) {
-    return 0;
-  }
-
-  return Math.round((value / total) * 100);
-}
 
 function sumNumbers<T>(items: T[], getter: (item: T) => number | null) {
   return items.reduce((total, item) => total + (getter(item) ?? 0), 0);
@@ -271,16 +265,14 @@ export default async function ProgresoPage() {
     .sort((a, b) =>
       normalizeDateKey(a.task_date).localeCompare(normalizeDateKey(b.task_date)),
     )[0];
-  const topicStudiedPercent = safePercent(topicStats.studied, topicStats.selected);
-  const topicSummaryPercent = safePercent(topicStats.summarized, topicStats.selected);
-  const practicalMasteredPercent = safePercent(
-    practicalStats.mastered,
-    practicalStats.total,
-  );
-  const completedTasksPercent = safePercent(taskStats.completed, taskStats.total);
-  const generalProgressPercent = Math.round(
-    (topicStudiedPercent + topicSummaryPercent + practicalMasteredPercent + completedTasksPercent) /
-      4,
+  const week = buildWeekProgress(
+    allTasks.map((task) => ({
+      taskDate: task.task_date,
+      taskType: task.task_type,
+      title: task.title,
+      status: task.status,
+    })),
+    todayKey,
   );
   const recommendations = buildRecommendations(topicStats, practicalStats, {
     total: allTasks.length,
@@ -292,7 +284,7 @@ export default async function ProgresoPage() {
 
   return (
     <ProgressView
-      generalPercent={generalProgressPercent}
+      week={week}
       loadError={loadError}
       nextTaskLabel={
         nextPendingTask ? formatDate(nextPendingTask.task_date) : null

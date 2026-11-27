@@ -4,6 +4,14 @@ Propuesta de Claude del 26 de noviembre de 2026, pendiente de que Dani la
 confirme. Ordena por fechas lo que `docs/ESTADO.md` tiene por bloques: el
 detalle de cada tarea sigue allí. Se revisa con `/lanzamiento`.
 
+> **Cambio del 27 de noviembre: estas fechas ya no valen.** Dani decide
+> abrir con todo (las 69 especialidades, clasificación, parte B, "vender
+> temas" como "próximamente" y la parte de pago repasada), aunque la
+> apertura se retrase. El trabajo está ordenado por fases en "Plan de la
+> tanda de Silvia" de `docs/ESTADO.md`. Sin fecha de apertura: no hay
+> prisa (Dani, 27 de noviembre). Se va fase a fase y Claude le cuenta cada
+> cierto tiempo cómo lo ve: qué está hecho, qué queda y cuánto calcula.
+
 Idea de fondo: Silvia y la beta tienen que encontrarse fallos que no
 conocemos, no los que ya tenemos apuntados. Por eso primero se arreglan los
 fallos conocidos del plan y después entra Silvia.
@@ -141,7 +149,7 @@ probado en Gmail y en móvil; Supabase con copias de seguridad.
 | 29 nov | Mandar o no la bienvenida a los primeros apuntados |
 | 4 dic | Supabase: plan de pago (unos 25 $/mes, con copias) o llamada periódica. Claude recomienda pago: la beta y la apertura no deben depender de un truco |
 | 18 dic | Fecha de apertura: 11 o 18 de enero |
-| 18 dic | Especialidades al abrir: solo Biología o también otras con su temario del BOE |
+| ~~18 dic~~ | Especialidades al abrir. Decidido el 27 nov: todas |
 | 18 dic | Confirmar el correo al registrarse, sí o no |
 | ~~18 dic~~ | Datos del titular para los textos legales. Decidido el 26 nov: ALHAJA PRODUCCIONES SC; Dani dio por buenos los textos y los dos SQL ese día |
 
@@ -155,6 +163,9 @@ orden anterior, se vuelve a él.
 
 ## Fuera hasta después de abrir
 
-Coach de exposición, precio y Stripe, calculadora de bolas, franjas
-horarias, días bloqueados, exportar calendario, app instalable, parte B.
-Si Silvia o la beta piden algo de esto, se apunta y se valora en febrero.
+Cambiado el 27 de noviembre: la calculadora de bolas, las franjas
+horarias, la parte B y la revisión de precio y pagos entran antes de abrir
+(fases B, D, F y G del plan de ESTADO.md). Siguen fuera, salvo que se
+decida otra cosa en la revisión de pagos: construir el Coach de
+exposición, días bloqueados, exportar a Google Calendar y la app
+instalable.

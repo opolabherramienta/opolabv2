@@ -290,15 +290,17 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
         (a.timesWorked ?? 0) - (b.timesWorked ?? 0),
     );
   const minutesPerNewTopic = topicMinutes + REVIEW_OFFSETS.length * reviewMinutes;
-  // With little time, topics go first: practicals and mock exams only enter
-  // a week that still has room for a new topic and its reviews after them.
-  const topicReserve = newQueue.length > 0 ? minutesPerNewTopic : 0;
+  // The exam has both parts, so even with little time the practical and the
+  // mock exam keep their place (Silvia, 27 November): new topics share what
+  // is left of the week.
   const wantedPracticalMinutes = pendingPracticals.length > 0 ? practicalMinutes : 0;
-  const weeklyPracticalMinutes =
-    weeklyMinutes >= wantedPracticalMinutes + topicReserve ? wantedPracticalMinutes : 0;
+  // A mock exam every other week: half of one, on average, each week.
+  const weeklySimulationMinutes = Math.round(simulationMinutes / 2);
   const paceByTime = Math.max(
     1,
-    Math.floor((weeklyMinutes - weeklyPracticalMinutes) / minutesPerNewTopic),
+    Math.floor(
+      (weeklyMinutes - wantedPracticalMinutes - weeklySimulationMinutes) / minutesPerNewTopic,
+    ),
   );
   let newTopicsPerWeek = paceByTime;
   let reachesExam = true;
@@ -356,9 +358,9 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
     // One practical a week, on the day before the last one when it fits
     // there. A week without room for it goes without.
     const practicalKey =
-      pendingPracticals.length > 0 && weekRoom(lastDay) >= practicalMinutes + topicReserve
-        ? ([practicalDay, ...[...weekDays].reverse()].find((key) =>
-            fitsDay(key, practicalMinutes),
+      pendingPracticals.length > 0
+        ? ([practicalDay, ...[...weekDays].reverse()].find(
+            (key) => fitsDay(key, practicalMinutes) && weekRoom(key) >= practicalMinutes,
           ) ?? null)
         : null;
 
@@ -379,14 +381,10 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
 
     // A timed mock exam every other week: hold the time until we know
     // which topics are already studied by then.
-    if (
-      week % 2 === 1 &&
-      fitsDay(lastDay, simulationMinutes) &&
-      weekRoom(lastDay) >= simulationMinutes + topicReserve &&
-      weeklyMinutes >= weeklyPracticalMinutes + simulationMinutes + topicReserve
-    ) {
+    if (week % 2 === 1 && fitsDay(lastDay, simulationMinutes) && weekRoom(lastDay) >= simulationMinutes) {
       simulationHold.add(lastDay);
-      take(lastDay, simulationMinutes, 0);
+      // Counted as a session, so the week is no longer "empty" for others.
+      take(lastDay, simulationMinutes, 1);
     }
   }
 
@@ -458,7 +456,7 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
     const week = weekOf(key);
 
     if (simulationHold.has(key)) {
-      take(key, -simulationMinutes, 0);
+      take(key, -simulationMinutes, -1);
 
       if (simulationPool.length > 0) {
         // The topic with fewest mock exams; on a tie, the one studied first.

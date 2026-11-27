@@ -4,7 +4,8 @@ import { ProgressBar, ProgressRing } from "@/components/ui/Progress";
 
 export type ProgressViewProps = {
   loadError: string | null;
-  generalPercent: number;
+  /** Sessions done out of the ones planned this week (Monday to Sunday). */
+  week: { done: number; total: number; percent: number };
   nextTaskLabel: string | null;
   topics: {
     total: number;
@@ -39,13 +40,14 @@ function percent(value: number, total: number) {
   return total > 0 ? (value / total) * 100 : 0;
 }
 
-function getHeadline(generalPercent: number) {
-  if (generalPercent === 0) return "Todo por empezar";
-  if (generalPercent < 25) return "Has arrancado";
-  if (generalPercent < 50) return "Vas cogiendo ritmo";
-  if (generalPercent < 75) return "Más de medio camino";
-  if (generalPercent < 100) return "Recta final";
-  return "Lo tienes todo";
+// The percentage is the week's, not the whole syllabus': topics are reviewed
+// until the exam, so a total never reaches 100 % (Silvia, 27 November).
+function getHeadline(week: ProgressViewProps["week"]) {
+  if (week.total === 0) return "Semana sin plan";
+  if (week.percent === 0) return "Semana por empezar";
+  if (week.percent < 50) return "La semana va en marcha";
+  if (week.percent < 100) return "Más de media semana hecha";
+  return "Semana cumplida";
 }
 
 function Metric({ label, value }: { label: string; value: number | string }) {
@@ -98,7 +100,7 @@ function Block({
 }
 
 export function ProgressView({
-  generalPercent,
+  week,
   loadError,
   nextTaskLabel,
   practicals,
@@ -115,19 +117,21 @@ export function ProgressView({
       ) : null}
 
       <section className="edge flex flex-wrap items-center gap-6 p-5 sm:gap-9 sm:p-7">
-        <ProgressRing size={156} stroke={18} tone="aprobado" value={generalPercent}>
+        <ProgressRing size={156} stroke={18} tone="aprobado" value={week.percent}>
           <span className="font-display text-4xl leading-none font-extrabold text-slate-950 tabular-nums">
-            {generalPercent}
+            {week.percent}
             <span className="text-xl text-slate-400">%</span>
           </span>
+          <span className="mt-1 text-xs font-semibold text-slate-500">esta semana</span>
         </ProgressRing>
         <div className="min-w-0 flex-1 basis-64">
           <h1 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">
-            {getHeadline(generalPercent)}
+            {getHeadline(week)}
           </h1>
           <p className="mt-2 max-w-xl text-base leading-7 text-slate-600">
-            Tu avance junta temas estudiados, resúmenes, prácticos dominados y
-            sesiones cumplidas.
+            {week.total === 0
+              ? "No tienes sesiones esta semana. Crea tu plan o añade sesiones en el calendario."
+              : `Llevas ${week.done} de ${week.total} sesiones de esta semana, de lunes a domingo. El temario se repasa hasta el examen: lo que cuenta es ir cumpliendo cada semana.`}
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-violet-50 px-3.5 py-1.5 text-sm font-bold text-violet-800">
             <Icon name="clock" size={16} />

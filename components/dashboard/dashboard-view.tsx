@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Ball, ballStateLabels, type BallState } from "@/components/ui/Ball";
+import { DashboardBombo } from "@/components/dashboard/dashboard-bombo";
 import { GeneratePlanCard } from "@/components/plan/GeneratePlanCard";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -377,19 +378,7 @@ export function DashboardView({
                 tone="boli"
                 value={studiedPercent}
               />
-              <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(2.15rem,1fr))] gap-1.5">
-                {balls.map((ball, index) => (
-                  <Ball
-                    className="animate-drop !h-auto !w-full aspect-square"
-                    key={ball.id}
-                    number={ball.number ?? ""}
-                    size="sm"
-                    state={ball.state}
-                    style={{ animationDelay: `${Math.min(index * 12, 900)}ms` }}
-                    title={`${ball.title} (${ballStateLabels[ball.state]})`}
-                  />
-                ))}
-              </div>
+              <DashboardBombo balls={balls} />
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-600">
                 {legend.map((state) => (
                   <li className="flex items-center gap-1.5" key={state}>

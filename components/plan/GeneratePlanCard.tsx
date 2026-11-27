@@ -83,26 +83,20 @@ export function GeneratePlanCard({ hasPlan }: GeneratePlanCardProps) {
               </li>
             ))}
           </ul>
-          {!summary.reachesExam ? (
-            <p className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-amber-900">
-              Con tu tiempo actual no da para estudiar todos los temas elegidos y
-              repasarlos antes del examen. Harían falta unas{" "}
-              {summary.hoursPerWeekNeeded} horas a la semana, o llevar menos temas.
-              {summary.topicsLeftForLater > 0
-                ? ` Se quedan ${summary.topicsLeftForLater} sin planificar.`
-                : ""}
-            </p>
-          ) : summary.topicsLeftForLater > 0 ? (
-            <p className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-amber-900">
-              {summary.topicsLeftForLater} temas quedan para más adelante. Recalcula
-              el plan cuando avances.
+          {/* No "you will not make it" warning: each opositor decides their
+              time (Silvia, 27 November). Only what the plan left out. */}
+          {summary.topicsLeftForLater > 0 ? (
+            <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-slate-700">
+              {summary.topicsLeftForLater === 1
+                ? "1 tema no cabe todavía en el calendario."
+                : `${summary.topicsLeftForLater} temas no caben todavía en el calendario.`}{" "}
+              Recalcula el plan cuando avances y entrarán.
             </p>
           ) : null}
           {summary.practicalsLeftOut ? (
-            <p className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-amber-900">
-              Con tus horas a la semana no cabe un práctico además de los temas,
-              así que el plan pone primero los temas. Si quieres prácticos en el
-              plan, sube tus horas en Ajustes.
+            <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-slate-700">
+              Ninguna semana tiene hueco para un práctico entero. Si quieres
+              prácticos en el plan, sube tus horas en Ajustes.
             </p>
           ) : null}
         </div>

@@ -1,19 +1,21 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 26 de noviembre de 2026.
+Última actualización: 27 de noviembre de 2026 (buzón de Silvia).
 
 ## Qué es
 
 Planificador para opositores a profesorado de Secundaria. Objetivo: abrir el
-registro cuanto antes (enero de 2027 como tarde), empezando por Biología y
-Geología. Rama de trabajo: `opolab-v2` (GitHub `opolabherramienta/opolabv2`).
+registro en enero de 2027 con todo, aunque haya que retrasarlo un poco
+(decidido por Dani el 27 de noviembre; antes era "cuanto antes, empezando
+por Biología y Geología"). Rama de trabajo: `opolab-v2` (GitHub `opolabherramienta/opolabv2`).
 `main` sigue en el estado de julio.
 
 Se empieza por Castilla-La Mancha: Dani y Silvia son de allí (dicho por Dani
 el 23 de noviembre). Al abrir, lo que tiene que estar bien es esa comunidad:
 número de bolas del sorteo, fechas de su convocatoria y textos. El resto de
-comunidades puede esperar, igual que el resto de especialidades.
+comunidades puede esperar (el opositor elige cuántas bolas salen). Las
+especialidades no: se abre con las 69 (decidido el 27 de noviembre).
 
 ## Mapa de lo pendiente (24 de noviembre)
 
@@ -22,6 +24,18 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 
 **Lo siguiente**
 
+- Tanda de Silvia del 27 de noviembre: 17 cosas, ordenadas por fases y
+  con lo que arrastra cada una, en "Plan de la tanda de Silvia" (justo
+  antes del buzón). Fase A hecha el 27 de noviembre (commit en
+  `opolab-v2`, sin subir a GitHub ni publicar). Para el próximo día: 1)
+  probar la fase A con una cuenta de prueba (lo que guarda: bolas de
+  Inicio, borrar varias sesiones, mover a otro día) y subirla; 2) fase B
+  con Fable: las respuestas de Silvia ya están en B0. Decidido por Dani el 27 de
+  noviembre: se abre con todo (fases A a G, todas las especialidades,
+  clasificación, parte B y "vender temas" como "próximamente"), aunque
+  la apertura se retrase. Sin fecha de apertura y sin prisa; Claude
+  cuenta a Dani cada cierto tiempo cómo lo ve (hecho, pendiente y cuánto
+  calcula). Las fechas de la hoja de ruta ya no valen.
 - Hoja de ruta con fechas hasta la apertura (11 de enero de 2027):
   `docs/ROADMAP-LANZAMIENTO.md`, propuesta el 26 de noviembre. Se revisa
   con `/lanzamiento`. Hace primero los arreglos del planificador (bloque 2)
@@ -133,9 +147,11 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 - [ ] Beta cerrada con Silvia y 5 a 10 opositores de Biología.
 - [ ] Botón "Cuéntanos qué falla" dentro de la app.
 - [ ] Aviso a la lista de espera el día de la apertura.
-- [ ] Decidir qué especialidades se enseñan al abrir (Dani).
+- [x] Decidir qué especialidades se enseñan al abrir (Dani, 27 de
+      noviembre): todas, las 69 del Excel de Silvia.
 
-**5. Parte de pago** (sin empezar; no tocar hasta que el registro esté abierto)
+**5. Parte de pago** (sin empezar; antes de abrir, Claude y Dani la
+repasan entera: fase G del "Plan de la tanda de Silvia")
 
 - [ ] Probar el Coach con tres o cuatro exposiciones reales de Silvia.
 - [ ] Construir el Coach de exposición.
@@ -146,6 +162,201 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 Mejoras del planificador sin fecha (calculadora de bolas, franjas horarias,
 días bloqueados, exportar calendario, PWA, parte B): "Siguientes pasos",
 punto 6.
+
+## Plan de la tanda de Silvia (27 de noviembre)
+
+Pedido por Dani el 27 de noviembre: hacer las 17 entradas del buzón de
+Silvia en orden, paso a paso, y que nada quede incoherente. Cada cambio
+arrastra otros (textos de la portada, vídeo, correo, mapa funcional) y
+aquí se apuntan, para no olvidar ninguno. Los números entre corchetes son
+los del buzón. Falta encajarlo en las fechas de
+`docs/ROADMAP-LANZAMIENTO.md` con `/lanzamiento`.
+
+**Regla para cada paso.** Al terminarlo: 1) marcarlo aquí; 2) corregir
+`docs/MAPA-FUNCIONAL.md`; 3) si cambia algo que se ve en la portada, el
+correo o el vídeo, añadirlo a "Lo que hay que rehacer al final" (abajo);
+4) apuntar en la entrada del buzón que está hecho (la pasa a "Revisado"
+Dani).
+
+**Modelo para cada fase** (pedido por Dani el 27 de noviembre: Claude lo
+recuerda antes de empezar cada una). Opus para trabajo claro y acotado;
+Fable para lo que pide pensar mucho: reglas nuevas, diseño de producto o
+muchas piezas a la vez.
+
+| Fase | Modelo | Por qué |
+| --- | --- | --- |
+| A. Arreglos pequeños | Opus | Cambios concretos en pantallas que ya existen |
+| B. El plan como estudia Silvia | Fable | Cambia las reglas del planificador: fácil romper otra cosa |
+| C. Todas las especialidades | Opus | Cargar datos y repasar textos; mucho, pero mecánico |
+| D. Bombo y calculadora | Opus | Cuenta sencilla; la animación es trabajo de pantalla |
+| E. Simulacro, vistas, PDF, premios | Opus | Pantallas nuevas sin reglas difíciles |
+| F. Clasificación, vender temas, parte B | Fable | Diseño desde cero, privacidad y trampas |
+| G. Pagos | Fable | Estrategia de precios y cobros: decisión de negocio |
+
+**Fase A. Arreglos pequeños** (horas cada uno; no cambian nada de fuera)
+
+Hecha el 27 de noviembre, sin commit. Comprobado: tipos, estilo, las 63
+pruebas automáticas y las pantallas de `/dev-preview` (Temas, Hoy,
+Calendario, Progreso e Inicio). Sin probar con una cuenta real: lo que
+guarda (elegir con las bolas en Inicio, borrar varias sesiones, mover a
+otro día). Hay que probarlo con una cuenta de prueba antes de subir.
+
+- [x] A1 [12] Confirmación en "Llevar todos" (en `components/topics/`).
+- [x] A2 [6] Borrar el plan entero, una semana o un mes, con
+      confirmación. Hecho: en Calendario, "Borrar varias sesiones" con
+      "Esta semana", "Este mes" y "Todo el plan", cada uno con su número.
+      Solo borra lo pendiente. "Todo el plan" borra lo automático de hoy
+      en adelante; semana y mes borran también lo puesto a mano (lo dice
+      la confirmación). Acción `clearSessionsAction` en
+      `app/plan/actions.ts`, que no borra nunca lo hecho aunque se lo
+      pidan.
+- [x] A3 [7] "Mover a" otro día desde Hoy, con selector de día (en lo
+      de hoy y en lo atrasado; desde hoy en adelante).
+- [x] A4 [5] Quitar el aviso "Harían falta unas X horas" y que con poco
+      tiempo el plan siga metiendo prácticos y simulacros. Hecho con este
+      reparto, a falta de que Silvia diga otro: un práctico por semana y un
+      simulacro cada dos, siempre que quepan en las horas de la semana; los
+      temas nuevos se reparten lo que queda. Con menos de hora y media a
+      la semana no cabe el práctico. Si quedan temas fuera, se dice sin
+      tono de aviso ("no caben todavía en el calendario").
+- [x] A5 [10] En Temas, con temas elegidos, la lista empieza en "Los
+      míos"; los demás, en "No los llevo (N)". El bombo tiene dos modos:
+      "Mis temas" (solo tus bolas; tocar abre el tema) y "Elegir temas"
+      (todas; tocar la elige o la quita).
+- [x] A6 [13] Tocar una bola la elige o la quita, sin abrir la ficha.
+      Hecho en los dos sitios: Inicio y Temas (modo "Elegir temas"). Si el
+      tema ya tiene trabajo (resumen, repasos, notas), pregunta antes de
+      quitarlo. Acción `setTopicSelectedAction` en `app/topics/actions.ts`.
+      Arrastra: la escena 4 del vídeo enseña cómo se eligen las bolas.
+- [x] A7 [8, parte pequeña] Quitar el porcentaje general de Progreso y
+      poner en Hoy "hoy: 2 de 3" y "esta semana: N %". Hecho: Hoy ya tenía
+      "2 de 3"; ahora también una barra "Esta semana" (de lunes a domingo,
+      sin descansos). El círculo de Progreso pasa a ser el de la semana.
+      Arrastra: capturas de Progreso en el vídeo, si sale.
+
+**Fase B. El plan como estudia Silvia** (medio; necesita sus números)
+
+- [x] B0 Respuestas de Silvia (27 de noviembre, por Dani):
+      - Repasos: que lo elija quien hace el plan. Valor por defecto:
+        repasar cada tema cada tantos días como temas lleva (20 temas,
+        cada 20 días).
+      - Franjas: con hora de inicio y fin ("de 16:00 a 19:00"), y varias
+        en el mismo día ("de 13:00 a 14:00 y de 16:00 a 19:00").
+- [ ] B1 [3] Repasos: el opositor elige cada cuánto repasa un tema (por
+      etapas: lejos del examen, últimos meses, último mes). Por defecto,
+      cada N días, siendo N el número de temas que lleva. Pensar qué pasa
+      con los repasos cercanos al estudio del tema (hoy 3 y 7 días) y si
+      se mantienen.
+      Arrastra: la portada y el correo de bienvenida dicen "Cada tema
+      vuelve a los 3, 7, 14 y 30 días" (`components/landing/teaser.tsx`,
+      `lib/email/welcome.ts`); el mapa funcional, igual. Si cambia, hay
+      que cambiar los tres, y el vídeo si lo cuenta.
+- [ ] B2 [4] Franjas horarias por día, con hora de inicio y fin y varias
+      por día. Cada sesión del plan sale con su hora dentro de una franja.
+      Sustituye a "horas por semana" y "días que estudias" (se calculan de
+      las franjas). Arrastra: nuevas preguntas en la configuración inicial
+      y en Ajustes; recalcular el plan de quien ya lo tenga (Silvia); el
+      calendario y Hoy enseñan la hora; y el PDF (E4) también.
+
+**Fase C. Todas las especialidades** (medio; lo que más cosas arrastra)
+
+- [x] C0 Decidido por Dani el 27 de noviembre: se abre con todas las
+      especialidades. C3 entra entero antes de abrir.
+- [ ] C1 [2] Cargar los 69 temarios del Excel (antes, mirar la pareja que
+      parece repetida: "Procedimientos de diagnóstico clínico y
+      ortoprotésico" y "Procesos diagnósticos clínicos y productos
+      ortoprotésicos"). Hoy Biología se cargó con
+      `supabase/proposals/20261123_biologia_geologia_temario.sql`; el
+      resto tiene 5 temas de relleno que hay que quitar. Las lenguas de
+      cada comunidad, solo para su comunidad.
+- [ ] C2 [2] Elegir especialidad por grupos en la configuración inicial y
+      en Ajustes (grupos en la entrada 2 del buzón). Comprobar que el
+      bombo se ve bien con 49 bolas y con 75 (hoy todo se ha probado con
+      75).
+- [ ] C3 Lo que arrastra abrir con todas:
+      - Portada: "Empezamos por Biología y Geología, desde Castilla-La
+        Mancha. Los 75 temas ya están dentro" y la bola 75
+        (`components/landing/teaser.tsx`), y "75 temas, 75 bolas"
+        (`app/page.tsx`).
+      - Formulario de la lista de espera: lista fija de 9 especialidades
+        y "Otra" (`components/landing/waitlist-form.tsx`). Pasar a la
+        lista completa por grupos.
+      - Correo de bienvenida: "Empezamos por Biología y Geología"
+        (`lib/email/welcome.ts`).
+      - Vídeo: escena 1 ("Biología y Geología · Secundaria", "75 temas,
+        75 bolas") y escena 4 ("Llevas 0 de 75 temas").
+      - Si la apertura se retrasa: "Abrimos en enero de 2027" en la
+        portada, el correo y el vídeo.
+      - Mapa funcional y el principio de este documento.
+
+**Fase D. Bombo que gira y calculadora** (medio)
+
+- [ ] D1 Número de bolas por comunidad: Castilla-La Mancha, 4 (dato de
+      Silvia; cree que en todas sus especialidades). El resto, que lo
+      elija el opositor. Es parte de "Lo de Castilla-La Mancha" del
+      bloque 2 del mapa.
+- [ ] D2 [11] Bombo que gira y saca bolas, con la probabilidad de que
+      salga un tema tuyo. Arrastra: es buen material para redes y para el
+      vídeo vertical de Instagram (bloque 1).
+
+**Fase E. Antes de abrir** (la beta prueba lo que esté hecho; esto puede
+ir entrando durante la beta)
+
+- [ ] E1 [14] Simulacro con cuenta atrás a pantalla completa (2 horas,
+      en morado). Usa el dato 1 del buzón (duración del examen).
+- [ ] E2 [8, parte grande] Vista semanal del calendario.
+- [ ] E3 [15] Vista de varios meses o del año, con notas por mes.
+- [ ] E4 [16] Planning en PDF (semana, mes o trimestre).
+- [ ] E5 [9, parte pequeña] Premio por entrar cada día y medallas.
+      Arrastra: la portada y el correo hablan de "Racha, experiencia y
+      niveles"; añadir los premios si se quieren contar.
+
+**Fase F. También antes de abrir** (decidido por Dani el 27 de
+noviembre; antes estaba para después; es lo más grande)
+
+- [ ] F1 [9, parte grande] Clasificación con apodos: por especialidad y
+      general. Antes, decidir con Silvia por qué se clasifica
+      (experiencia, horas o racha) y qué se ve de cada uno. Arrastra:
+      textos legales (privacidad: el apodo lo ven otros), Ajustes (elegir
+      apodo, salir de la clasificación).
+- [ ] F2 [17] Vender temas: al abrir, una pantalla "Próximamente" (con
+      botón de WhatsApp, como la página de Esquematízate que le gusta a
+      Silvia). Venderlos de verdad va con la fase G.
+- [ ] F3 [1] Parte B: programación didáctica y unidades didácticas
+      (punto 6 de "Siguientes pasos"), con el formato del examen del audio
+      de Silvia: 12 unidades, sorteo de 3 bolas, media hora. Falta saber
+      cómo quiere Silvia que la app ayude (calendario de entrega,
+      ensayos cronometrados, bombo de 12 bolas...). Arrastra: portada,
+      correo y vídeo, que solo hablan de temas.
+
+**Fase G. Pagos: revisión con Claude antes de abrir** (pedido por Dani el
+27 de noviembre)
+
+- [ ] G1 Cuando se vaya a abrir, Claude revisa con Dani toda la parte de
+      pago y propone cómo la plantearía: qué es gratis y qué de pago
+      (punto de partida: "Siguientes pasos", punto 8), precios, mensual o
+      por convocatoria, prueba gratis, venta de temas, el Coach, y cómo se
+      cobra (Stripe), con lo que cuesta cada cosa (IA, Supabase, Stripe).
+      Decide Dani.
+- [ ] G2 Lo que salga de G1: pagos, textos legales (condiciones de
+      contratación, devoluciones) y lo que arrastre en la portada y el
+      correo.
+
+**Lo que hay que rehacer al final** (antes de abrir, cuando las pantallas
+estén quietas; ir añadiendo)
+
+- [ ] Vídeo de presentación: capturas nuevas de `/dev-preview/*` (ya
+      estaba pendiente: sale "Hola, Marta" y "Andalucía", y debería salir
+      Castilla-La Mancha) y lo que arrastren B1 y C3. De la fase A: la
+      escena 4 enseña cómo se eligen las bolas (ahora se tocan, con modo
+      "Elegir temas"); el círculo de Progreso ya no es el porcentaje
+      general sino el de la semana; Temas tiene filtros nuevos ("Los
+      míos", "No los llevo"); Calendario tiene "Borrar varias sesiones";
+      Hoy tiene "Mover a…" y la barra de la semana.
+- [ ] Vídeo vertical para Instagram (bloque 1), con el bombo de D2 si
+      está.
+- [ ] Revisar juntos la portada, el correo de bienvenida y el formulario
+      de la lista de espera, para que digan lo mismo que la app.
 
 ## Buzón de Silvia
 
@@ -158,7 +369,253 @@ pantalla y en llano: `docs/MAPA-FUNCIONAL.md`.
 
 ### Sin revisar por Dani
 
-(Vacío.)
+Tanda del 27 de noviembre de 2026: primera prueba de Silvia con su cuenta,
+un audio sobre el formato del examen y el Excel
+`Temarios de oposiciones de Secundaria · 69 temarios · 4755 temas.xlsx`
+(en la raíz del proyecto, sin subir a git). Orden propuesto por Claude
+para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
+(la parte pequeña), 2, 3, 4 y 11; el resto, beta o después.
+
+- [ ] **1. Cómo es el examen** (Silvia, 27 de noviembre de 2026). Tipo: dato de oposiciones.
+      Contado en audio, con Biología y Geología de ejemplo. Dos partes en
+      días distintos. Primera parte, el mismo día, con media hora entre
+      uno y otro y sin móvil: examen de teoría (sacan 4 bolas del bombo,
+      eliges un tema y lo desarrollas por escrito en 2 horas) y examen
+      práctico (2 horas). Segunda parte, solo si apruebas la primera:
+      defender una programación didáctica (60 páginas como máximo, con
+      anexos, impresa) en media hora, y exponer una unidad didáctica: de
+      tus 12 unidades sacan 3 bolas, eliges una y tienes media hora. Lo
+      común a todas las especialidades son las cuatro pruebas; lo que
+      cambia es el práctico: en Biología, problemas y 2 puntos de
+      reconocimiento "de visu" (especies, rocas, minerales); en Historia,
+      un texto, una escultura y una pintura o arquitectura; en Educación
+      Física, casos como diseñar una actividad para un alumno en silla de
+      ruedas; en Física y Química y en Matemáticas, problemas; en Inglés,
+      ejercicios de vocabulario, entre otros. En Castilla-La Mancha cree
+      que salen 4 bolas en todas las especialidades; no sabe si es igual
+      en el resto de España.
+      Valoración de Claude: es lo que hace falta para la parte B (punto 6
+      de "Siguientes pasos") y para el bombo del punto 11. La duración de
+      2 horas sirve para la cuenta atrás del punto 14.
+      Falta saber: si la defensa de la programación y la unidad didáctica
+      son la misma media hora o dos; cuántas bolas salen en otras
+      comunidades (lo puede elegir el opositor, punto 11).
+
+- [ ] **2. Temarios de todas las especialidades, agrupados** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Pasa el Excel con todos los temarios y pide que no salga una lista
+      de 69 especialidades seguidas, sino agrupadas en pestañas o grupos
+      (Secundaria, FP...) para encontrar la tuya rápido. Hoy solo
+      Biología y Geología tiene temario real (75 temas); las demás tienen
+      5 temas de relleno.
+      El Excel: 69 temarios y 4.755 temas, con hoja de fuentes (norma del
+      BOE de cada temario). 63 son estatales y 6 de lenguas propias de
+      una comunidad (catalán en Illes Balears y en Catalunya, gallego,
+      valenciano y vasco en Navarra y en País Vasco). Hay dos que parecen
+      la misma especialidad con nombres distintos: "Procedimientos de
+      diagnóstico clínico y ortoprotésico" (73 temas) y "Procesos
+      diagnósticos clínicos y productos ortoprotésicos" (71).
+      Valoración de Claude: esfuerzo medio (un par de días) con el Excel
+      ya hecho: cargar los temas y montar la elección por grupos. Gratis.
+      Puede entrar antes de enero, aunque se abra solo con Biología. Los
+      grupos que propone Claude: Ciencias, Letras y Humanidades, Idiomas,
+      Lenguas de cada comunidad, Artes y Educación Física, Orientación, y
+      Formación Profesional (por familias: sanidad, informática,
+      electricidad, hostelería...). Lo decide Dani (punto 4 del mapa:
+      qué especialidades se enseñan al abrir).
+      Decidido por Dani y Silvia el 27 de noviembre: no separar en
+      "Ciencias" y "Letras"; el resto de grupos (Idiomas, Lenguas de cada
+      comunidad, Artes y Educación Física, Orientación, FP por familias)
+      les vale.
+      Falta saber: cómo se agrupan entonces Biología, Matemáticas, Lengua,
+      Historia, Filosofía, Latín, Economía, Tecnología... (Claude propone
+      un solo grupo, "Asignaturas de ESO y Bachillerato", en orden
+      alfabético); si cada opositor de FP sabe a qué familia pertenece su
+      especialidad.
+
+- [ ] **3. Repasos mejor repartidos según el momento** (Silvia, 27 de noviembre de 2026). Tipo: fallo e idea.
+      Ve temas con dos repasos en la misma semana. Pide que al principio
+      los repasos estén más espaciados y que en los últimos meses se
+      junten (ella al final estudia un tema dos veces por semana), y que
+      se le pregunte al opositor cada cuánto quiere repasar cada tema en
+      cada mes o semana.
+      Cómo está hoy: cada tema nuevo lleva 4 repasos a los 3, 7, 14 y 30
+      días, sea cual sea la fecha. Por eso los dos primeros caen casi
+      seguidos: no es un fallo, pero no se parece a cómo estudia ella.
+      Valoración de Claude: esfuerzo medio. Gratis. Antes de enero, si da
+      tiempo: es el centro del plan. Propuesta: elegir el ritmo de repaso
+      por etapas (por ejemplo, "lejos del examen", "últimos tres meses",
+      "último mes"), con valores por defecto.
+      Respuesta (27 de noviembre): que lo elija cada opositor; por
+      defecto, cada tantos días como temas lleva (20 temas, cada 20 días).
+      Va en el paso B1.
+
+- [ ] **4. Franjas horarias por día** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Que se pueda decir qué franja tienes cada día de la semana para
+      estudiar; ahora el plan reparte las sesiones "como quiere". Ya
+      estaba apuntado en el punto 6 de "Siguientes pasos" (como su Excel
+      de estudio).
+      Cómo está hoy: las horas de la semana se reparten igual entre los
+      días marcados y las sesiones no tienen hora.
+      Valoración de Claude: esfuerzo medio. Gratis. Antes de enero o en la
+      beta.
+      Respuesta (27 de noviembre): franjas con hora ("de 16:00 a
+      19:00") y varias el mismo día ("de 13:00 a 14:00 y de 16:00 a
+      19:00"). Va en el paso B2.
+
+- [ ] **5. Plan con poco tiempo: sin aviso de "no llegas" y sin dejar fuera los prácticos** (Silvia, 27 de noviembre de 2026). Tipo: fallo.
+      Hecho el 27 de noviembre de 2026 (A4), sin commit ni prueba con cuenta real.
+      No quiere el aviso de "Harían falta unas X horas a la semana, o
+      llevar menos temas": cada uno dedica su tiempo y basta con enseñar
+      cuánto queda para el examen. Tampoco le parece bien que con poco
+      tiempo el plan quite prácticos y simulacros y deje solo temas: el
+      examen tiene las dos partes y hay que repartir.
+      Cómo está hoy: las dos cosas pasan así, a propósito. Con poco
+      tiempo, los temas van primero y el práctico y el simulacro solo
+      entran si después cabe un tema nuevo con sus repasos.
+      Valoración de Claude: esfuerzo pequeño (horas). Gratis. Antes de
+      enero.
+      Falta saber: qué reparto le parece bien con poco tiempo (por
+      ejemplo, un práctico por semana siempre, pase lo que pase).
+
+- [ ] **6. Borrar el plan entero, por semanas o por meses** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 27 de noviembre de 2026 (A2), sin commit ni prueba con cuenta real.
+      Le salió un plan de 158 sesiones que no le gusta y no hay forma
+      rápida de quitarlo: no va a borrar sesiones una a una hasta abril.
+      Cómo está hoy: en Calendario solo se borra de una en una (sin pedir
+      confirmación). Recalcular sustituye lo automático, pero no lo quita.
+      Valoración de Claude: esfuerzo pequeño. Gratis. Antes de enero.
+      Propuesta: "Borrar el plan" (lo automático pendiente; lo hecho y lo
+      puesto a mano se queda), y "Borrar esta semana" y "Borrar este
+      mes", con confirmación.
+
+- [ ] **7. "Mover a" otro día** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 27 de noviembre de 2026 (A3), sin commit ni prueba con cuenta real.
+      Cuando algo no lo hace en el día, quiere pasarlo al siguiente o un
+      botón "Mover a" para elegir el día.
+      Cómo está hoy: en Hoy existe "Dejar para mañana" (y "Hacerla hoy"
+      para lo atrasado); a otro día solo desde Calendario, editando la
+      sesión.
+      Valoración de Claude: esfuerzo pequeño. Gratis. Antes de enero.
+
+- [ ] **8. El porcentaje de Progreso confunde** (Silvia, 27 de noviembre de 2026). Tipo: duda e idea.
+      Hecho el 27 de noviembre de 2026 (A7, la parte pequeña; la vista semanal sigue pendiente (E2)), sin commit ni prueba con cuenta real.
+      Le sale 33 % y no sabe si es del día o del total. Cree que un 100 %
+      del total no es realista (se repasa hasta el examen) y que el
+      porcentaje debería ser del día o de la semana y estar en Hoy. Pide
+      también poder planificar la semana entera (planning o calendario
+      semanal), y que ahí sí haya un porcentaje.
+      Cómo está hoy: es una media de temas estudiados, temas con resumen,
+      prácticos dominados y sesiones cumplidas desde el principio.
+      Valoración de Claude: esfuerzo pequeño para quitar el porcentaje
+      general y poner "hoy: 2 de 3" y "esta semana: 60 %" en Hoy; medio
+      para la vista semanal del calendario. Gratis. Lo pequeño antes de
+      enero; la vista semanal en la beta.
+
+- [ ] **9. Premios, premio por entrar cada día y clasificación** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Quiere premiar el progreso, un premio por abrir la app cada mañana
+      (para que sea lo primero que abran) y una clasificación con apodos:
+      solo con los de tu especialidad, con todos, o las dos. No sabe qué
+      se puede dar de premio.
+      Cómo está hoy: hay experiencia por sesión hecha, racha y 10 niveles;
+      no hay logros, premios ni clasificación.
+      Valoración de Claude: premio diario y medallas, esfuerzo medio,
+      gratis, beta. La clasificación es grande: apodos, privacidad (quién
+      ve qué) y evitar trampas (marcar sesiones sin hacerlas); después de
+      abrir, cuando haya gente. Ideas de premio sin coste: medallas
+      ("primera vuelta al temario", "10 simulacros"), "día libre" que
+      protege la racha, colores o fondos del bombo, y más adelante días de
+      prueba del plan de pago.
+      Falta saber: qué la motivaría a ella; si la clasificación sería por
+      experiencia, por horas o por racha.
+
+- [ ] **10. En Temas, que no salgan los que no llevas** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 27 de noviembre de 2026 (A5), sin commit ni prueba con cuenta real.
+      Le gusta ver el bombo con las bolas, pero cuando ya has elegido tus
+      temas le confunde que sigan saliendo los que no llevas. Podrían ir
+      a otra pantalla o esconderse, sin perder la opción de añadirlos.
+      Cómo está hoy: se ven siempre los 75; hay un filtro "Elegidos".
+      Valoración de Claude: esfuerzo pequeño. Gratis. Antes de enero.
+      Propuesta: con temas elegidos, la lista enseña solo los tuyos y
+      abajo un "Ver los que no llevo (N)".
+
+- [ ] **11. Bombo que gira y calculadora de probabilidad** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Un bombo de verdad que gira y saca bolas, para que el opositor vea
+      qué posibilidades tiene de que le salga un tema suyo. Se elige
+      cuántas bolas salen (en Castilla-La Mancha, 4) y cuántos temas
+      llevas, aunque si ya marcó sus bolas se coge de ahí.
+      Cómo está hoy: no existe. La calculadora ya estaba apuntada en el
+      punto 6 de "Siguientes pasos".
+      Valoración de Claude: esfuerzo medio (la cuenta es fácil; la
+      animación es lo que lleva tiempo). Gratis, y muy buena para enseñar
+      la app en redes. Antes de enero si da tiempo, si no en la beta.
+      Ejemplo de la cuenta: con 75 temas, 4 bolas y 20 temas preparados,
+      la probabilidad de que salga al menos uno tuyo es del 72 %.
+
+- [ ] **12. Doble comprobación en "Llevar todos"** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 27 de noviembre de 2026 (A1), sin commit ni prueba con cuenta real.
+      Que pregunte antes de marcar todos los temas de golpe.
+      Cómo está hoy: "No llevar ninguno" ya pregunta; "Llevar todos" no.
+      Valoración de Claude: esfuerzo pequeño (minutos). Gratis. Antes de
+      enero.
+
+- [ ] **13. Elegir temas tocando las bolas en Inicio** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 27 de noviembre de 2026 (A6, en Inicio y en Temas), sin commit ni prueba con cuenta real.
+      Echa de menos elegir tocando las bolas: es lo más rápido y visual.
+      Después, quien quiera abre cada tema y dice cómo lo lleva.
+      Cómo está hoy: el bombo de Inicio es solo para mirar; las bolas se
+      pulsan en Temas, y al pulsar se abre la ficha del tema.
+      Valoración de Claude: esfuerzo pequeño o medio. Gratis. Antes de
+      enero. Propuesta: tocar una bola la elige o la quita, sin abrir
+      nada; la ficha, con una pulsación larga o desde la lista.
+      Falta saber: si lo quiere en Inicio, en Temas o en los dos.
+
+- [ ] **14. Simulacro con cuenta atrás a pantalla completa** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Un botón "Empezar simulacro" que pone la pantalla entera en el
+      morado de OpoLab con una cuenta atrás de 2 horas, para que el
+      opositor siga dentro de la app mientras lo hace. Se abriría al
+      pulsar una sesión de simulacro del día, o desde una pestaña propia
+      "Simulacros".
+      Cómo está hoy: no existe; el simulacro es una sesión más sin tiempo.
+      Valoración de Claude: esfuerzo medio. Gratis. Beta. Ojo: en el móvil
+      la pantalla se apaga si no se toca; hay forma de evitarlo en la
+      mayoría de los navegadores.
+      Falta saber: si quiere también el día completo (2 h de teoría, media
+      hora de descanso y 2 h de práctico); si avisa al quedar 15 minutos;
+      si al terminar se marca la sesión como hecha.
+
+- [ ] **15. Vista de varios meses o del año, con notas** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Mantener el calendario como está (le parece muy intuitivo) y añadir
+      dentro otra pestaña con varios meses a la vista, los días que
+      quedan para el examen y notas por mes para organizarse a largo
+      plazo: un planificador mensual o anual menos detallado.
+      Cómo está hoy: solo hay vista de un mes.
+      Valoración de Claude: esfuerzo medio. Gratis. Beta.
+      Falta saber: qué pondría en las notas de un mes (ejemplo real) y
+      qué tiene que verse en cada día de esa vista (solo si hay estudio,
+      o el tipo de sesión).
+
+- [ ] **16. Sacar el planning en PDF** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Descargar en PDF el planning semanal, mensual o trimestral (también
+      con lo que ella ha puesto a mano) para tenerlo en el móvil como
+      foto o documento. Si cambia algo, lo vuelve a descargar. Le parece
+      muy importante.
+      Cómo está hoy: no existe. Estaba apuntado exportar a Google Calendar
+      (punto 6 de "Siguientes pasos"), no el PDF.
+      Valoración de Claude: esfuerzo medio. Gratis. Beta.
+      Falta saber: qué tiene que salir en cada día (título, tipo, tiempo)
+      y si lo quiere también como imagen.
+
+- [ ] **17. Vender temas, como Esquematízate** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Le gusta https://editorial-esquematizate.es/temario-oposiciones-biologia-secundaria-72-temas/
+      (cómo está organizada, con el botón de WhatsApp) y le ha dado la
+      idea de vender temas desde OpoLab.
+      Cómo está hoy: no existe; OpoLab no tiene temas desarrollados, solo
+      los títulos oficiales.
+      Valoración de Claude: es una decisión de negocio, no de código:
+      quién los escribe, derechos, precio. La tienda en sí es medio; los
+      temas, grande. Después de abrir. Decide Dani.
+      Falta saber: si escribiría ella los temas de Biología y cuántos
+      tiene hechos.
 
 ### Revisado
 
