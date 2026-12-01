@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 27 de noviembre de 2026 (buzón de Silvia).
+Última actualización: 1 de diciembre de 2026 (A8, entradas 18 y 19 del buzón).
 
 ## Qué es
 
@@ -29,7 +29,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   antes del buzón). Fase A hecha el 27 de noviembre (commit en
   `opolab-v2`, sin subir a GitHub ni publicar). Para el próximo día: 1)
   probar la fase A con una cuenta de prueba (lo que guarda: bolas de
-  Inicio, borrar varias sesiones, mover a otro día) y subirla; 2) fase B
+  Inicio, borrar varias sesiones, mover a otro día y, desde el 1 de
+  diciembre, A8: sesión a mano enlazada a un tema o práctico) y subirla; 2) fase B
   con Fable: las respuestas de Silvia ya están en B0. Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, todas las especialidades,
   clasificación, parte B y "vender temas" como "próximamente"), aunque
@@ -233,6 +234,21 @@ otro día). Hay que probarlo con una cuenta de prueba antes de subir.
       "2 de 3"; ahora también una barra "Esta semana" (de lunes a domingo,
       sin descansos). El círculo de Progreso pasa a ser el de la semana.
       Arrastra: capturas de Progreso en el vídeo, si sale.
+- [x] A8 [19] (añadido el 1 de diciembre) Añadir sesión a mano en
+      Calendario enlazada a un tema o a un práctico. Con tipo "Tema" sale
+      "Qué tema" (solo los que llevas) y "Qué toca" (Estudiar, Repasar,
+      Simulacro); con "Práctico", "Qué práctico". El título se pone solo
+      con el mismo formato que el plan ("Repaso: Tema 7"), así que al
+      completarla cuenta igual que una del plan: tema estudiado, repaso o
+      simulacro en Temas, intento en Prácticos, y su XP. "Otro (lo escribo
+      yo)" deja la sesión libre de antes. Título con
+      `linkedSessionTitle` en `lib/study/sessions.ts` (con prueba).
+      Comprobado: tipos, estilo, 64 pruebas y `/dev-preview/calendario`.
+      Para probar con cuenta: añadir "Repasar" de un tema, completarla y
+      ver en Temas que sube su contador de repasos; lo mismo con un
+      práctico. No toca la edición de sesiones ya creadas (siguen sin
+      poder enlazarse después).
+      Arrastra: nada de portada ni correo; el mapa funcional, sí.
 
 **Fase B. El plan como estudia Silvia** (medio; necesita sus números)
 
@@ -616,6 +632,21 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       temas, grande. Después de abrir. Decide Dani.
       Falta saber: si escribiría ella los temas de Biología y cuántos
       tiene hechos.
+
+- [ ] **18. Borrar el calendario sin ir día por día** (Silvia, 1 de diciembre de 2026). Tipo: fallo.
+      Dice que si el plan no le gusta no puede quitarlo y tiene que ir
+      día por día.
+      Cómo está: es la entrada 6, ya hecha en la fase A (A2, "Borrar
+      varias sesiones" en Calendario). Silvia no la ha visto porque la
+      fase A aún no está subida a opolab.net. No hay nada nuevo que hacer:
+      subir la fase A y enseñárselo.
+
+- [ ] **19. Sesiones a mano enlazadas con tus temas y prácticos** (Silvia, 1 de diciembre de 2026). Tipo: fallo.
+      Al añadir una sesión en Calendario quiere un desplegable con los
+      temas que lleva y otro con sus prácticos, para que cuente en el
+      progreso y no solo sume XP.
+      Hecho el 1 de diciembre de 2026 (paso A8), sin commit ni prueba con
+      cuenta real.
 
 ### Revisado
 

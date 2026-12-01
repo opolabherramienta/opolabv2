@@ -1,4 +1,9 @@
-import { CalendarClient, type CalendarSession } from "@/components/calendar/calendar-client";
+import {
+  CalendarClient,
+  type CalendarPracticalOption,
+  type CalendarSession,
+  type CalendarTopicOption,
+} from "@/components/calendar/calendar-client";
 import { GeneratePlanCard } from "@/components/plan/GeneratePlanCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { loadCalendarTasks, needsOnboarding } from "@/lib/study/load";
@@ -14,6 +19,7 @@ type CalendarTaskStatus = "pending" | "completed" | "cancelled";
 
 type UserOppositionProfile = {
   onboarding_completed: boolean | null;
+  specialty_id: string | null;
 };
 
 type CalendarTask = {
@@ -76,7 +82,7 @@ export default async function CalendarioPage() {
 
   const profileResult = await supabase
     .from("user_opposition_profiles")
-    .select("onboarding_completed")
+    .select("onboarding_completed, specialty_id")
     .eq("user_id", user.id)
     .maybeSingle();
   const profile = profileResult.data as UserOppositionProfile | null;
@@ -85,11 +91,52 @@ export default async function CalendarioPage() {
     redirect("/onboarding");
   }
 
-  const tasksResult = await loadCalendarTasks<CalendarTask>(
-    supabase,
-    user.id,
-    "id, title, description, task_date, task_type, status, completed_at, created_at, user_topic_id, user_practical_id, estimated_duration_minutes, is_auto_generated",
+  const specialtyId = profile?.specialty_id ?? null;
+  const [tasksResult, baseTopicsResult, userTopicsResult, practicalsResult] = await Promise.all([
+    loadCalendarTasks<CalendarTask>(
+      supabase,
+      user.id,
+      "id, title, description, task_date, task_type, status, completed_at, created_at, user_topic_id, user_practical_id, estimated_duration_minutes, is_auto_generated",
+    ),
+    specialtyId
+      ? supabase
+          .from("base_topics")
+          .select("id, topic_number, title")
+          .eq("specialty_id", specialtyId)
+          .eq("is_active", true)
+          .order("topic_number", { ascending: true })
+      : Promise.resolve({ data: [], error: null }),
+    supabase
+      .from("user_topics")
+      .select("id, base_topic_id")
+      .eq("user_id", user.id)
+      .eq("is_selected", true),
+    supabase
+      .from("user_practicals")
+      .select("id, name")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: true }),
+  ]);
+  // What a session put by hand can be tied to: the topics you study and your
+  // practicals. A failure here only leaves the lists empty.
+  const chosenTopics = new Map(
+    ((userTopicsResult.data ?? []) as Array<{ id: string; base_topic_id: string }>).map(
+      (row) => [row.base_topic_id, row.id],
+    ),
   );
+  const topicOptions: CalendarTopicOption[] = (
+    (baseTopicsResult.data ?? []) as Array<{ id: string; topic_number: number | null; title: string }>
+  )
+    .filter((topic) => chosenTopics.has(topic.id))
+    .map((topic) => ({
+      userTopicId: chosenTopics.get(topic.id) as string,
+      baseTopicId: topic.id,
+      number: topic.topic_number,
+      title: topic.title,
+    }));
+  const practicalOptions: CalendarPracticalOption[] = (
+    (practicalsResult.data ?? []) as Array<{ id: string; name: string }>
+  ).map((practical) => ({ id: practical.id, name: practical.name }));
   const tasks = tasksResult.data ?? [];
   const sessions: CalendarSession[] = tasks.map((task) => ({
     id: task.id,
@@ -137,6 +184,8 @@ export default async function CalendarioPage() {
       <CalendarClient
         initialSessions={sessions}
         key={`${tasks.length}-${sessionsVersion}`}
+        practicalOptions={practicalOptions}
+        topicOptions={topicOptions}
         userId={user.id}
       />
     </div>

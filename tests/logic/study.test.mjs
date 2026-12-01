@@ -24,7 +24,7 @@ function load(file) {
 
 const { generateStudyPlan, REVIEW_OFFSETS } = load('lib/study/planner.ts');
 const { summarizeGame, getLevel, getSessionXp, getCompletionXp } = load('lib/study/gamification.ts');
-const { getSessionKind, addDays, daysBetween } = load('lib/study/sessions.ts');
+const { getSessionKind, addDays, daysBetween, linkedSessionTitle } = load('lib/study/sessions.ts');
 
 const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
 function topics(count, overrides = {}) {
@@ -626,4 +626,20 @@ test('the week percentage counts Monday to Sunday, without rests or cancelled', 
   assert.equal(week.total, 3);
   assert.equal(week.percent, 67);
   assert.equal(buildWeekProgress([], '2026-11-26').percent, 0);
+});
+
+test('sessions put by hand on a topic or practical read back as the right kind', () => {
+  const topic = { number: 12, title: 'La célula eucariota' };
+  const cases = [
+    ['study', 'study_topic', 'Tema 12: La célula eucariota'],
+    ['review', 'study_topic', 'Repaso: Tema 12'],
+    ['simulation', 'study_topic', 'Simulacro: Tema 12'],
+  ];
+  for (const [kind, taskType, title] of cases) {
+    assert.equal(linkedSessionTitle(kind, topic), title);
+    assert.equal(getSessionKind(taskType, linkedSessionTitle(kind, topic)), kind);
+  }
+  const practical = linkedSessionTitle('practical', { title: 'Disección de corazón' });
+  assert.equal(practical, 'Práctico: Disección de corazón');
+  assert.equal(getSessionKind('practical', practical), 'practical');
 });

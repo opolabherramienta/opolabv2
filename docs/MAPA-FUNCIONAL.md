@@ -170,7 +170,7 @@ El mes entero con tus sesiones.
   hecha).
 - ✅ Pulsar un día: ver sus sesiones, marcarlas, editarlas (título, día,
   tipo, estado, notas) o borrarlas.
-- ✅ Añadir una sesión a mano (qué vas a hacer, tipo, día, notas).
+- ✅ Añadir una sesión a mano (tipo, día, notas). Con tipo Tema o Práctico se elige de un desplegable uno de tus temas (y si toca estudiar, repasar o simulacro) o de tus prácticos, y al completarla cuenta en su progreso; o "Otro" para escribirla libre.
 - ✅ Crear o recalcular el plan.
 - ⚠️ Borrar una sesión suelta no pide confirmación.
 - ✅ "Borrar varias sesiones": esta semana, este mes o todo el plan

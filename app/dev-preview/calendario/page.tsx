@@ -63,7 +63,19 @@ export default function CalendarPreviewPage() {
         description="Reparte tus sesiones por días y marca lo que vas cumpliendo."
         title="Calendario"
       />
-      <CalendarClient initialSessions={sessions} userId="preview" />
+      <CalendarClient
+        initialSessions={sessions}
+        practicalOptions={[
+          { id: "p1", name: "Claves dicotómicas" },
+          { id: "p2", name: "Cortes geológicos" },
+        ]}
+        topicOptions={[
+          { userTopicId: "u3", baseTopicId: "b3", number: 3, title: "La célula eucariota" },
+          { userTopicId: "u7", baseTopicId: "b7", number: 7, title: "Metabolismo celular" },
+          { userTopicId: "u15", baseTopicId: "b15", number: 15, title: "El sistema inmunitario" },
+        ]}
+        userId="preview"
+      />
     </div>
   );
 }

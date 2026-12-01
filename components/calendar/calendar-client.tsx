@@ -8,6 +8,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { fieldClasses } from "@/components/ui/Input";
 import { Chip } from "@/components/ui/Progress";
 import { getCompletionXp } from "@/lib/study/gamification";
+import { linkedSessionTitle } from "@/lib/study/sessions";
 import { revertsProgressOnDelete, syncSessionProgress } from "@/lib/study/progress-sync";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyError } from "@/lib/errors";
@@ -56,9 +57,33 @@ type CalendarTaskPayload = {
   completed_at: string | null;
 };
 
+/** A topic you study, to tie a session put by hand to it. */
+export type CalendarTopicOption = {
+  userTopicId: string;
+  baseTopicId: string;
+  number: number | null;
+  title: string;
+};
+
+/** One of your practicals, to tie a session put by hand to it. */
+export type CalendarPracticalOption = {
+  id: string;
+  name: string;
+};
+
+type TopicWork = "study" | "review" | "simulation";
+
+const topicWorkOptions: Array<{ value: TopicWork; label: string }> = [
+  { value: "study", label: "Estudiar" },
+  { value: "review", label: "Repasar" },
+  { value: "simulation", label: "Simulacro" },
+];
+
 type CalendarClientProps = {
   initialSessions: CalendarSession[];
   userId: string;
+  topicOptions?: CalendarTopicOption[];
+  practicalOptions?: CalendarPracticalOption[];
 };
 
 type CalendarDay = {
@@ -533,8 +558,17 @@ function SessionRow({
   );
 }
 
-export function CalendarClient({ initialSessions, userId }: CalendarClientProps) {
+export function CalendarClient({
+  initialSessions,
+  userId,
+  topicOptions = [],
+  practicalOptions = [],
+}: CalendarClientProps) {
   const supabase = createClient();
+  // "" = not tied to anything: a free session, as before.
+  const [newTopicId, setNewTopicId] = useState("");
+  const [newTopicWork, setNewTopicWork] = useState<TopicWork>("study");
+  const [newPracticalId, setNewPracticalId] = useState("");
   const [sessions, setSessions] = useState(initialSessions);
   const [savingIds, setSavingIds] = useState<Set<string>>(new Set());
   const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set());
@@ -615,7 +649,22 @@ export function CalendarClient({ initialSessions, userId }: CalendarClientProps)
   async function createSession(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const title = newTitle.trim();
+    // Tied to a topic or practical, the title is written for you, so the
+    // calendar knows whether it is studying, a review or a mock exam, and
+    // completing it moves that topic or practical forward.
+    const linkedTopic =
+      newTaskType === "study_topic"
+        ? topicOptions.find((topic) => topic.userTopicId === newTopicId)
+        : undefined;
+    const linkedPractical =
+      newTaskType === "practical"
+        ? practicalOptions.find((practical) => practical.id === newPracticalId)
+        : undefined;
+    const title = linkedTopic
+      ? linkedSessionTitle(newTopicWork, linkedTopic)
+      : linkedPractical
+        ? linkedSessionTitle("practical", { title: linkedPractical.name })
+        : newTitle.trim();
 
     if (!title) {
       setError("Escribe un título para crear la sesión.");
@@ -627,14 +676,20 @@ export function CalendarClient({ initialSessions, userId }: CalendarClientProps)
       return;
     }
 
-    const payload = buildPayload(userId, {
-      title,
-      description: newDescription,
-      taskDate: newTaskDate,
-      taskType: newTaskType,
-      status: newStatus,
-      completedAt: newStatus === "completed" ? new Date().toISOString() : null,
-    });
+    const payload = {
+      ...buildPayload(userId, {
+        title,
+        description: newDescription,
+        taskDate: newTaskDate,
+        taskType: newTaskType,
+        status: newStatus,
+        completedAt: newStatus === "completed" ? new Date().toISOString() : null,
+      }),
+      ...(linkedTopic
+        ? { user_topic_id: linkedTopic.userTopicId, base_topic_id: linkedTopic.baseTopicId }
+        : {}),
+      ...(linkedPractical ? { user_practical_id: linkedPractical.id } : {}),
+    };
 
     setError("");
     setCreating(true);
@@ -668,6 +723,9 @@ export function CalendarClient({ initialSessions, userId }: CalendarClientProps)
       setNewDescription("");
       setNewTaskDate(createdSession.taskDate);
       setNewTaskType(defaultTaskType);
+      setNewTopicId("");
+      setNewTopicWork("study");
+      setNewPracticalId("");
       setIsFormOpen(false);
     } catch (saveError) {
       console.error("Error guardando sesión:", saveError);
@@ -1163,18 +1221,6 @@ export function CalendarClient({ initialSessions, userId }: CalendarClientProps)
               className="edge animate-rise grid grid-cols-1 gap-4 p-4"
               onSubmit={createSession}
             >
-              <label className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700">
-                Qué vas a hacer
-                <input
-                  autoFocus
-                  className={fieldClasses}
-                  disabled={creating}
-                  onChange={(event) => setNewTitle(event.target.value)}
-                  placeholder="Estudiar tema 12"
-                  value={newTitle}
-                />
-              </label>
-
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold text-slate-700">
                   Tipo
@@ -1208,6 +1254,104 @@ export function CalendarClient({ initialSessions, userId }: CalendarClientProps)
                   })}
                 </div>
               </fieldset>
+
+              {newTaskType === "study_topic" ? (
+                <label className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700">
+                  Qué tema
+                  <select
+                    className={fieldClasses}
+                    disabled={creating}
+                    onChange={(event) => setNewTopicId(event.target.value)}
+                    value={newTopicId}
+                  >
+                    <option value="">Otro (lo escribo yo)</option>
+                    {topicOptions.map((topic) => (
+                      <option key={topic.userTopicId} value={topic.userTopicId}>
+                        {topic.number === null ? topic.title : `${topic.number}. ${topic.title}`}
+                      </option>
+                    ))}
+                  </select>
+                  {topicOptions.length === 0 ? (
+                    <span className="text-xs font-normal text-slate-500">
+                      Elige en Temas los que llevas y saldrán aquí.
+                    </span>
+                  ) : null}
+                </label>
+              ) : null}
+
+              {newTaskType === "study_topic" && newTopicId ? (
+                <fieldset>
+                  <legend className="mb-2 text-sm font-semibold text-slate-700">
+                    Qué toca
+                  </legend>
+                  <div className="grid grid-cols-3 gap-2">
+                    {topicWorkOptions.map((option) => {
+                      const isActive = newTopicWork === option.value;
+
+                      return (
+                        <button
+                          aria-pressed={isActive}
+                          className={[
+                            "flex h-11 min-w-0 items-center justify-center rounded-xl border-2 px-1 text-sm font-bold transition-colors",
+                            isActive
+                              ? "border-violet-500 bg-violet-50 text-violet-700"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300",
+                          ].join(" ")}
+                          disabled={creating}
+                          key={option.value}
+                          onClick={() => setNewTopicWork(option.value)}
+                          type="button"
+                        >
+                          <span className="truncate">{option.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              ) : null}
+
+              {newTaskType === "practical" ? (
+                <label className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700">
+                  Qué práctico
+                  <select
+                    className={fieldClasses}
+                    disabled={creating}
+                    onChange={(event) => setNewPracticalId(event.target.value)}
+                    value={newPracticalId}
+                  >
+                    <option value="">Otro (lo escribo yo)</option>
+                    {practicalOptions.map((practical) => (
+                      <option key={practical.id} value={practical.id}>
+                        {practical.name}
+                      </option>
+                    ))}
+                  </select>
+                  {practicalOptions.length === 0 ? (
+                    <span className="text-xs font-normal text-slate-500">
+                      Añade tus prácticos en Prácticos y saldrán aquí.
+                    </span>
+                  ) : null}
+                </label>
+              ) : null}
+
+              {(newTaskType === "study_topic" && newTopicId) ||
+              (newTaskType === "practical" && newPracticalId) ? (
+                <p className="rounded-xl bg-violet-50 px-3 py-2 text-xs text-violet-800">
+                  Al completarla, cuenta en tu progreso de{" "}
+                  {newTaskType === "practical" ? "Prácticos" : "Temas"}, además de sumar XP.
+                </p>
+              ) : (
+                <label className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700">
+                  Qué vas a hacer
+                  <input
+                    className={fieldClasses}
+                    disabled={creating}
+                    onChange={(event) => setNewTitle(event.target.value)}
+                    placeholder={newTaskType === "rest" ? "Descanso" : "Estudiar tema 12"}
+                    value={newTitle}
+                  />
+                </label>
+              )}
 
               <label className="grid grid-cols-1 min-w-0 gap-2 text-sm font-semibold text-slate-700">
                 Día

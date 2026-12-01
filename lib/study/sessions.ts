@@ -6,6 +6,30 @@ export const REVIEW_PREFIX = "Repaso: ";
 export const SIMULATION_PREFIX = "Simulacro: ";
 export const PRACTICAL_PREFIX = "Práctico: ";
 
+/**
+ * Title of a session put by hand and tied to a topic or practical. It starts
+ * like the planner's, so getSessionKind reads the same kind back and
+ * completing it moves the right counter.
+ */
+export function linkedSessionTitle(
+  kind: "study" | "review" | "simulation" | "practical",
+  item: { number?: number | null; title: string },
+) {
+  const clip = (text: string, max: number) => {
+    const clean = text.trim().replace(/\s+/g, " ");
+    return clean.length <= max ? clean : `${clean.slice(0, max - 1).trimEnd()}…`;
+  };
+
+  if (kind === "practical") return `${PRACTICAL_PREFIX}${clip(item.title, 70)}`;
+
+  const label = item.number == null ? clip(item.title, 60) : `Tema ${item.number}`;
+
+  if (kind === "review") return `${REVIEW_PREFIX}${label}`;
+  if (kind === "simulation") return `${SIMULATION_PREFIX}${label}`;
+
+  return clip(item.number == null ? item.title : `Tema ${item.number}: ${item.title}`, 90);
+}
+
 export function getSessionKind(
   taskType: string | null | undefined,
   title: string | null | undefined,
