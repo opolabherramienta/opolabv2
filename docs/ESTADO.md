@@ -36,8 +36,10 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   ponga sus franjas en Ajustes, recalcule y diga si el reparto de repasos
   se parece a como estudia (B4); 2) fase C (todas las especialidades):
   hecha el 1 de diciembre, con los tres SQL ejecutados por Dani, probada
-  con la cuenta de prueba en escritorio y en móvil, subida y publicada
-  en opolab.net: fase C cerrada (detalle en la fase C). 3) Fase D con
+  con la cuenta de prueba en escritorio y en móvil, subida (commit
+  `4749f68`) y publicada en opolab.net, con Vercel y las comprobaciones
+  de GitHub en verde y la portada diciendo ya "Las 69 especialidades":
+  fase C cerrada (detalle en la fase C). 3) Fase D con
   Opus, en un chat nuevo: cómo empezarla, en "Cómo hacer la fase D",
   justo debajo de la fase D.
   Decidido por Dani el 27 de
@@ -493,7 +495,8 @@ Convendría repartirlos por la semana; preguntar a Silvia (B4).
         contarlos y Supabase devuelve como mucho 1.000 por consulta; con
         4.755 habría marcado especialidades como "próximamente" sin
         serlo. Ahora se cuentan en la base de datos.
-- [ ] C3 Lo que arrastra abrir con todas:
+- [ ] C3 Lo que arrastra abrir con todas (todo hecho salvo el vídeo, que
+      va con "Lo que hay que rehacer al final"):
       - [x] Portada: ahora "Las 69 especialidades de Secundaria, desde
         Castilla-La Mancha", con la bola 69, y "Cada tema, una bola" en
         la portada de después de abrir (1 de diciembre, en local).
