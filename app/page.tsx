@@ -152,7 +152,7 @@ export default function Home() {
             <div className="flex items-baseline justify-between gap-4">
               <p className="font-display text-xl font-extrabold">Tu temario</p>
               <p className="text-sm font-semibold text-slate-500">
-                75 temas, 75 bolas
+                Cada tema, una bola
               </p>
             </div>
             <div

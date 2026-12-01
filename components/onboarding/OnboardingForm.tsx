@@ -5,6 +5,7 @@ import { saveOnboardingAction, saveSettingsAction } from "@/app/onboarding/actio
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { SlotsEditor } from "@/components/onboarding/SlotsEditor";
+import { SpecialtyFields } from "@/components/onboarding/SpecialtyFields";
 import { resolveReviewDays, type ReviewDaysChoice } from "@/lib/study/planner";
 import { madridDateKey } from "@/lib/study/sessions";
 import { slotsFromWeeklyHours, type WeekSlots } from "@/lib/study/slots";
@@ -12,6 +13,7 @@ import { slotsFromWeeklyHours, type WeekSlots } from "@/lib/study/slots";
 type CatalogOption = {
   id: string;
   name: string;
+  slug?: string | null;
   comingSoon?: boolean;
 };
 
@@ -135,37 +137,12 @@ export function OnboardingForm({
           ))}
         </SelectField>
 
-        <SelectField
-          defaultValue={profile?.specialty_id ?? ""}
-          id="specialty_id"
-          label="Especialidad"
-          name="specialty_id"
-        >
-          {specialties.map((specialty) => {
-            // Not offered yet, unless it is the one this account already has.
-            const locked = specialty.comingSoon === true && specialty.id !== profile?.specialty_id;
-
-            return (
-              <option disabled={locked} key={specialty.id} value={specialty.id}>
-                {specialty.name}
-                {specialty.comingSoon ? " (próximamente)" : ""}
-              </option>
-            );
-          })}
-        </SelectField>
-
-        <SelectField
-          defaultValue={profile?.autonomous_community_id ?? ""}
-          id="autonomous_community_id"
-          label="Comunidad autónoma"
-          name="autonomous_community_id"
-        >
-          {autonomousCommunities.map((community) => (
-            <option key={community.id} value={community.id}>
-              {community.name}
-            </option>
-          ))}
-        </SelectField>
+        <SpecialtyFields
+          autonomousCommunities={autonomousCommunities}
+          initialCommunityId={profile?.autonomous_community_id ?? ""}
+          initialSpecialtyId={profile?.specialty_id ?? ""}
+          specialties={specialties}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

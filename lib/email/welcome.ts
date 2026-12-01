@@ -15,7 +15,7 @@ export type EmailContent = {
 const intro =
   "Ya estás en la lista de OpoLab. Te escribiremos el día que abramos, antes que a nadie.";
 const what =
-  "OpoLab es un planificador para quien prepara las oposiciones a profesorado de Secundaria. Empezamos por Biología y Geología.";
+  "OpoLab es un planificador para quien prepara las oposiciones a profesorado de Secundaria, con los temarios oficiales de sus 69 especialidades.";
 
 const bombo = {
   title: "Tu temario en bolas",

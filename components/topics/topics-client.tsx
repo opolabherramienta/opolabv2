@@ -686,7 +686,9 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
         <p className="mt-2 text-sm text-slate-500">
           {isPicking
             ? "Toca una bola para llevar ese tema; vuelve a tocarla para dejarlo."
-            : `Tus ${stats.selected} temas. Toca una bola para abrir el tema.`}
+            : stats.selected === 1
+              ? "Tu tema. Toca la bola para abrirlo."
+              : `Tus ${stats.selected} temas. Toca una bola para abrir el tema.`}
         </p>
         <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] justify-items-center gap-2">
           {bomboTopics.map((topic, index) => {

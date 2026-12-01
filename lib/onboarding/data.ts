@@ -8,6 +8,8 @@ type ServerClient = Awaited<ReturnType<typeof createClient>>;
 export type CatalogOption = {
   id: string;
   name: string;
+  /** Lo que la app sabe de cada una (grupo, lengua propia): lib/specialties. */
+  slug?: string | null;
   /** Specialty whose syllabus is not loaded yet. */
   comingSoon?: boolean;
 };
@@ -80,6 +82,12 @@ export async function loadPlanSettings(
   };
 }
 
+function topicSpecialty(embedded: unknown) {
+  const row = Array.isArray(embedded) ? embedded[0] : embedded;
+
+  return (row as { specialty_id?: string | null } | null)?.specialty_id ?? null;
+}
+
 // Catalogs and the user's own study profile, shared by onboarding and settings.
 export async function loadOnboardingData(supabase: ServerClient, userId: string) {
   const [
@@ -87,7 +95,6 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
     specialtiesResult,
     autonomousCommunitiesResult,
     profileResult,
-    topicsResult,
     planSettings,
     chosenTopicsResult,
   ] = await Promise.all([
@@ -96,14 +103,17 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
       .select("id, name")
       .eq("is_active", true)
       .order("name"),
+    // With the topic count of each one: 69 syllabi are more topics than one
+    // request returns, so they are counted in the database.
     supabase
       .from("specialties")
-      .select("id, name")
+      .select("id, name, slug, base_topics(count)")
       .eq("is_active", true)
+      .eq("base_topics.is_active", true)
       .order("name"),
     supabase
       .from("autonomous_communities")
-      .select("id, name")
+      .select("id, name, slug")
       .eq("is_active", true)
       .order("name"),
     supabase
@@ -123,9 +133,12 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
       )
       .eq("user_id", userId)
       .maybeSingle(),
-    supabase.from("base_topics").select("id, specialty_id").eq("is_active", true).limit(5000),
     loadPlanSettings(supabase, userId),
-    supabase.from("user_topics").select("base_topic_id").eq("user_id", userId).eq("is_selected", true),
+    supabase
+      .from("user_topics")
+      .select("base_topic_id, base_topics(specialty_id)")
+      .eq("user_id", userId)
+      .eq("is_selected", true),
   ]);
   const error = [
     educationStagesResult.error,
@@ -134,29 +147,19 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
     profileResult.error,
   ].find(Boolean);
 
-  const topicCounts = new Map<string, number>();
-  const specialtyOfTopic = new Map<string, string>();
-
-  for (const topic of (topicsResult.data ?? []) as Array<{
-    id: string;
-    specialty_id: string | null;
-  }>) {
-    if (topic.specialty_id) {
-      topicCounts.set(topic.specialty_id, (topicCounts.get(topic.specialty_id) ?? 0) + 1);
-      specialtyOfTopic.set(topic.id, topic.specialty_id);
-    }
-  }
-
   const profile = profileResult.data as unknown as UserOppositionProfile | null;
   // Topics the user prepares in the current specialty: the default gap
   // between reviews is as many days as this.
   const chosenTopicCount = (
-    (chosenTopicsResult.data ?? []) as Array<{ base_topic_id: string | null }>
+    (chosenTopicsResult.data ?? []) as unknown as Array<{
+      base_topic_id: string | null;
+      base_topics: unknown;
+    }>
   ).filter(
     (topic) =>
       topic.base_topic_id !== null &&
       profile?.specialty_id != null &&
-      specialtyOfTopic.get(topic.base_topic_id) === profile.specialty_id,
+      topicSpecialty(topic.base_topics) === profile.specialty_id,
   ).length;
 
   return {
@@ -167,11 +170,19 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
     profile,
     planSettings,
     chosenTopicCount,
-    specialties: ((specialtiesResult.data ?? []) as CatalogOption[]).map((specialty) => ({
+    specialties: (
+      (specialtiesResult.data ?? []) as unknown as Array<{
+        id: string;
+        name: string;
+        slug: string | null;
+        base_topics: Array<{ count: number }> | null;
+      }>
+    ).map(({ base_topics, ...specialty }) => ({
       ...specialty,
       // If the count could not be read, nothing is hidden.
-      comingSoon:
-        !topicsResult.error && (topicCounts.get(specialty.id) ?? 0) < MIN_TOPICS_TO_OFFER,
-    })),
+      comingSoon: Array.isArray(base_topics)
+        ? (base_topics[0]?.count ?? 0) < MIN_TOPICS_TO_OFFER
+        : false,
+    })) as CatalogOption[],
   };
 }

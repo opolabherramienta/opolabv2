@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { friendlyError } from "@/lib/errors";
 import { daysWithSlots, parseWeekSlots, weekMinutes } from "@/lib/study/slots";
 import { isMissingColumn } from "@/lib/supabase/missing-column";
+import { specialtyAvailableIn } from "@/lib/specialties/groups";
 
 type OnboardingActionState = {
   error: string;
@@ -140,6 +141,28 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     defaultPracticalDurationMinutes <= 0
   ) {
     return { error: "Las horas y duraciones deben ser mayores que cero." };
+  }
+
+  // A community's own language (Galician, Catalan, Valencian, Basque) is
+  // only for whoever sits the exam in that community.
+  const [specialtyResult, communityResult] = await Promise.all([
+    supabase.from("specialties").select("slug").eq("id", specialtyId).maybeSingle(),
+    supabase
+      .from("autonomous_communities")
+      .select("slug")
+      .eq("id", autonomousCommunityId)
+      .maybeSingle(),
+  ]);
+
+  if (
+    specialtyResult.data &&
+    communityResult.data &&
+    !specialtyAvailableIn(specialtyResult.data.slug, communityResult.data.slug)
+  ) {
+    return {
+      error:
+        "Esa especialidad es la lengua propia de otra comunidad. Revisa la comunidad o elige otra especialidad.",
+    };
   }
 
   const base = {

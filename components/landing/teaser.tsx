@@ -308,15 +308,16 @@ export function Teaser() {
       {/* Who goes first */}
       <section className="border-y-2 border-slate-200 bg-white">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 py-14 md:grid-cols-[auto_1fr]">
-          <Ball number={75} size="xl" state="mastered" />
+          <Ball number={69} size="xl" state="mastered" />
           <div>
             <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-              Empezamos por Biología y Geología, desde Castilla-La Mancha
+              Las 69 especialidades de Secundaria, desde Castilla-La Mancha
             </h2>
             <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600">
-              Los 75 temas ya están dentro. ¿Preparas otra especialidad o te
-              examinas en otra comunidad? Apúntate y dínoslo: así sabremos cuál
-              abrir después.
+              Los temarios oficiales ya están dentro: las asignaturas de ESO y
+              Bachillerato, los idiomas, la FP por familias y las lenguas
+              propias de cada comunidad. Empezamos por Castilla-La Mancha. ¿Te
+              examinas en otra? Apúntate y dínoslo.
             </p>
           </div>
         </div>

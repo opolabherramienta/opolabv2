@@ -17,6 +17,8 @@ function load(file, mocks) {
     if (name === '@/lib/errors') return load('lib/errors.ts', {});
     if (name === '@/lib/study/slots') return load('lib/study/slots.ts', {});
     if (name === '@/lib/supabase/missing-column') return load('lib/supabase/missing-column.ts', {});
+    if (name === '@/lib/specialties/groups') return load('lib/specialties/groups.ts', {});
+    if (name === '@/lib/specialties/catalog') return load('lib/specialties/catalog.ts', {});
     if (!(name in mocks)) throw new Error(`Unmocked dependency: ${name}`);
     return mocks[name];
   }});
@@ -121,6 +123,10 @@ const onboarding = {
   weekly_available_hours: '10', default_topic_duration_minutes: '60',
   default_practical_duration_minutes: '90', main_goal: 'Study', available_days: ['monday'],
 };
+// The action looks up the slugs of the chosen specialty and community.
+function slugLookup(slugs = { specialties: 'biologia-y-geologia', autonomous_communities: 'castilla-la-mancha' }) {
+  return (name) => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { slug: slugs[name] }, error: null }) }) }) });
+}
 for (const signedIn of [false, true]) {
   test(`onboarding direct action invocation, authenticated=${signedIn}`, async () => {
     let writes = 0;
@@ -128,7 +134,7 @@ for (const signedIn of [false, true]) {
       'next/navigation': { redirect },
       '@/lib/supabase/server': { createClient: async () => ({
         auth: { getUser: async () => ({ data: { user: signedIn ? { id: 'real-user' } : null }, error: null }) },
-        from: (name) => ({ upsert: async (payload, options) => {
+        from: (name) => ({ ...slugLookup()(name), upsert: async (payload, options) => {
           writes++;
           assert.equal(name, 'user_opposition_profiles');
           assert.equal(payload.user_id, 'real-user');
@@ -151,7 +157,7 @@ test('study slots replace hours and days, and still save before the new columns 
     'next/navigation': { redirect },
     '@/lib/supabase/server': { createClient: async () => ({
       auth: { getUser: async () => ({ data: { user: { id: 'real-user' } }, error: null }) },
-      from: () => ({ upsert: async (payload) => {
+      from: (name) => ({ ...slugLookup()(name), upsert: async (payload) => {
         payloads.push(payload);
         return { error: missingColumns && 'study_slots' in payload
           ? { code: 'PGRST204', message: "Could not find the 'study_slots' column of 'user_opposition_profiles' in the schema cache" }
@@ -189,6 +195,22 @@ test('study slots replace hours and days, and still save before the new columns 
   const result = await saveSettingsAction({}, form({ ...withSlots, study_slots: '{}' }));
   assert.match(result.error, /franja/);
   assert.equal(payloads.length, 0);
+});
+test('a community language cannot be saved for another community', async () => {
+  let writes = 0;
+  const { saveOnboardingAction } = load('app/onboarding/actions.ts', {
+    'next/navigation': { redirect },
+    '@/lib/supabase/server': { createClient: async () => ({
+      auth: { getUser: async () => ({ data: { user: { id: 'real-user' } }, error: null }) },
+      from: (name) => ({
+        ...slugLookup({ specialties: 'lengua-gallega-y-literatura', autonomous_communities: 'castilla-la-mancha' })(name),
+        upsert: async () => { writes++; return { error: null }; },
+      }),
+    }) },
+  });
+  const result = await saveOnboardingAction({}, form(onboarding));
+  assert.match(result.error, /lengua propia/);
+  assert.equal(writes, 0);
 });
 for (const success of [false, true]) {
   test(`PKCE callback has a fixed destination, success=${success}`, async () => {

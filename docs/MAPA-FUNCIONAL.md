@@ -15,8 +15,9 @@ La web está en modo "próximamente": no se puede crear cuenta. Quien ya
 tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 
 **Página "próximamente"**
-- ✅ Dice "Abrimos en enero de 2027" y "Empezamos por Biología y Geología,
-  desde Castilla-La Mancha. Los 75 temas ya están dentro".
+- ✅ Dice "Abrimos en enero de 2027" y "Las 69 especialidades de
+  Secundaria, desde Castilla-La Mancha" (temarios oficiales: ESO y
+  Bachillerato, idiomas, FP por familias y lenguas propias).
 - ✅ Explica el bombo, el plan que se hace solo, los repasos (a la semana
   y después por rondas, más seguidas al acercarse el examen) y la racha,
   experiencia y niveles. Con el vídeo de un minuto (⚠️ el vídeo aún enseña
@@ -24,9 +25,9 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 - ✅ Formulario de lista de espera: correo (obligatorio), especialidad y
   comunidad (opcionales, con "Prefiero no decirlo") y casilla de
   consentimiento.
-  - Especialidades del formulario (lista fija): Biología y Geología, Física
-    y Química, Matemáticas, Lengua, Geografía e Historia, Inglés, Educación
-    Física, Tecnología, Orientación Educativa y "Otra".
+  - Especialidades del formulario: las 69, por los mismos grupos que en la
+    app, las lenguas propias con su comunidad ("Lengua y Literatura Vasca
+    (Navarra)") y "Otra especialidad" al final.
   - Comunidades: las 17 más Ceuta y Melilla.
 - ✅ Al apuntarse llega un correo de bienvenida ("Estás dentro"). Dice que
   el planificador será gratis y que más adelante habrá un Coach de pago para
@@ -44,7 +45,13 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 ## Primera vez: configurar la oposición
 
 Obligatorio antes de usar la app. Pide 9 cosas de golpe:
-- Etapa educativa, especialidad, comunidad autónoma.
+- Etapa educativa, comunidad autónoma y especialidad (en ese orden). Las
+  especialidades salen por grupos: Asignaturas de ESO y Bachillerato,
+  Idiomas, Lenguas de cada comunidad, Artes y Educación Física,
+  Orientación y FP por familias ("FP · Sanidad", "FP · Informática y
+  comunicaciones"...). Las lenguas propias (gallego, catalán, valenciano,
+  euskera) solo salen si eliges su comunidad, y no se pueden guardar con
+  otra.
 - Fecha del examen (opcional desde el 26 de noviembre; no admite fechas
   pasadas).
 - Tus franjas de estudio: por cada día de la semana, a qué horas estudias
@@ -64,8 +71,10 @@ Cosas a saber:
 - ✅ Cada día tiene el tiempo de sus franjas: se puede decir "el martes 3
   horas y el jueves 1". ❌ No se pueden marcar vacaciones o semanas
   bloqueadas.
-- ⚠️ Solo Biología y Geología tiene temario real (75 temas). Las otras
-  especialidades del desplegable tienen 5 temas de relleno.
+- ✅ Las 69 especialidades del Excel de Silvia con su temario oficial
+  (4.755 temas, de 49 a 75 por especialidad). ⚠️ Los enunciados vienen de
+  transcripciones de academias (Oporama, Convocia...) y pueden traer
+  alguna errata; Biología y Geología es la única revisada.
 
 ## El menú
 

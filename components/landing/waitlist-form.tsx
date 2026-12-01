@@ -7,21 +7,12 @@ import { Button } from "@/components/ui/Button";
 import { ConfettiBurst } from "@/components/ui/Confetti";
 import { Icon } from "@/components/ui/Icon";
 import { fieldClasses } from "@/components/ui/Input";
+import { catalogSpecialtyGroups } from "@/lib/specialties/groups";
 
 const initialState: WaitlistState = { status: "idle", message: "" };
 
-const specialties = [
-  "Biología y Geología",
-  "Física y Química",
-  "Matemáticas",
-  "Lengua Castellana y Literatura",
-  "Geografía e Historia",
-  "Inglés",
-  "Educación Física",
-  "Tecnología",
-  "Orientación Educativa",
-  "Otra especialidad",
-];
+// All 69, by groups, as in the app's settings.
+const specialtyGroups = catalogSpecialtyGroups();
 
 const communities = [
   "Castilla-La Mancha",
@@ -97,11 +88,16 @@ export function WaitlistForm() {
             Especialidad
             <select className={`${fieldClasses} min-w-0`} defaultValue="" name="specialty">
               <option value="">Prefiero no decirlo</option>
-              {specialties.map((specialty) => (
-                <option key={specialty} value={specialty}>
-                  {specialty}
-                </option>
+              {specialtyGroups.map((group) => (
+                <optgroup key={group.id} label={group.label}>
+                  {group.options.map((specialty) => (
+                    <option key={specialty} value={specialty}>
+                      {specialty}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
+              <option value="Otra especialidad">Otra especialidad</option>
             </select>
           </label>
           <label className="grid min-w-0 grid-cols-1 gap-1.5 text-sm font-semibold text-slate-700">

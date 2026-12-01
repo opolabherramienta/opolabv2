@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 1 de diciembre de 2026 (fase B cerrada: subida y publicada en opolab.net).
+Última actualización: 1 de diciembre de 2026 (fase C cerrada: probada en escritorio y móvil, subida y publicada en opolab.net).
 
 ## Qué es
 
@@ -34,8 +34,12 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   prueba. Subida el 1 de diciembre (commit `e36f588`) y publicada en
   opolab.net: fase B cerrada. Lo siguiente, por este orden: 1) que Silvia
   ponga sus franjas en Ajustes, recalcule y diga si el reparto de repasos
-  se parece a como estudia (B4); 2) fase C con Opus (todas las
-  especialidades), en un chat nuevo.
+  se parece a como estudia (B4); 2) fase C (todas las especialidades):
+  hecha el 1 de diciembre, con los tres SQL ejecutados por Dani, probada
+  con la cuenta de prueba en escritorio y en móvil, subida y publicada
+  en opolab.net: fase C cerrada (detalle en la fase C). 3) Fase D con
+  Opus, en un chat nuevo: cómo empezarla, en "Cómo hacer la fase D",
+  justo debajo de la fase D.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -422,27 +426,83 @@ Convendría repartirlos por la semana; preguntar a Silvia (B4).
 
 - [x] C0 Decidido por Dani el 27 de noviembre: se abre con todas las
       especialidades. C3 entra entero antes de abrir.
-- [ ] C1 [2] Cargar los 69 temarios del Excel (antes, mirar la pareja que
-      parece repetida: "Procedimientos de diagnóstico clínico y
-      ortoprotésico" y "Procesos diagnósticos clínicos y productos
-      ortoprotésicos"). Hoy Biología se cargó con
-      `supabase/proposals/20261123_biologia_geologia_temario.sql`; el
-      resto tiene 5 temas de relleno que hay que quitar. Las lenguas de
-      cada comunidad, solo para su comunidad.
-- [ ] C2 [2] Elegir especialidad por grupos en la configuración inicial y
-      en Ajustes (grupos en la entrada 2 del buzón). Comprobar que el
-      bombo se ve bien con 49 bolas y con 75 (hoy todo se ha probado con
-      75).
+- [x] C1 [2] Cargar los 69 temarios del Excel. Hecho el 1 de diciembre:
+      Dani ejecutó en Supabase > SQL Editor los tres archivos
+      `supabase/proposals/20261201_todos_los_temarios_1de3.sql`,
+      `..._2de3.sql` y `..._3de3.sql`. Comprobado después: 69
+      especialidades activas, 4.755 temas, ninguno de relleno, de 49 a 75
+      por especialidad.
+      - Al ejecutarlos, Supabase ofrece "Run and enable RLS" y da error:
+        es porque crean tablas temporales que se borran solas al acabar.
+        Lo correcto es "Run without RLS"; no queda ninguna tabla nueva.
+      - Los genera `scripts/generar-temarios.py` desde el Excel (que sigue
+        fuera de git), junto con `lib/specialties/catalog.ts` (grupos y
+        lenguas propias). Si cambia un grupo, se cambia ahí y se regenera.
+      - Los 5 temas de relleno de Geografía e Historia, Lengua, Inglés,
+        Matemáticas y Educación Física no se borran: se quedan con su id
+        (por si alguien los tenía elegidos) y con el enunciado real.
+      - Biología y Geología no se toca: el Excel trae erratas en ella
+        ("Gemorfología", "platelmitos", "los sistema morfoclimáticos") que
+        la versión cargada el 23 de noviembre no tiene. Ojo: las otras 68
+        vienen de transcripciones de academias (Oporama, Convocia, JCyL...)
+        y pueden traer erratas parecidas; nadie las ha revisado.
+      - La pareja que parecía repetida no lo es: "Procesos diagnósticos
+        clínicos y productos ortoprotésicos" es del anexo I de la Orden de
+        1 de febrero de 1996 (antiguo cuerpo de Secundaria) y
+        "Procedimientos de diagnóstico clínico y ortoprotésico" del anexo
+        II (antiguos profesores técnicos de FP). Temarios distintos: se
+        cargan las dos, en "FP · Sanidad".
+      - Nombres con mayúsculas como en el BOE y como ya estaba en la app
+        ("Física y Química", "Lengua Castellana y Literatura"). El euskera
+        sale dos veces (Navarra, 69 temas, y País Vasco, 75), cada una en
+        su comunidad.
+      - En la descripción de cada especialidad queda la norma de su
+        temario ("Temario: Orden de 1 de febrero de 1996, anexo I"); hoy
+        no se enseña en ningún sitio.
+- [x] C2 [2] Elegir especialidad por grupos en la configuración inicial y
+      en Ajustes. Hecho en local el 1 de diciembre
+      (`components/onboarding/SpecialtyFields.tsx`): primero la comunidad
+      y luego la especialidad, en un desplegable por grupos. Grupos:
+      Asignaturas de ESO y Bachillerato (propuesta de Claude, pendiente
+      de que Dani y Silvia la den por buena), Idiomas, Lenguas de cada
+      comunidad, Artes y Educación Física, Orientación y FP por familias
+      (21 familias, más "FP · Común a todas las familias" para FOL). Las
+      lenguas propias solo salen con su comunidad, y al guardar se
+      comprueba también en el servidor. Probado en Ajustes con la cuenta
+      de prueba (con la base de datos de hoy: grupos y "próximamente"
+      bien) y con pruebas automáticas (78, todas bien). Con los SQL ya
+      ejecutados, probado en Ajustes con la cuenta de prueba: con
+      Castilla-La Mancha salen 63 (las 69 menos las 6 lenguas propias),
+      ninguna "próximamente", 22 grupos de FP; con Navarra sale el euskera
+      de Navarra; al pasar a Galicia se quita el euskera elegido y sale el
+      gallego. Guardado con Servicios a la Comunidad: el bombo enseña sus
+      49 bolas bien (la 49 sola en la última fila). Vuelta a Biología: la
+      cuenta conserva sus 75 temas, 2 estudiados y 5 repasos. Sin probar:
+      en el móvil y en la configuración inicial de una cuenta nueva (es el
+      mismo formulario que Ajustes).
+      - Probado en móvil (375 px) el 1 de diciembre con la cuenta de
+        prueba: Ajustes (desplegables a todo el ancho; el nombre más
+        largo, "Operaciones y Equipos de Elaboración de Productos
+        Alimentarios", se corta con puntos suspensivos dentro del
+        desplegable, sin desbordar), Inicio (el nombre largo parte en
+        tres líneas y cabe), Temas (bombo de 71 bolas, elegir una bola,
+        enunciado largo en "Mis temas") y la portada. Arreglado de paso:
+        con un solo tema elegido decía "Tus 1 temas"; ahora "Tu tema".
+        La cuenta de prueba queda otra vez en Biología como estaba.
+      - Arreglado de paso: la configuración leía todos los temas para
+        contarlos y Supabase devuelve como mucho 1.000 por consulta; con
+        4.755 habría marcado especialidades como "próximamente" sin
+        serlo. Ahora se cuentan en la base de datos.
 - [ ] C3 Lo que arrastra abrir con todas:
-      - Portada: "Empezamos por Biología y Geología, desde Castilla-La
-        Mancha. Los 75 temas ya están dentro" y la bola 75
-        (`components/landing/teaser.tsx`), y "75 temas, 75 bolas"
-        (`app/page.tsx`).
-      - Formulario de la lista de espera: lista fija de 9 especialidades
-        y "Otra" (`components/landing/waitlist-form.tsx`). Pasar a la
-        lista completa por grupos.
-      - Correo de bienvenida: "Empezamos por Biología y Geología"
-        (`lib/email/welcome.ts`).
+      - [x] Portada: ahora "Las 69 especialidades de Secundaria, desde
+        Castilla-La Mancha", con la bola 69, y "Cada tema, una bola" en
+        la portada de después de abrir (1 de diciembre, en local).
+        Subirla después de ejecutar los SQL, que si no dice algo que aún
+        no es verdad.
+      - [x] Formulario de la lista de espera: las 69 por grupos y "Otra
+        especialidad" (1 de diciembre, en local).
+      - [x] Correo de bienvenida: "con los temarios oficiales de sus 69
+        especialidades" (1 de diciembre, en local).
       - Vídeo: escena 1 ("Biología y Geología · Secundaria", "75 temas,
         75 bolas") y escena 4 ("Llevas 0 de 75 temas").
       - Si la apertura se retrasa: "Abrimos en enero de 2027" en la
@@ -458,6 +518,33 @@ Convendría repartirlos por la semana; preguntar a Silvia (B4).
 - [ ] D2 [11] Bombo que gira y saca bolas, con la probabilidad de que
       salga un tema tuyo. Arrastra: es buen material para redes y para el
       vídeo vertical de Instagram (bloque 1).
+
+**Cómo hacer la fase D** (apuntado el 1 de diciembre al cerrar la C)
+
+- Modelo: **Opus** (tabla de modelos de arriba). La cuenta es sencilla y
+  la animación es trabajo de pantalla; no cambia las reglas del plan.
+- Cómo empezar: en un chat nuevo, "vamos a por la fase D habiendo leído
+  ESTADO", como con la C.
+- Antes de programar, que Claude confirme con Dani (y Silvia si hace
+  falta) tres cosas: 1) dónde se guarda el número de bolas: lo propuesto
+  es un dato por comunidad (Castilla-La Mancha, 4) que el opositor puede
+  cambiar en Ajustes, y eso pide un SQL nuevo (columna en
+  `autonomous_communities` y otra en `user_opposition_profiles`), con la
+  app aguantando mientras no esté ejecutado, como en la fase B; 2) si el
+  bombo que gira va en Temas, en Inicio o en las dos (hoy hay bombo en
+  `components/topics/topics-client.tsx` y
+  `components/dashboard/dashboard-bombo.tsx`); 3) la cuenta: probabilidad
+  de que de N bolas sacadas al menos una sea de tus temas, con T temas
+  en total y E elegidos: 1 - C(T-E, N) / C(T, N). Con Biología (75), 4
+  bolas y 30 temas, sale un 88 %. Con Servicios a la Comunidad (49) la
+  misma cuenta cambia: comprobarla con 49 y con 75.
+- Lo que arrastra: Ajustes y la configuración inicial (número de bolas),
+  mapa funcional, la portada si se quiere contar el bombo que gira, y el
+  vídeo vertical de Instagram (bloque 1), para el que el bombo es buen
+  material.
+- Siguen pendientes de antes y no bloquean la D: que Silvia pruebe sus
+  franjas (B4) y que Dani y Silvia den por bueno el grupo "Asignaturas
+  de ESO y Bachillerato".
 
 **Fase E. Antes de abrir** (la beta prueba lo que esté hecho; esto puede
 ir entrando durante la beta)
@@ -627,6 +714,11 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       "Ciencias" y "Letras"; el resto de grupos (Idiomas, Lenguas de cada
       comunidad, Artes y Educación Física, Orientación, FP por familias)
       les vale.
+      Hecho en local el 1 de diciembre (fase C, C1 y C2), con
+      "Asignaturas de ESO y Bachillerato" para las de ESO y Bachillerato
+      hasta que Dani y Silvia digan otra cosa. Para quien no sepa su
+      familia de FP, el desplegable deja escribir el nombre para saltar a
+      él (en ordenador); en el móvil se ve por grupos.
       Falta saber: cómo se agrupan entonces Biología, Matemáticas, Lengua,
       Historia, Filosofía, Latín, Economía, Tecnología... (Claude propone
       un solo grupo, "Asignaturas de ESO y Bachillerato", en orden
