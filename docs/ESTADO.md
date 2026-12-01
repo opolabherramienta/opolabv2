@@ -26,13 +26,13 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 
 - Tanda de Silvia del 27 de noviembre: 17 cosas, ordenadas por fases y
   con lo que arrastra cada una, en "Plan de la tanda de Silvia" (justo
-  antes del buzón). Fase A hecha el 27 de noviembre (commit en
-  `opolab-v2`, sin subir a GitHub ni publicar). Para el próximo día: 1)
-  probar la fase A con una cuenta de prueba (lo que guarda: bolas de
-  Inicio, borrar varias sesiones, mover a otro día y, desde el 1 de
-  diciembre, A8: sesión a mano enlazada a un tema o práctico) y subirla; 2) fase B
+  antes del buzón). Fase A hecha (27 de noviembre, y A8 el 1 de
+  diciembre) y probada con la cuenta de prueba el 1 de diciembre: todo
+  bien. Para el próximo día: 1) subir la fase A a GitHub y opolab.net si
+  no está subida; 2) fase B
   con Fable: las respuestas de Silvia ya están en B0. Decidido por Dani el 27 de
-  noviembre: se abre con todo (fases A a G, todas las especialidades,
+  noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
+  H: SEO, GEO y plan de ventas; todas las especialidades,
   clasificación, parte B y "vender temas" como "próximamente"), aunque
   la apertura se retrase. Sin fecha de apertura y sin prisa; Claude
   cuenta a Dani cada cierto tiempo cómo lo ve (hecho, pendiente y cuánto
@@ -193,14 +193,37 @@ muchas piezas a la vez.
 | E. Simulacro, vistas, PDF, premios | Opus | Pantallas nuevas sin reglas difíciles |
 | F. Clasificación, vender temas, parte B | Fable | Diseño desde cero, privacidad y trampas |
 | G. Pagos | Fable | Estrategia de precios y cobros: decisión de negocio |
+| H. Darse a conocer y vender | Fable | SEO, GEO y plan de ventas: estrategia antes que código |
 
 **Fase A. Arreglos pequeños** (horas cada uno; no cambian nada de fuera)
 
-Hecha el 27 de noviembre, sin commit. Comprobado: tipos, estilo, las 63
-pruebas automáticas y las pantallas de `/dev-preview` (Temas, Hoy,
-Calendario, Progreso e Inicio). Sin probar con una cuenta real: lo que
-guarda (elegir con las bolas en Inicio, borrar varias sesiones, mover a
-otro día). Hay que probarlo con una cuenta de prueba antes de subir.
+Hecha el 27 de noviembre (commit `00278d3`) y A8 el 1 de diciembre
+(commit `ad0f7c8`). Comprobado: tipos, estilo, las 64 pruebas automáticas
+y las pantallas de `/dev-preview`.
+
+Probada por Claude el 1 de diciembre en local (`localhost:3000`, base de
+datos real) con la cuenta de prueba de Dani. Todo bien, sin errores en
+consola ni en el servidor:
+- A8: "Repasar" del Tema 2 a mano y completada → Repasos en Temas de 4 a
+  5 y la bola 2 pasa a "en marcha". "Estudiar" del Tema 3 → Estudiados de
+  1 a 2 y bola 3 azul. Práctico "Práctico de prueba 2" → de "Sin empezar"
+  a "Trabajado", intentos de 1 a 2 en total.
+- A6: en Inicio, tocar la bola 75 la quita ("2 de 74") y se mantiene al
+  recargar; tocarla otra vez la devuelve ("2 de 75"). La bola 2 (con un
+  repaso) pregunta antes ("Vas a dejar de llevar el tema 2…") y al
+  cancelar no cambia nada.
+- A3: en Hoy, "Mover a…" el Repaso del Tema 2 al jueves 3 → sale del día
+  ("Te quedan 2 sesiones"), aparece el 3 en Calendario y se mantiene al
+  recargar.
+- A2: "Borrar varias sesiones" → "Esta semana (11)" pide confirmación con
+  el número y las fechas, borra las 11 pendientes (de 366 a 355) y deja
+  las 5 completadas. Después se recalculó el plan (360 pendientes).
+- La ventana de confirmación es la nativa del navegador; en el navegador
+  de pruebas se respondió sustituyéndola en la pestaña.
+La cuenta de prueba queda con 3 sesiones más completadas hoy (Repaso Tema
+2, Tema 3, Práctico de prueba 2) y el plan recalculado.
+
+Falta solo subirla a GitHub y a opolab.net para darla por cerrada.
 
 - [x] A1 [12] Confirmación en "Llevar todos" (en `components/topics/`).
 - [x] A2 [6] Borrar el plan entero, una semana o un mes, con
@@ -357,6 +380,43 @@ noviembre; antes estaba para después; es lo más grande)
 - [ ] G2 Lo que salga de G1: pagos, textos legales (condiciones de
       contratación, devoluciones) y lo que arrastre en la portada y el
       correo.
+
+**Fase H. Darse a conocer y vender** (pedido por Dani el 1 de diciembre de
+2026; va de la mano de G, y lo de H1 y H2 conviene empezarlo antes de
+abrir, porque Google tarda semanas en posicionar)
+
+- [ ] H1 SEO: que OpoLab salga en Google cuando un opositor busca
+      ("planificador oposiciones secundaria", "temario Biología y Geología
+      oposiciones", "cuántos temas estudiar oposiciones Castilla-La
+      Mancha"...). Revisar títulos, descripciones, datos estructurados,
+      sitemap, velocidad y enlazado de opolab.net; páginas públicas por
+      especialidad (con su temario oficial, que es público) y por
+      comunidad; y artículos útiles (calculadora de bolas, cómo
+      repartir los temas, calendario de convocatorias). Alta en Google
+      Search Console.
+- [ ] H2 GEO: que ChatGPT, Gemini, Perplexity y Claude citen a OpoLab
+      cuando alguien les pregunta cómo organizar la oposición. Contenido
+      claro y citable (preguntas frecuentes, datos con fuente, cifras),
+      archivo `llms.txt`, ficha de la marca coherente en todas partes y
+      menciones en sitios que esas IAs leen (foros, Reddit, blogs de
+      opositores, academias).
+- [ ] H3 Plan de ventas y captación: a quién se vende (opositor
+      individual, academias, preparadores como Silvia), por qué canales
+      (Instagram y TikTok de opositores, grupos de Telegram y WhatsApp,
+      foros, colaboraciones con preparadores, afiliados o código de
+      descuento, recomendación de un amigo con premio), cuándo (picos:
+      salida de convocatorias, septiembre y enero) y con qué mensajes.
+      Embudo: lista de espera → prueba gratis → pago, con los correos de
+      cada paso. Cuánto se espera vender y cuánto cuesta cada cliente.
+- [ ] H4 Facturar al máximo: con lo que decida G1, mirar subidas de
+      ingreso (plan anual con descuento, pago por convocatoria, venta de
+      temas de F2/G, packs para academias, el Coach con IA como extra) y
+      cómo medirlo (altas, paso a pago, bajas, ingreso por cliente).
+      Facturación legal en España (facturas, IVA, Verifactu) con quien
+      lleve las cuentas.
+      Arrastra (H1 a H4): portada, textos y correo de bienvenida; el
+      vídeo vertical para Instagram; y medir visitas y altas (analítica
+      que respete la privacidad, con su aviso legal y de cookies).
 
 **Lo que hay que rehacer al final** (antes de abrir, cuando las pantallas
 estén quietas; ir añadiendo)
