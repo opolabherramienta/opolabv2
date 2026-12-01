@@ -7,17 +7,72 @@ import {
   SIMULATION_PREFIX,
   type SessionKind,
 } from "./sessions";
+import { clockFromMinutes, dayIntervals, minutesFromClock, type WeekSlots } from "./slots";
 
 // Builds a study calendar from the exam date, the weekly time available and
 // the chosen topics. Pure and deterministic: same input, same plan.
 
-/** A new topic is reviewed this many days after studying it. */
-export const REVIEW_OFFSETS = [3, 7, 14, 30];
+/**
+ * A topic comes back for the first time a week after studying it, and from
+ * then on every so many days, until the exam. How many days is up to the
+ * user and changes as the exam gets closer (Silvia, 27 November): spaced out
+ * at first, closer together at the end.
+ */
+export const FIRST_REVIEW_DAYS = 7;
+
+/** Days left to the exam at which the last two stages begin. */
+export const REVIEW_STAGE_DAYS = { mid: 90, last: 30 };
+
+/** Days between two reviews of the same topic, by stage. */
+export type ReviewDays = {
+  /** More than three months to the exam, or no exam date. */
+  far: number;
+  /** The last three months. */
+  mid: number;
+  /** The last month. */
+  last: number;
+};
+
+export type ReviewDaysChoice = Partial<Record<keyof ReviewDays, number | null>>;
+
+const MAX_REVIEW_DAYS = 365;
+
+/**
+ * Silvia's rule: each topic comes back every as many days as topics you
+ * prepare (20 topics, every 20 days), which is one review a day. Twice as
+ * often in the last three months and four times as often in the last one.
+ */
+export function defaultReviewDays(topicCount: number): ReviewDays {
+  const far = Math.min(90, Math.max(FIRST_REVIEW_DAYS, Math.round(topicCount) || 0));
+
+  return {
+    far,
+    mid: Math.max(4, Math.round(far / 2)),
+    last: Math.max(3, Math.round(far / 4)),
+  };
+}
+
+/** What the user chose, and the default for whatever was left empty. */
+export function resolveReviewDays(
+  topicCount: number,
+  choice?: ReviewDaysChoice | null,
+): ReviewDays {
+  const defaults = defaultReviewDays(topicCount);
+  const pick = (value: number | null | undefined, fallback: number) =>
+    typeof value === "number" && Number.isFinite(value) && value >= 1
+      ? Math.min(MAX_REVIEW_DAYS, Math.round(value))
+      : fallback;
+
+  return {
+    far: pick(choice?.far, defaults.far),
+    mid: pick(choice?.mid, defaults.mid),
+    last: pick(choice?.last, defaults.last),
+  };
+}
 
 /** Share of the time left reserved for the first pass through the syllabus. */
 const FIRST_PASS_SHARE = 0.75;
 const DEFAULT_MAX_WEEKS = 40;
-const STUDIED_REVIEW_EVERY_DAYS = 14;
 const dayNames = [
   "sunday",
   "monday",
@@ -53,6 +108,8 @@ export type PlanTopic = {
 export type PlanBusySlot = {
   dateKey: string;
   minutes: number;
+  /** Time of day it starts ("HH:MM"), when it has one: nothing else goes there. */
+  startTime?: string | null;
 };
 
 export type PlanPractical = {
@@ -69,6 +126,14 @@ export type PlanInput = {
   examDateKey: string | null;
   availableDays: string[];
   weeklyHours: number;
+  /**
+   * Study slots by day of the week. When given, they replace `availableDays`
+   * and `weeklyHours`: each day has the time of its slots, and every session
+   * gets a time of day inside one.
+   */
+  slots?: WeekSlots | null;
+  /** Days between reviews chosen by the user; empty stages use the default. */
+  reviewDays?: ReviewDaysChoice | null;
   topicMinutes: number;
   practicalMinutes: number;
   /** Only the topics the user has chosen to prepare. */
@@ -86,6 +151,8 @@ export type PlannedTask = {
   task_date: string;
   task_type: "study_topic" | "practical";
   estimated_duration_minutes: number;
+  /** "HH:MM" inside one of the day's slots; null when the plan has no slots. */
+  start_time: string | null;
   base_topic_id: string | null;
   user_topic_id: string | null;
   user_practical_id: string | null;
@@ -110,6 +177,10 @@ export type PlanSummary = {
   reachesExam: boolean;
   /** Weekly hours that would be needed to finish the first pass in time. */
   hoursPerWeekNeeded: number | null;
+  /** Days between reviews this plan was made with. */
+  reviewDays: ReviewDays;
+  /** True when the sessions carry a time of day (the plan was made from slots). */
+  timed: boolean;
   reason: "ok" | "no-topics" | "no-days" | "exam-passed";
 };
 
@@ -119,6 +190,7 @@ export type PlanResult = {
 };
 
 const priorityOrder = { high: 0, medium: 1, low: 2 };
+const masteryOrder = { low: 0, medium: 1, high: 2 };
 const kindOrder: Record<SessionKind, number> = {
   study: 0,
   review: 1,
@@ -137,7 +209,7 @@ function topicLabel(topic: PlanTopic) {
   return topic.number === null ? shorten(topic.title, 60) : `Tema ${topic.number}`;
 }
 
-function emptyResult(reason: PlanSummary["reason"]): PlanResult {
+function emptyResult(reason: PlanSummary["reason"], reviewDays: ReviewDays): PlanResult {
   return {
     tasks: [],
     summary: {
@@ -154,6 +226,8 @@ function emptyResult(reason: PlanSummary["reason"]): PlanResult {
       practicalsLeftOut: false,
       reachesExam: true,
       hoursPerWeekNeeded: null,
+      reviewDays,
+      timed: false,
       reason,
     },
   };
@@ -161,45 +235,68 @@ function emptyResult(reason: PlanSummary["reason"]): PlanResult {
 
 export function generateStudyPlan(input: PlanInput): PlanResult {
   const { todayKey } = input;
-  const availableDays = input.availableDays.filter((day) => dayNames.includes(day));
   const topicMinutes = Math.max(15, Math.round(input.topicMinutes));
   const practicalMinutes = Math.max(15, Math.round(input.practicalMinutes));
   const reviewMinutes = Math.max(20, Math.round(topicMinutes / 2));
   const simulationMinutes = Math.min(120, Math.max(60, topicMinutes));
-  const weeklyMinutes = Math.max(30, Math.round(input.weeklyHours * 60));
+  const reviewDays = resolveReviewDays(input.topics.length, input.reviewDays);
+
+  // With slots, each day of the week has its own time; without them, the
+  // weekly hours are shared out equally among the chosen days.
+  const slotIntervals = new Map<string, Array<[number, number]>>();
+
+  for (const day of dayNames) {
+    const intervals = dayIntervals(input.slots?.[day as keyof WeekSlots]);
+
+    if (intervals.length > 0) {
+      slotIntervals.set(day, intervals);
+    }
+  }
+
+  const useSlots = slotIntervals.size > 0;
+  const slotMinutes = (day: string) =>
+    (slotIntervals.get(day) ?? []).reduce((total, [start, end]) => total + (end - start), 0);
+  const availableDays = useSlots
+    ? dayNames.filter((day) => slotIntervals.has(day))
+    : input.availableDays.filter((day) => dayNames.includes(day));
+  const weeklyMinutes = useSlots
+    ? availableDays.reduce((total, day) => total + slotMinutes(day), 0)
+    : Math.max(30, Math.round(input.weeklyHours * 60));
 
   if (input.topics.length === 0 && input.practicals.length === 0) {
-    return emptyResult("no-topics");
+    return emptyResult("no-topics", reviewDays);
   }
 
   if (availableDays.length === 0) {
-    return emptyResult("no-days");
+    return emptyResult("no-days", reviewDays);
   }
 
   // The day before the exam is the last study day.
   const examEndKey = input.examDateKey ? addDays(input.examDateKey, -1) : null;
 
   if (examEndKey && examEndKey < todayKey) {
-    return emptyResult("exam-passed");
+    return emptyResult("exam-passed", reviewDays);
   }
 
   const horizonKey = addDays(todayKey, (input.maxWeeks ?? DEFAULT_MAX_WEEKS) * 7 - 1);
   const endKey = examEndKey && examEndKey < horizonKey ? examEndKey : horizonKey;
+  const dayNameOf = (key: string) => dayNames[dateFromKey(key).getDay()];
 
   const days: string[] = [];
 
   for (let key = todayKey; key <= endKey; key = addDays(key, 1)) {
-    if (availableDays.includes(dayNames[dateFromKey(key).getDay()])) {
+    if (availableDays.includes(dayNameOf(key))) {
       days.push(key);
     }
   }
 
   if (days.length === 0) {
-    return emptyResult("no-days");
+    return emptyResult("no-days", reviewDays);
   }
 
-  const dayCapacity = Math.max(30, Math.round(weeklyMinutes / availableDays.length));
-  const remaining = new Map(days.map((key) => [key, dayCapacity]));
+  const evenDayCapacity = Math.max(30, Math.round(weeklyMinutes / availableDays.length));
+  const capacityOf = (key: string) => (useSlots ? slotMinutes(dayNameOf(key)) : evenDayCapacity);
+  const remaining = new Map(days.map((key) => [key, capacityOf(key)]));
   const used = new Map(days.map((key) => [key, 0]));
   const tasks: PlannedTask[] = [];
 
@@ -222,7 +319,9 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
   for (const [week, weekDays] of daysByWeek) {
     weekRemaining.set(
       week,
-      Math.round(weeklyMinutes * Math.min(1, weekDays.length / availableDays.length)),
+      useSlots
+        ? weekDays.reduce((total, key) => total + capacityOf(key), 0)
+        : Math.round(weeklyMinutes * Math.min(1, weekDays.length / availableDays.length)),
     );
     weekUsed.set(week, 0);
   }
@@ -253,13 +352,10 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
   const fits = (key: string, minutes: number) =>
     fitsDay(key, minutes) && (weekRoom(key) >= minutes || weekUsed.get(weekOf(key)) === 0);
 
-  const place = (key: string, task: Omit<PlannedTask, "task_date">) => {
+  const place = (key: string, task: Omit<PlannedTask, "task_date" | "start_time">) => {
     take(key, task.estimated_duration_minutes, 1);
-    tasks.push({ ...task, task_date: key });
+    tasks.push({ ...task, task_date: key, start_time: null });
   };
-
-  const firstFit = (fromKey: string, minutes: number) =>
-    days.find((key) => key >= fromKey && fits(key, minutes)) ?? null;
 
   const reviewTask = (topic: PlanTopic, description: string) => ({
     kind: "review" as const,
@@ -271,6 +367,34 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
     user_topic_id: topic.userTopicId,
     user_practical_id: null,
   });
+
+  // How often a topic comes back depends on how far the exam is that day.
+  const reviewEvery = (key: string) => {
+    if (!input.examDateKey) return reviewDays.far;
+
+    const daysLeft = daysBetween(key, input.examDateKey);
+
+    if (daysLeft <= REVIEW_STAGE_DAYS.last) return reviewDays.last;
+    if (daysLeft <= REVIEW_STAGE_DAYS.mid) return reviewDays.mid;
+
+    return reviewDays.far;
+  };
+
+  // The first day a topic seen on `fromKey` is due again. The gap is judged
+  // on the day it lands, so a topic reviewed just before the last months
+  // does not wait a whole far-from-the-exam gap.
+  const nextReviewKey = (fromKey: string) => {
+    for (let gap = 1; gap < MAX_REVIEW_DAYS; gap++) {
+      const key = addDays(fromKey, gap);
+
+      if (gap >= reviewEvery(key)) return key;
+    }
+
+    return addDays(fromKey, MAX_REVIEW_DAYS);
+  };
+
+  const firstReviewKey = (studiedKey: string) =>
+    addDays(studiedKey, Math.min(FIRST_REVIEW_DAYS, reviewEvery(studiedKey)));
 
   // Pace of new topics.
   const newQueue = input.topics
@@ -289,7 +413,13 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
         (a.lastWorkedOnKey ?? "").localeCompare(b.lastWorkedOnKey ?? "") ||
         (a.timesWorked ?? 0) - (b.timesWorked ?? 0),
     );
-  const minutesPerNewTopic = topicMinutes + REVIEW_OFFSETS.length * reviewMinutes;
+  const studiedPool = input.topics.filter((topic) => topic.studied);
+  // Each new topic brings its first review. The rounds that follow take, in
+  // a week, seven days' worth of the topics studied so far: on average over
+  // the first pass, half way between what is studied today and everything.
+  const minutesPerNewTopic = topicMinutes + reviewMinutes;
+  const studiedOnAverage = (studiedPool.length + input.topics.length) / 2;
+  const weeklyRoundMinutes = Math.round(((7 * studiedOnAverage) / reviewDays.far) * reviewMinutes);
   // The exam has both parts, so even with little time the practical and the
   // mock exam keep their place (Silvia, 27 November): new topics share what
   // is left of the week.
@@ -299,7 +429,8 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
   const paceByTime = Math.max(
     1,
     Math.floor(
-      (weeklyMinutes - wantedPracticalMinutes - weeklySimulationMinutes) / minutesPerNewTopic,
+      (weeklyMinutes - wantedPracticalMinutes - weeklySimulationMinutes - weeklyRoundMinutes) /
+        minutesPerNewTopic,
     ),
   );
   let newTopicsPerWeek = paceByTime;
@@ -314,7 +445,9 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
 
     // Counts the weekly practical even when it does not fit today, so the
     // figure does not grow once the user gives the plan more hours.
-    hoursForPace = Math.ceil((paceNeeded * minutesPerNewTopic + wantedPracticalMinutes) / 60);
+    hoursForPace = Math.ceil(
+      (paceNeeded * minutesPerNewTopic + wantedPracticalMinutes + weeklyRoundMinutes) / 60,
+    );
 
     if (paceNeeded > paceByTime) {
       reachesExam = false;
@@ -326,10 +459,7 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
   }
 
   const initialTopicCount = newQueue.length;
-  const studiedPool = input.topics.filter((topic) => topic.studied);
   const simulationPool: PlanTopic[] = [...studiedPool];
-  const maintenanceQueue = studiedPool.filter((topic) => topic.mastery !== "high");
-  const lastMaintenance = new Map<string, string>();
   const newPerWeek = new Map<number, number>();
 
   // Topics already studied this week count towards this week's pace, so
@@ -344,11 +474,10 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
   const simulationsDone = new Map(
     input.topics.map((topic) => [topic.baseTopicId, Math.max(0, topic.simulationCount ?? 0)]),
   );
-  let maintenanceIndex = 0;
   let firstPassEndKey: string | null = null;
 
-  // Practicals and mock exams take their place first, so the reviews that
-  // spill into later days cannot crowd them out.
+  // Practicals and mock exams take their place first, so the reviews cannot
+  // crowd them out.
   const simulationHold = new Set<string>();
 
   for (const [week, weekDays] of daysByWeek) {
@@ -388,69 +517,52 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
     }
   }
 
-  // Topics studied through the calendar keep the spaced reviews they still
-  // owe. Reviews whose day has passed collapse into a single catch-up.
-  const owedReviews = studiedPool
-    .filter((topic) => topic.studiedOnKey)
-    .sort((a, b) => (a.studiedOnKey as string).localeCompare(b.studiedOnKey as string));
+  // Every studied topic keeps coming back until the exam. Each one carries
+  // the day it is next due; a day without room just makes it wait.
+  type ReviewTurn = { topic: PlanTopic; dueKey: string; first: boolean };
+  const reviewTurns: ReviewTurn[] = [];
+  const undated: PlanTopic[] = [];
 
-  // A topic reviewed by hand in Temas, or one whose spaced reviews are over,
-  // waits two weeks from its last review before a maintenance one.
   for (const topic of studiedPool) {
-    if (topic.lastReviewOnKey) {
-      lastMaintenance.set(topic.baseTopicId, topic.lastReviewOnKey);
-    }
-  }
-
-  for (const topic of owedReviews) {
-    const studiedOnKey = topic.studiedOnKey as string;
+    const studiedOnKey = topic.studiedOnKey
+      ? topic.studiedOnKey > todayKey
+        ? todayKey
+        : topic.studiedOnKey
+      : null;
     const lastReviewOnKey = topic.lastReviewOnKey ?? null;
-    const targets: Array<{ index: number; key: string }> = [];
+    const reviewedSince =
+      (topic.reviewsDone ?? 0) > 0 ||
+      (lastReviewOnKey !== null && studiedOnKey !== null && lastReviewOnKey >= studiedOnKey);
 
-    for (let index = Math.max(0, topic.reviewsDone ?? 0); index < REVIEW_OFFSETS.length; index++) {
-      const dueKey = addDays(studiedOnKey, REVIEW_OFFSETS[index]);
+    if (studiedOnKey && !reviewedSince) {
+      // Studied through the calendar and not seen again yet.
+      reviewTurns.push({ topic, dueKey: firstReviewKey(studiedOnKey), first: true });
+    } else if (studiedOnKey || lastReviewOnKey) {
+      const lastSeenKey =
+        lastReviewOnKey && (!studiedOnKey || lastReviewOnKey > studiedOnKey)
+          ? lastReviewOnKey
+          : (studiedOnKey as string);
 
-      if (lastReviewOnKey && dueKey <= lastReviewOnKey) {
-        // Covered by a review done on or after its day: the catch-up for
-        // several overdue reviews counts as one, so the count alone misses it.
-        continue;
-      }
-
-      if (dueKey >= todayKey) {
-        targets.push({ index, key: dueKey });
-      } else {
-        // Overdue: only the latest one is kept, to be done as soon as possible.
-        targets.splice(0, targets.length, { index, key: todayKey });
-      }
+      reviewTurns.push({ topic, dueKey: nextReviewKey(lastSeenKey), first: false });
+    } else {
+      undated.push(topic);
     }
-
-    let lastKey: string | null = null;
-
-    for (const target of targets) {
-      const fromKey: string =
-        lastKey && addDays(lastKey, 1) > target.key ? addDays(lastKey, 1) : target.key;
-      const reviewKey = firstFit(fromKey, reviewMinutes);
-
-      if (reviewKey) {
-        lastKey = reviewKey;
-        place(
-          reviewKey,
-          reviewTask(
-            topic,
-            `Repaso ${target.index + 1} de ${REVIEW_OFFSETS.length}: recita el índice sin mirar y comprueba.`,
-          ),
-        );
-      }
-    }
-
-    // Maintenance reviews start two weeks after the last spaced one.
-    const studiedKey = studiedOnKey > todayKey ? todayKey : studiedOnKey;
-
-    lastMaintenance.set(
-      topic.baseTopicId,
-      lastKey ?? (lastReviewOnKey && lastReviewOnKey > studiedKey ? lastReviewOnKey : studiedKey),
-    );
   }
+
+  // Topics marked as studied by hand, with no date: instead of all at once
+  // today, they are spread over the first round, the weakest first.
+  undated.sort(
+    (a, b) =>
+      masteryOrder[a.mastery] - masteryOrder[b.mastery] ||
+      (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER),
+  );
+  undated.forEach((topic, index) => {
+    reviewTurns.push({
+      topic,
+      dueKey: addDays(todayKey, Math.floor((index * reviewEvery(todayKey)) / undated.length)),
+      first: false,
+    });
+  });
 
   for (const key of days) {
     const week = weekOf(key);
@@ -481,7 +593,8 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
       }
     }
 
-    // New topics, each followed by its spaced reviews.
+    // New topics go first: seeing the whole syllabus once comes before
+    // seeing part of it twice.
     while (
       newQueue.length > 0 &&
       (newPerWeek.get(week) ?? 0) < newTopicsPerWeek &&
@@ -504,42 +617,34 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
         user_practical_id: null,
       });
       simulationPool.push(topic);
-
-      REVIEW_OFFSETS.forEach((offset, index) => {
-        const reviewKey = firstFit(addDays(key, offset), reviewMinutes);
-
-        if (reviewKey) {
-          place(
-            reviewKey,
-            reviewTask(
-              topic,
-              `Repaso ${index + 1} de ${REVIEW_OFFSETS.length}: recita el índice sin mirar y comprueba.`,
-            ),
-          );
-        }
-      });
+      reviewTurns.push({ topic, dueKey: firstReviewKey(key), first: true });
     }
 
-    // Spare time keeps alive what was already studied before this plan.
-    if (
-      maintenanceQueue.length > 0 &&
-      (remaining.get(key) ?? 0) >= reviewMinutes &&
-      weekRoom(key) >= reviewMinutes
-    ) {
-      for (let attempt = 0; attempt < maintenanceQueue.length; attempt++) {
-        const topic = maintenanceQueue[(maintenanceIndex + attempt) % maintenanceQueue.length];
-        const last = lastMaintenance.get(topic.baseTopicId);
+    // Then the reviews that are due, the longest overdue first. On a tie,
+    // the topic the user knows worst.
+    const due = reviewTurns
+      .filter((turn) => turn.dueKey <= key)
+      .sort(
+        (a, b) =>
+          a.dueKey.localeCompare(b.dueKey) ||
+          masteryOrder[a.topic.mastery] - masteryOrder[b.topic.mastery] ||
+          (a.topic.number ?? Number.MAX_SAFE_INTEGER) - (b.topic.number ?? Number.MAX_SAFE_INTEGER),
+      );
 
-        if (!last || daysBetween(last, key) >= STUDIED_REVIEW_EVERY_DAYS) {
-          maintenanceIndex = (maintenanceIndex + attempt + 1) % maintenanceQueue.length;
-          lastMaintenance.set(topic.baseTopicId, key);
-          place(
-            key,
-            reviewTask(topic, "Repaso de mantenimiento: recita el índice y repasa lo que falle."),
-          );
-          break;
-        }
-      }
+    for (const turn of due) {
+      if (!fits(key, reviewMinutes)) break;
+
+      place(
+        key,
+        reviewTask(
+          turn.topic,
+          turn.first
+            ? "Primer repaso: recita el índice sin mirar y comprueba."
+            : "Repaso: recita el índice sin mirar y repasa lo que falle.",
+        ),
+      );
+      turn.first = false;
+      turn.dueKey = nextReviewKey(key);
     }
   }
 
@@ -550,10 +655,79 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
     hoursPerWeekNeeded = Math.max(hoursForPace, Math.floor(weeklyMinutes / 60) + 1);
   }
 
-  tasks.sort(
-    (a, b) =>
-      a.task_date.localeCompare(b.task_date) || kindOrder[a.kind] - kindOrder[b.kind],
-  );
+  const byDayAndKind = (a: PlannedTask, b: PlannedTask) =>
+    a.task_date.localeCompare(b.task_date) || kindOrder[a.kind] - kindOrder[b.kind];
+
+  tasks.sort(byDayAndKind);
+
+  if (useSlots) {
+    // Give every session a time of day: the first slot of its day where it
+    // fits whole, leaving out what timed sessions kept by the plan occupy.
+    const freeByDay = new Map<string, Array<[number, number]>>();
+
+    const freeOf = (key: string) => {
+      const known = freeByDay.get(key);
+
+      if (known) return known;
+
+      let free = (slotIntervals.get(dayNameOf(key)) ?? []).map(
+        ([start, end]) => [start, end] as [number, number],
+      );
+
+      for (const slot of input.busy ?? []) {
+        if (slot.dateKey !== key || !slot.startTime) continue;
+
+        const busyStart = minutesFromClock(slot.startTime);
+
+        if (busyStart === null) continue;
+
+        const busyEnd = busyStart + Math.max(0, slot.minutes);
+
+        free = free.flatMap(([start, end]): Array<[number, number]> => {
+          if (busyEnd <= start || busyStart >= end) return [[start, end]];
+
+          const parts: Array<[number, number]> = [];
+
+          if (busyStart > start) parts.push([start, busyStart]);
+          if (busyEnd < end) parts.push([busyEnd, end]);
+
+          return parts;
+        });
+      }
+
+      freeByDay.set(key, free);
+
+      return free;
+    };
+
+    for (const task of tasks) {
+      const free = freeOf(task.task_date);
+      const minutes = task.estimated_duration_minutes;
+      let index = free.findIndex(([start, end]) => end - start >= minutes);
+
+      if (index === -1) {
+        // Longer than any gap left (a day shorter than the session): it
+        // starts where there is most room.
+        free.forEach(([start, end], candidate) => {
+          if (end > start && (index === -1 || end - start > free[index][1] - free[index][0])) {
+            index = candidate;
+          }
+        });
+      }
+
+      if (index === -1) continue;
+
+      task.start_time = clockFromMinutes(free[index][0]);
+      free[index][0] = Math.min(free[index][1], free[index][0] + minutes);
+    }
+
+    tasks.sort(
+      (a, b) =>
+        a.task_date.localeCompare(b.task_date) ||
+        (a.start_time ?? "99").localeCompare(b.start_time ?? "99") ||
+        kindOrder[a.kind] - kindOrder[b.kind],
+    );
+  }
 
   const count = (kind: SessionKind) => tasks.filter((task) => task.kind === kind).length;
 
@@ -573,6 +747,8 @@ export function generateStudyPlan(input: PlanInput): PlanResult {
       practicalsLeftOut: pendingPracticals.length > 0 && count("practical") === 0,
       reachesExam,
       hoursPerWeekNeeded,
+      reviewDays,
+      timed: useSlots,
       reason: tasks.length === 0 ? "no-topics" : "ok",
     },
   };

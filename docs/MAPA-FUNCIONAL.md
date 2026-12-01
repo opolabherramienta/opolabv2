@@ -17,8 +17,10 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 **Página "próximamente"**
 - ✅ Dice "Abrimos en enero de 2027" y "Empezamos por Biología y Geología,
   desde Castilla-La Mancha. Los 75 temas ya están dentro".
-- ✅ Explica el bombo, el plan que se hace solo, los repasos a los 3, 7, 14
-  y 30 días y la racha, experiencia y niveles. Con el vídeo de un minuto.
+- ✅ Explica el bombo, el plan que se hace solo, los repasos (a la semana
+  y después por rondas, más seguidas al acercarse el examen) y la racha,
+  experiencia y niveles. Con el vídeo de un minuto (⚠️ el vídeo aún enseña
+  los repasos antiguos, a 3, 7, 14 y 30 días).
 - ✅ Formulario de lista de espera: correo (obligatorio), especialidad y
   comunidad (opcionales, con "Prefiero no decirlo") y casilla de
   consentimiento.
@@ -45,7 +47,12 @@ Obligatorio antes de usar la app. Pide 9 cosas de golpe:
 - Etapa educativa, especialidad, comunidad autónoma.
 - Fecha del examen (opcional desde el 26 de noviembre; no admite fechas
   pasadas).
-- Horas por semana (12 por defecto) y días de la semana que estudias.
+- Tus franjas de estudio: por cada día de la semana, a qué horas estudias
+  ("de 16:00 a 19:00"), y varias en un día si quieres. De ahí salen las
+  horas por semana y los días (ya no se preguntan). Viene propuesto de
+  lunes a viernes de 16:00 a 18:00. ⚠️ Las horas solo se guardan cuando
+  Dani ejecute el SQL del 1 de diciembre; hasta entonces cuentan los días
+  y el total de horas.
 - Minutos por tema (60) y por práctico (90).
 - Objetivo principal (primera vuelta, repasar, prácticos, simulacros,
   preparación general).
@@ -54,8 +61,8 @@ Cosas a saber:
 - ⚠️ **La comunidad no cambia nada**: ni número de bolas, ni fechas, ni el
   plan. Solo se enseña en Inicio.
 - ⚠️ **El objetivo principal se guarda pero no se usa** en ningún sitio.
-- ⚠️ Las horas se reparten por igual entre los días marcados. ❌ No se puede
-  decir "el martes 3 horas y el jueves 1", ni marcar vacaciones o semanas
+- ✅ Cada día tiene el tiempo de sus franjas: se puede decir "el martes 3
+  horas y el jueves 1". ❌ No se pueden marcar vacaciones o semanas
   bloqueadas.
 - ⚠️ Solo Biología y Geología tiene temario real (75 temas). Las otras
   especialidades del desplegable tienen 5 temas de relleno.
@@ -86,7 +93,8 @@ Resumen de cómo vas. Casi todo es para mirar.
 ## El plan automático: cómo decide
 
 Se crea desde Inicio o Calendario y se recalcula desde Calendario.
-- Usa: fecha del examen, días y horas, minutos por tema y práctico, los
+- Usa: fecha del examen, tus franjas de estudio, cada cuántos días
+  repasas, minutos por tema y práctico, los
   temas que marcaste "Lo llevo" (con su prioridad) y tus prácticos no
   dominados.
 - **No usa** la comunidad ni el objetivo principal.
@@ -94,11 +102,21 @@ Se crea desde Inicio o Calendario y se recalcula desde Calendario.
   una, por número de tema.
 - **Ritmo**: intenta terminar la primera vuelta al temario cuando ha pasado
   el 75 % del tiempo hasta el examen, para dejar el último cuarto a repasar.
-- **Repasos**: cada tema nuevo trae 4 repasos a los 3, 7, 14 y 30 días
-  (cada repaso dura la mitad que el tema, mínimo 20 minutos). Texto:
-  "recita el índice sin mirar y comprueba".
-- Temas que ya tenías estudiados antes del plan y no dominas: un repaso
-  cada 14 días si sobra hueco.
+- **Repasos**: cada tema vuelve por primera vez a la semana de estudiarlo
+  y después cada N días, hasta el examen (cada repaso dura la mitad que el
+  tema, mínimo 20 minutos). N lo eliges en Ajustes, por etapas: con más de
+  3 meses por delante, en los últimos 3 meses y en el último mes. Si no
+  eliges: tantos días como temas llevas (20 temas, cada 20 días), la mitad
+  en los últimos tres meses y la cuarta parte en el último. Nunca dos
+  repasos del mismo tema en la misma semana, salvo al final si el ritmo
+  es de menos de 7 días.
+- Todos los temas estudiados entran en las rondas, también los que tenías
+  de antes y los que dominas. Si un día no caben todos, van primero los
+  que llevan más tiempo sin verse y los que peor dominas; el resto espera.
+- Los temas nuevos van antes que los repasos.
+- **Horas**: con franjas, cada sesión sale con su hora dentro de una
+  franja ("16:00–17:00"), sin pisarse. ⚠️ No sabe que una franja de hoy ya
+  ha pasado.
 - **Práctico**: uno por semana, el penúltimo día de estudio, rotando entre
   los no dominados.
 - **Simulacro**: uno cada dos semanas, el último día de estudio, de un tema
@@ -115,10 +133,9 @@ Se crea desde Inicio o Calendario y se recalcula desde Calendario.
 Fallos conocidos del plan (en arreglo, ver ESTADO.md):
 - ⚠️ Con pocas horas se pasa: un día vacío siempre admite una sesión aunque
   no quepa.
-- ⚠️ Un repaso atrasado que ya hiciste puede volver a aparecer al recalcular.
 - ⚠️ Al recalcular, el práctico y el simulacro empiezan siempre por el mismo.
-- ⚠️ Cambiar horas, días, fecha o temas en Ajustes no avisa de que el plan
-  ha quedado viejo: hay que recalcular a mano.
+- ⚠️ Cambiar franjas, repasos, fecha o temas no recalcula el plan: hay que
+  recalcular a mano (Ajustes lo recuerda al guardar).
 - ❌ No contempla la parte B (programación y exposición), ni el número de
   bolas que se sacan en cada comunidad.
 
@@ -128,6 +145,8 @@ Lo que toca hoy, lo atrasado y un vistazo a mañana.
 - ✅ Marcar cada sesión como hecha (confeti y "+XP") o desmarcarla.
 - ✅ "Dejar para mañana" y "Mover a…" (eliges el día, de hoy en adelante).
 - ✅ Barra "Esta semana": sesiones hechas de las de lunes a domingo, en %.
+- ✅ Cada sesión con su hora ("16:00–17:30") y en orden, si el plan se hizo
+  con franjas.
 - ✅ "Se te ha quedado atrás": lo pendiente de días pasados, con "Hacerla
   hoy".
 - ✅ Al completar: un tema nuevo pasa a "estudiado", un repaso o simulacro
@@ -168,8 +187,10 @@ Tu lista de supuestos prácticos. Empieza vacía: los apunta cada uno.
 El mes entero con tus sesiones.
 - ✅ Vista de mes, con puntos de color por tipo (tema, práctico, descanso,
   hecha).
-- ✅ Pulsar un día: ver sus sesiones, marcarlas, editarlas (título, día,
-  tipo, estado, notas) o borrarlas.
+- ✅ Pulsar un día: ver sus sesiones por orden de hora, marcarlas,
+  editarlas (título, día, hora, tipo, estado, notas) o borrarlas.
+- ✅ Cada sesión enseña su hora ("16:00–17:00") si el plan se hizo con
+  franjas o se la pusiste tú.
 - ✅ Añadir una sesión a mano (tipo, día, notas). Con tipo Tema o Práctico se elige de un desplegable uno de tus temas (y si toca estudiar, repasar o simulacro) o de tus prácticos, y al completarla cuenta en su progreso; o "Otro" para escribirla libre.
 - ✅ Crear o recalcular el plan.
 - ⚠️ Borrar una sesión suelta no pide confirmación.
@@ -177,7 +198,7 @@ El mes entero con tus sesiones.
   automático, con confirmación. Solo lo pendiente; lo hecho se queda.
 - ⚠️ Repasos y simulacros salen como "Tema", con el mismo color.
 - ❌ Una sesión puesta a mano no se puede ligar a un tema concreto.
-- ❌ Duración, hora o franjas horarias, sesiones que se repiten, arrastrar
+- ❌ Duración de una sesión a mano, sesiones que se repiten, arrastrar
   de un día a otro, vista semanal, pasarlo a Google Calendar.
 
 ## Progreso
@@ -194,8 +215,11 @@ Cómo va la semana y desglose. Solo para mirar.
 
 ## Ajustes
 
-- ✅ Cambiar todo lo de la configuración inicial. Si cambias de
-  especialidad, lo de la anterior se conserva por si vuelves.
+- ✅ Cambiar todo lo de la configuración inicial, franjas incluidas. Si
+  cambias de especialidad, lo de la anterior se conserva por si vuelves.
+- ✅ "Cada cuántos días repasas un tema": tres casillas (más de 3 meses,
+  últimos 3 meses, último mes). Vacías, lo calcula OpoLab y enseña el
+  número que usaría.
 - ✅ Cambiar contraseña (⚠️ no pide la actual) y cerrar sesión.
 - ✅ Borrar la cuenta (con doble confirmación; ⚠️ sin probar en opolab.net).
 - ❌ Cambiar el nombre o el correo, descargar tus datos, avisos o

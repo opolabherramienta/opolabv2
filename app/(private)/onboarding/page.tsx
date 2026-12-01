@@ -22,7 +22,7 @@ export default async function OnboardingPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        description="Cuéntanos qué oposición preparas, cuándo es el examen y cuánto tiempo tienes cada semana."
+        description="Cuéntanos qué oposición preparas, cuándo es el examen y a qué horas estudias cada día."
         title="Configura tu oposición"
       />
       <Card>
@@ -34,6 +34,7 @@ export default async function OnboardingPage() {
           <OnboardingForm
             autonomousCommunities={data.autonomousCommunities}
             educationStages={data.educationStages}
+            planSettings={data.planSettings}
             profile={data.profile}
             specialties={data.specialties}
           />

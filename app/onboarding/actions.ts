@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { friendlyError } from "@/lib/errors";
+import { daysWithSlots, parseWeekSlots, weekMinutes } from "@/lib/study/slots";
+import { isMissingColumn } from "@/lib/supabase/missing-column";
 
 type OnboardingActionState = {
   error: string;
@@ -34,6 +36,17 @@ function getRequiredNumber(formData: FormData, field: string) {
   return value;
 }
 
+/** Days between reviews: empty means "the default", otherwise 1 to 365. */
+function getReviewDays(formData: FormData, field: string) {
+  const value = getRequiredNumber(formData, field);
+
+  if (value === null || value < 1) {
+    return null;
+  }
+
+  return Math.min(365, Math.round(value));
+}
+
 async function saveOppositionProfile(formData: FormData, destination: string) {
   const supabase = await createClient();
   const {
@@ -56,10 +69,22 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     "autonomous_community_id",
   );
   const oppositionDate = getRequiredString(formData, "opposition_date");
-  const weeklyAvailableHours = getRequiredNumber(
-    formData,
-    "weekly_available_hours",
-  );
+  // Study slots say both when and how much: the hours a week and the study
+  // days are worked out from them, and stay saved for what still reads them.
+  // A form without slots (the old one) sends hours and days as before.
+  const sendsSlots = formData.has("study_slots");
+  const studySlots = sendsSlots ? parseWeekSlots(formData.get("study_slots")) : null;
+
+  if (sendsSlots && !studySlots) {
+    return {
+      error:
+        "Añade al menos una franja de estudio: un día con su hora de inicio y de fin (un cuarto de hora como mínimo).",
+    };
+  }
+
+  const weeklyAvailableHours = studySlots
+    ? Math.max(1, Math.round(weekMinutes(studySlots) / 60))
+    : getRequiredNumber(formData, "weekly_available_hours");
   const defaultTopicDurationMinutes = getRequiredNumber(
     formData,
     "default_topic_duration_minutes",
@@ -69,9 +94,11 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     "default_practical_duration_minutes",
   );
   const mainGoal = getRequiredString(formData, "main_goal");
-  const availableDays = formData
-    .getAll("available_days")
-    .filter((value): value is string => typeof value === "string");
+  const availableDays: string[] = studySlots
+    ? daysWithSlots(studySlots)
+    : formData
+        .getAll("available_days")
+        .filter((value): value is string => typeof value === "string");
 
   if (
     !educationStageId ||
@@ -115,22 +142,51 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     return { error: "Las horas y duraciones deben ser mayores que cero." };
   }
 
-  const { error } = await supabase.from("user_opposition_profiles").upsert(
-    {
-      user_id: user.id,
-      education_stage_id: educationStageId,
-      specialty_id: specialtyId,
-      autonomous_community_id: autonomousCommunityId,
-      opposition_date: oppositionDate || null,
-      weekly_available_hours: weeklyAvailableHours,
-      available_days: availableDays,
-      default_topic_duration_minutes: defaultTopicDurationMinutes,
-      default_practical_duration_minutes: defaultPracticalDurationMinutes,
-      main_goal: mainGoal,
-      onboarding_completed: true,
-    },
-    { onConflict: "user_id" },
-  );
+  const base = {
+    user_id: user.id,
+    education_stage_id: educationStageId,
+    specialty_id: specialtyId,
+    autonomous_community_id: autonomousCommunityId,
+    opposition_date: oppositionDate || null,
+    weekly_available_hours: weeklyAvailableHours,
+    available_days: availableDays,
+    default_topic_duration_minutes: defaultTopicDurationMinutes,
+    default_practical_duration_minutes: defaultPracticalDurationMinutes,
+    main_goal: mainGoal,
+    onboarding_completed: true,
+  };
+  // Slots and review days live in columns added by
+  // supabase/proposals/20261201_franjas_y_repasos.sql. Only the form that
+  // shows them sends them, so the old form never wipes them.
+  const extra: Record<string, unknown> = {};
+
+  if (studySlots) {
+    extra.study_slots = studySlots;
+  }
+
+  if (formData.has("review_days_far")) {
+    extra.review_days_far = getReviewDays(formData, "review_days_far");
+    extra.review_days_mid = getReviewDays(formData, "review_days_mid");
+    extra.review_days_last = getReviewDays(formData, "review_days_last");
+  }
+
+  const hasExtra = Object.keys(extra).length > 0;
+  let { error } = await supabase
+    .from("user_opposition_profiles")
+    .upsert({ ...base, ...extra }, { onConflict: "user_id" });
+
+  if (error && hasExtra && isMissingColumn(error)) {
+    // The SQL has not been run yet: keep what the database can hold (hours
+    // and days, worked out from the slots) and say so.
+    console.error("Configuración: faltan las columnas de franjas y repasos.");
+    ({ error } = await supabase
+      .from("user_opposition_profiles")
+      .upsert(base, { onConflict: "user_id" }));
+
+    if (!error) {
+      redirect(`${destination}${destination.includes("?") ? "&" : "?"}franjas=pendiente`);
+    }
+  }
 
   if (error) {
     console.error("Configuración:", error.message);

@@ -12,6 +12,8 @@ export type TodaySession = {
   userTopicId: string | null;
   userPracticalId: string | null;
   estimatedMinutes: number | null;
+  /** Time of day it starts ("HH:MM"), when the plan was made from slots. */
+  startTime?: string | null;
 };
 
 export type TodayView<T extends TodaySession> = {
@@ -50,9 +52,11 @@ export function buildTodayView<T extends TodaySession>(
   );
   const isRest = (session: T) =>
     getSessionKind(session.taskType, session.title) === "rest";
+  // By time of day when they have one (untimed ones last), then by kind.
   const byKind = (a: T, b: T) =>
+    (a.startTime || "99").localeCompare(b.startTime || "99") ||
     kindOrder[getSessionKind(a.taskType, a.title)] -
-    kindOrder[getSessionKind(b.taskType, b.title)];
+      kindOrder[getSessionKind(b.taskType, b.title)];
 
   const todays = active.filter((session) => dayKey(session) === todayKey);
   const work = todays.filter((session) => !isRest(session));

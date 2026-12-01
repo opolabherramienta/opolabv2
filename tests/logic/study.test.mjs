@@ -22,7 +22,8 @@ function load(file) {
   return exports;
 }
 
-const { generateStudyPlan, REVIEW_OFFSETS } = load('lib/study/planner.ts');
+const { generateStudyPlan, defaultReviewDays, resolveReviewDays, FIRST_REVIEW_DAYS } = load('lib/study/planner.ts');
+const slotsLib = load('lib/study/slots.ts');
 const { summarizeGame, getLevel, getSessionXp, getCompletionXp } = load('lib/study/gamification.ts');
 const { getSessionKind, addDays, daysBetween, linkedSessionTitle } = load('lib/study/sessions.ts');
 
@@ -58,19 +59,79 @@ test('plan only uses available days between today and the day before the exam', 
   }
 });
 
-test('every topic is studied once and its reviews follow the spaced offsets', () => {
+function reviewDatesOf(tasks, baseTopicId) {
+  return tasks
+    .filter((task) => task.kind === 'review' && task.base_topic_id === baseTopicId)
+    .map((task) => task.task_date);
+}
+const gapsFrom = (fromKey, dates) => dates.map((date, index) => daysBetween(index ? dates[index - 1] : fromKey, date));
+
+test('every topic is studied once, comes back after a week and then every round', () => {
+  // 30 topics: every 30 days far from the exam, 15 in the last three months, 8 in the last one.
   const { tasks, summary } = plan();
   const studies = tasks.filter((task) => task.kind === 'study');
   assert.equal(studies.length, 30);
   assert.equal(new Set(studies.map((task) => task.base_topic_id)).size, 30);
   assert.equal(summary.topicsLeftForLater, 0);
-  for (const study of studies.slice(0, 10)) {
-    const reviews = tasks
-      .filter((task) => task.kind === 'review' && task.base_topic_id === study.base_topic_id)
-      .map((task) => daysBetween(study.task_date, task.task_date));
-    assert.equal(reviews.length, REVIEW_OFFSETS.length);
-    reviews.forEach((gap, index) => assert.ok(gap >= REVIEW_OFFSETS[index], `review ${index} too early`));
+  assert.equal(JSON.stringify(summary.reviewDays), JSON.stringify({ far: 30, mid: 15, last: 8 }));
+  for (const study of studies) {
+    const dates = reviewDatesOf(tasks, study.base_topic_id);
+    const gaps = gapsFrom(study.task_date, dates);
+    assert.ok(gaps.length >= 2, `${study.title} is reviewed until the exam`);
+    assert.ok(gaps[0] >= FIRST_REVIEW_DAYS && gaps[0] <= 14, `first review at ${gaps[0]} days`);
+    gaps.slice(1).forEach((gap, index) => {
+      const daysLeft = daysBetween(dates[index + 1], '2027-06-19');
+      const every = daysLeft <= 30 ? 8 : daysLeft <= 90 ? 15 : 30;
+      assert.ok(gap >= every, `${study.title}: ${gap} days before a review with ${daysLeft} left`);
+    });
+    // Silvia, 27 November: never two reviews of a topic in the same week.
+    const weeks = dates.map((date) => Math.floor(daysBetween('2026-11-23', date) / 7));
+    assert.equal(new Set(weeks).size, weeks.length);
   }
+});
+
+test('reviews get closer as the exam approaches, and the user can choose how often', () => {
+  assert.equal(JSON.stringify(defaultReviewDays(20)), JSON.stringify({ far: 20, mid: 10, last: 5 }));
+  assert.equal(JSON.stringify(defaultReviewDays(75)), JSON.stringify({ far: 75, mid: 38, last: 19 }));
+  assert.equal(JSON.stringify(defaultReviewDays(3)), JSON.stringify({ far: 7, mid: 4, last: 3 }));
+  assert.equal(
+    JSON.stringify(resolveReviewDays(20, { far: 30, mid: null, last: 0 })),
+    JSON.stringify({ far: 30, mid: 10, last: 5 }),
+  );
+
+  // One topic already studied, plenty of time: its reviews show the three stages.
+  const dates = (reviewDays) =>
+    reviewDatesOf(
+      plan({ topics: topics(1, { studied: true, lastReviewOnKey: '2026-11-23' }), reviewDays }).tasks,
+      'b1',
+    );
+  const chosen = dates({ far: 21, mid: 14, last: 7 });
+  const stageGaps = { far: [], mid: [], last: [] };
+  gapsFrom('2026-11-23', chosen).forEach((gap, index) => {
+    const daysLeft = daysBetween(chosen[index], '2027-06-19');
+    stageGaps[daysLeft <= 30 ? 'last' : daysLeft <= 90 ? 'mid' : 'far'].push(gap);
+  });
+  assert.ok(stageGaps.far.length > 3 && stageGaps.far.every((gap) => gap === 21));
+  assert.ok(stageGaps.mid.length > 2 && stageGaps.mid.every((gap) => gap >= 14 && gap <= 21));
+  assert.ok(stageGaps.last.length > 2 && stageGaps.last.every((gap) => gap >= 7 && gap <= 14));
+
+  // Without an exam date there is only the first stage.
+  const open = reviewDatesOf(
+    plan({ examDateKey: null, topics: topics(1, { studied: true, lastReviewOnKey: '2026-11-23' }), reviewDays: { far: 21, mid: 2, last: 2 } }).tasks,
+    'b1',
+  );
+  assert.ok(gapsFrom('2026-11-23', open).every((gap) => gap === 21));
+});
+
+test('topics marked as studied by hand are spread over the first round, the weakest first', () => {
+  const list = topics(20, { studied: true, mastery: 'high' });
+  list[11].mastery = 'low';
+  const { tasks } = plan({ topics: list, availableDays: [...weekdays, 'saturday', 'sunday'] });
+  const first = list.map((topic) => reviewDatesOf(tasks, topic.baseTopicId)[0]);
+  // Twenty topics, every twenty days: one a day, not twenty today.
+  assert.equal(new Set(first).size, 20);
+  assert.ok(first.every((date) => date >= '2026-11-23' && date <= '2026-12-12'));
+  assert.equal(first[11], '2026-11-23');
 });
 
 test('high priority topics come first and studied topics are not studied again', () => {
@@ -168,7 +229,7 @@ test('practicals and mock exams keep their place even with few hours', () => {
 });
 
 test('topics left without room before the exam mean the plan does not reach it', () => {
-  // One topic a week is the pace needed, but its reviews fill the weeks.
+  // One topic a week is the pace needed, but the mock exams take every other week.
   const { summary } = plan({ weeklyHours: 1, topics: topics(22) });
   assert.ok(summary.topicsLeftForLater > 0);
   assert.equal(summary.reachesExam, false);
@@ -304,79 +365,147 @@ test('the xp shown on completing includes the streak bonus on the day it is reac
   assert.equal(summarizeGame(after, now).xpTotal - summarizeGame(short, now).xpTotal, 20);
 });
 
-test('recalculating keeps the spaced reviews of a topic studied in the calendar', () => {
+test('recalculating keeps the reviews of a topic studied in the calendar', () => {
   const list = topics(3);
   list[0].studied = true;
   list[0].studiedOnKey = '2026-11-23';
-  const { tasks } = plan({ topics: list, busy: [{ dateKey: '2026-11-23', minutes: 60 }] });
-  const reviews = tasks.filter((task) => task.kind === 'review' && task.base_topic_id === 'b1');
-  assert.equal(
-    reviews.slice(0, 4).map((task) => daysBetween('2026-11-23', task.task_date)).join(),
-    '3,7,14,30',
-  );
-  assert.ok(reviews.length > 4, 'maintenance reviews follow the spaced ones');
-  assert.ok(daysBetween(reviews[3].task_date, reviews[4].task_date) >= 14);
+  const { tasks } = plan({ topics: list, busy: [{ dateKey: '2026-11-23', minutes: 60 }], reviewDays: { far: 20 } });
+  const reviews = reviewDatesOf(tasks, 'b1');
+  // A week after studying it, and every 20 days from then on.
+  assert.equal(gapsFrom('2026-11-23', reviews).slice(0, 3).join(), '7,21,21');
   // The topic studied today already fills this week's pace of one new topic.
   const studies = tasks.filter((task) => task.kind === 'study');
   assert.ok(studies.every((task) => task.task_date >= '2026-11-30'));
   assert.ok(!tasks.some((task) => task.task_date === '2026-11-23'));
 });
 
-test('reviews already done are not planned again and overdue ones collapse into one', () => {
-  const list = topics(1, { studied: true, studiedOnKey: '2026-11-16', reviewsDone: 1 });
-  const done = plan({ topics: list }).tasks.filter((task) => task.kind === 'review');
-  assert.equal(
-    done.slice(0, 3).map((task) => daysBetween('2026-11-16', task.task_date)).join(),
-    '7,14,30',
-  );
-  const late = topics(1, { studied: true, studiedOnKey: '2026-10-01', reviewsDone: 0 });
-  const overdue = plan({ topics: late }).tasks.filter((task) => task.kind === 'review');
-  assert.equal(overdue[0].task_date, '2026-11-23');
-  assert.ok(overdue[0].description.startsWith('Repaso 4 de 4'));
-  assert.ok(daysBetween(overdue[0].task_date, overdue[1].task_date) >= 14);
+test('reviews already done are not planned again and an overdue one is done as soon as possible', () => {
+  const reviewsOf = (overrides) =>
+    reviewDatesOf(plan({ topics: topics(1, { studied: true, ...overrides }), reviewDays: { far: 20 } }).tasks, 'b1');
+
+  // First review done on its day: the next one waits a whole round.
+  const done = reviewsOf({ studiedOnKey: '2026-11-13', reviewsDone: 1, lastReviewOnKey: '2026-11-20' });
+  assert.equal(done[0], '2026-12-10');
+
+  // Never reviewed since October: once, today, and then the round again.
+  const late = reviewsOf({ studiedOnKey: '2026-10-01', reviewsDone: 0 });
+  assert.equal(late[0], '2026-11-23');
+  assert.ok(daysBetween(late[0], late[1]) >= 20);
+  const lateTasks = plan({ topics: topics(1, { studied: true, studiedOnKey: '2026-10-01' }) }).tasks;
+  assert.ok(lateTasks.find((task) => task.kind === 'review').description.startsWith('Primer repaso'));
 });
 
 test('an overdue review done today does not come back when recalculating', () => {
   const reviewsOf = (overrides) =>
-    plan({ topics: topics(1, { studied: true, ...overrides }) })
-      .tasks.filter((task) => task.kind === 'review');
+    reviewDatesOf(plan({ topics: topics(1, { studied: true, ...overrides }), reviewDays: { far: 20 } }).tasks, 'b1');
 
-  // All four reviews were overdue and collapsed into one, done today.
-  const caughtUp = reviewsOf({
-    studiedOnKey: '2026-10-01', reviewsDone: 1, lastReviewOnKey: '2026-11-23',
-  });
+  // It was overdue and has been done today: nothing until the next round.
+  const caughtUp = reviewsOf({ studiedOnKey: '2026-10-01', reviewsDone: 1, lastReviewOnKey: '2026-11-23' });
   assert.ok(caughtUp.length > 0);
-  assert.ok(caughtUp.every((task) => task.description.startsWith('Repaso de mantenimiento')));
-  assert.ok(daysBetween('2026-11-23', caughtUp[0].task_date) >= 14);
+  assert.equal(caughtUp[0], '2026-12-14'); // 21 days: the 13th is a Sunday
 
-  // Two were overdue (days 3 and 7): today's catch-up covers both, and the
-  // ones at 14 and 30 days keep their dates.
-  const partly = reviewsOf({
-    studiedOnKey: '2026-11-11', reviewsDone: 1, lastReviewOnKey: '2026-11-23',
-  });
-  assert.equal(
-    partly.slice(0, 2).map((task) => daysBetween('2026-11-11', task.task_date)).join(),
-    '14,30',
-  );
-
-  // A review done on its day does not swallow the next ones.
-  const onTime = reviewsOf({
-    studiedOnKey: '2026-11-16', reviewsDone: 1, lastReviewOnKey: '2026-11-19',
-  });
-  assert.equal(
-    onTime.slice(0, 3).map((task) => daysBetween('2026-11-16', task.task_date)).join(),
-    '7,14,30',
-  );
-
-  // A topic marked as studied in Temas: its maintenance review, done today,
-  // waits two weeks before the next one.
+  // A topic marked as studied in Temas and reviewed by hand today: the same.
   const byHand = reviewsOf({ lastReviewOnKey: '2026-11-23' });
-  assert.ok(daysBetween('2026-11-23', byHand[0].task_date) >= 14);
+  assert.ok(daysBetween('2026-11-23', byHand[0]) >= 20);
 });
 
 test('sessions the plan keeps take up their day', () => {
   const { tasks } = plan({ weeklyHours: 10, busy: [{ dateKey: '2026-11-24', minutes: 120 }] });
   assert.ok(!tasks.some((task) => task.task_date === '2026-11-24'));
+});
+
+// Study slots
+const slots = {
+  monday: [{ start: '16:00', end: '19:00' }],
+  tuesday: [{ start: '13:00', end: '14:00' }, { start: '16:00', end: '17:30' }],
+  saturday: [{ start: '10:00', end: '12:00' }],
+};
+const clock = (text) => slotsLib.minutesFromClock(text);
+
+test('slots: reading, merging and adding them up', () => {
+  assert.equal(clock('16:30'), 990);
+  assert.equal(clock('16:30:00'), 990);
+  assert.equal(clock('24:00'), 1440);
+  assert.equal(clock('25:00'), null);
+  assert.equal(clock('abc'), null);
+  assert.equal(slotsLib.clockFromMinutes(545), '09:05');
+  const parsed = slotsLib.parseWeekSlots(JSON.stringify({
+    monday: [{ start: '18:00', end: '19:00' }, { start: '16:00', end: '18:30' }, { start: '09:00', end: '09:05' }],
+    tuesday: [{ start: '20:00', end: '19:00' }],
+    someday: [{ start: '10:00', end: '11:00' }],
+  }));
+  // Overlapping slots become one; too short, upside down or unknown days go.
+  assert.equal(JSON.stringify(parsed), JSON.stringify({ monday: [{ start: '16:00', end: '19:00' }] }));
+  assert.equal(slotsLib.parseWeekSlots('not json'), null);
+  assert.equal(slotsLib.parseWeekSlots({ monday: [] }), null);
+  assert.equal(slotsLib.weekMinutes(slots), 180 + 150 + 120);
+  assert.equal(slotsLib.daysWithSlots(slots).join(), 'monday,tuesday,saturday');
+  assert.equal(slotsLib.formatSessionTime('16:00:00', 90), '16:00–17:30');
+  assert.equal(slotsLib.formatSessionTime('16:00', null), '16:00');
+  assert.equal(slotsLib.formatSessionTime(null, 60), '');
+  // Ten hours over five days: two hours each afternoon, to start from.
+  const offered = slotsLib.slotsFromWeeklyHours(weekdays, 10);
+  assert.equal(JSON.stringify(offered.wednesday), JSON.stringify([{ start: '16:00', end: '18:00' }]));
+  assert.equal(slotsLib.weekMinutes(offered), 600);
+});
+
+test('with slots each day has its own time and every session a time inside a slot', () => {
+  const { tasks, summary } = plan({ slots, practicals: twoPracticals, availableDays: [], weeklyHours: 0 });
+  assert.ok(tasks.length > 0);
+  assert.equal(summary.timed, true);
+  const byDay = new Map();
+  for (const task of tasks) byDay.set(task.task_date, [...(byDay.get(task.task_date) ?? []), task]);
+  for (const [date, dayTasks] of byDay) {
+    const dayName = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][new Date(`${date}T12:00:00`).getDay()];
+    const daySlots = slots[dayName];
+    assert.ok(daySlots, `${date} is a ${dayName}, a day without slots`);
+    const capacity = daySlots.reduce((total, slot) => total + clock(slot.end) - clock(slot.start), 0);
+    const minutes = dayTasks.reduce((total, task) => total + task.estimated_duration_minutes, 0);
+    assert.ok(minutes <= capacity || dayTasks.length === 1, `${date}: ${minutes} min in ${capacity}`);
+    const taken = [];
+    for (const task of dayTasks) {
+      const start = clock(task.start_time);
+      const end = start + task.estimated_duration_minutes;
+      assert.ok(start !== null, `${date}: ${task.title} has no time`);
+      // Whole inside one slot, unless it is the only session of a day too short for it.
+      assert.ok(
+        daySlots.some((slot) => start >= clock(slot.start) && end <= clock(slot.end)) || dayTasks.length === 1,
+        `${date}: ${task.title} at ${task.start_time} is outside the slots`,
+      );
+      assert.ok(taken.every(([from, to]) => end <= from || start >= to), `${date}: sessions overlap`);
+      taken.push([start, end]);
+    }
+  }
+  // Tuesday's lunch hour takes the topic; the 90 minute practical needs the afternoon.
+  const tuesdayPractical = tasks.find((task) => task.kind === 'practical' && new Date(`${task.task_date}T12:00:00`).getDay() === 2);
+  if (tuesdayPractical) assert.equal(tuesdayPractical.start_time, '16:00');
+  // In order within the day.
+  for (const dayTasks of byDay.values()) {
+    const times = dayTasks.map((task) => task.start_time);
+    assert.equal(times.join(), [...times].sort().join());
+  }
+});
+
+test('with slots no week goes over the time of its slots', () => {
+  const { tasks } = plan({ slots: { thursday: [{ start: '18:00', end: '19:30' }], sunday: [{ start: '10:00', end: '11:00' }] }, topics: topics(20), practicals: twoPracticals });
+  assert.ok(tasks.length > 0);
+  for (const [week, minutes] of minutesByWeek(tasks)) assert.ok(minutes <= 150, `week ${week} has ${minutes} min`);
+});
+
+test('a timed session kept by the plan keeps its time free of other sessions', () => {
+  const { tasks } = plan({
+    slots: { monday: [{ start: '16:00', end: '19:00' }] },
+    busy: [{ dateKey: '2026-11-23', minutes: 60, startTime: '16:00:00' }],
+  });
+  const monday = tasks.filter((task) => task.task_date === '2026-11-23');
+  assert.ok(monday.length > 0);
+  assert.ok(monday.every((task) => task.start_time >= '17:00'));
+});
+
+test('without slots sessions carry no time, as before', () => {
+  const { tasks, summary } = plan();
+  assert.equal(summary.timed, false);
+  assert.ok(tasks.every((task) => task.start_time === null));
 });
 
 // Error messages

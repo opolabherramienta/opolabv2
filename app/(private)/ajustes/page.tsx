@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { loadOnboardingData } from "@/lib/onboarding/data";
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -36,16 +37,32 @@ export default async function AjustesPage({
   return (
     <div className="space-y-8">
       <PageHeader
-        description="Cambia tu oposición, la fecha del examen y el tiempo que tienes para estudiar."
+        description="Cambia tu oposición, la fecha del examen, tus franjas de estudio y cada cuánto repasas."
         title="Ajustes"
       />
 
       {params.guardado === "1" ? (
         <p
-          className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800"
+          className="rounded-md bg-green-50 px-3 py-2 text-sm leading-6 text-green-800"
           role="status"
         >
-          Cambios guardados.
+          Cambios guardados. Si has cambiado tus franjas, tus repasos o la
+          fecha del examen,{" "}
+          <Link className="font-bold underline" href="/calendario">
+            recalcula tu plan en Calendario
+          </Link>{" "}
+          para que los tenga en cuenta.
+        </p>
+      ) : null}
+
+      {params.franjas === "pendiente" ? (
+        <p
+          className="rounded-md bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900"
+          role="status"
+        >
+          Las horas de tus franjas y tus días de repaso todavía no se pueden
+          guardar. De momento el plan reparte tu tiempo entre los días que
+          has puesto, sin horas.
         </p>
       ) : null}
 
@@ -63,7 +80,9 @@ export default async function AjustesPage({
           <OnboardingForm
             autonomousCommunities={data.autonomousCommunities}
             educationStages={data.educationStages}
+            chosenTopicCount={data.chosenTopicCount}
             mode="settings"
+            planSettings={data.planSettings}
             profile={data.profile}
             specialties={data.specialties}
           />

@@ -15,6 +15,8 @@ function load(file, mocks) {
     if (name === 'server-only') return {};
     // Pure text helper with no dependencies: use the real one.
     if (name === '@/lib/errors') return load('lib/errors.ts', {});
+    if (name === '@/lib/study/slots') return load('lib/study/slots.ts', {});
+    if (name === '@/lib/supabase/missing-column') return load('lib/supabase/missing-column.ts', {});
     if (!(name in mocks)) throw new Error(`Unmocked dependency: ${name}`);
     return mocks[name];
   }});
@@ -142,6 +144,52 @@ for (const signedIn of [false, true]) {
     assert.equal(writes, signedIn ? 1 : 0);
   });
 }
+test('study slots replace hours and days, and still save before the new columns exist', async () => {
+  const payloads = [];
+  let missingColumns = true;
+  const { saveSettingsAction } = load('app/onboarding/actions.ts', {
+    'next/navigation': { redirect },
+    '@/lib/supabase/server': { createClient: async () => ({
+      auth: { getUser: async () => ({ data: { user: { id: 'real-user' } }, error: null }) },
+      from: () => ({ upsert: async (payload) => {
+        payloads.push(payload);
+        return { error: missingColumns && 'study_slots' in payload
+          ? { code: 'PGRST204', message: "Could not find the 'study_slots' column of 'user_opposition_profiles' in the schema cache" }
+          : null };
+      } }),
+    }) },
+  });
+  const withSlots = {
+    ...Object.fromEntries(Object.entries(onboarding).filter(([key]) => key !== 'weekly_available_hours' && key !== 'available_days')),
+    study_slots: JSON.stringify({
+      monday: [{ start: '16:00', end: '19:00' }],
+      thursday: [{ start: '13:00', end: '14:00' }, { start: '16:00', end: '17:30' }],
+      friday: [{ start: '20:00', end: '19:00' }],
+    }),
+    review_days_far: '20', review_days_mid: '', review_days_last: '4000',
+  };
+  // Before the SQL is run: saved without the new columns, hours and days worked out.
+  await assert.rejects(saveSettingsAction({}, form(withSlots)), /REDIRECT:\/ajustes\?guardado=1&franjas=pendiente/);
+  assert.equal(payloads.length, 2);
+  assert.equal(payloads[1].study_slots, undefined);
+  assert.equal(payloads[1].review_days_far, undefined);
+  assert.equal(payloads[1].weekly_available_hours, 6);
+  assert.equal(payloads[1].available_days.join(), 'monday,thursday');
+  // After it: one write, with the slots cleaned and the review days chosen.
+  payloads.length = 0;
+  missingColumns = false;
+  await assert.rejects(saveSettingsAction({}, form(withSlots)), /REDIRECT:\/ajustes\?guardado=1$/);
+  assert.equal(payloads.length, 1);
+  assert.equal(Object.keys(payloads[0].study_slots).join(), 'monday,thursday');
+  assert.equal(payloads[0].review_days_far, 20);
+  assert.equal(payloads[0].review_days_mid, null);
+  assert.equal(payloads[0].review_days_last, 365);
+  // No usable slot: nothing is written.
+  payloads.length = 0;
+  const result = await saveSettingsAction({}, form({ ...withSlots, study_slots: '{}' }));
+  assert.match(result.error, /franja/);
+  assert.equal(payloads.length, 0);
+});
 for (const success of [false, true]) {
   test(`PKCE callback has a fixed destination, success=${success}`, async () => {
     const { GET } = load('app/auth/callback/route.ts', {

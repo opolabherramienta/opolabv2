@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 1 de diciembre de 2026 (A8, entradas 18 y 19 del buzón).
+Última actualización: 1 de diciembre de 2026 (fase B hecha, con el SQL ejecutado y probada en local; falta subirla).
 
 ## Qué es
 
@@ -29,8 +29,14 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   antes del buzón). Fase A hecha (27 de noviembre, y A8 el 1 de
   diciembre) y probada con la cuenta de prueba el 1 de diciembre: todo
   bien. Subida y publicada en opolab.net el mismo día: fase A cerrada.
-  Lo siguiente: fase B
-  con Fable: las respuestas de Silvia ya están en B0. Decidido por Dani el 27 de
+  Fase B (repasos por etapas y franjas horarias) hecha el 1 de diciembre
+  en local, con el SQL ejecutado por Dani y probada con la cuenta de
+  prueba; commit hecho, sin subir. Lo siguiente, por este orden: 1) Dani
+  revisa el texto nuevo de portada y correo y da el visto bueno para
+  subir (sale a opolab.net); 2) que Silvia ponga sus franjas, recalcule y
+  diga si el reparto de repasos se parece a como estudia (B4); 3) fase C
+  con Opus (todas las especialidades).
+  Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
   clasificación, parte B y "vender temas" como "próximamente"), aunque
@@ -285,21 +291,127 @@ opolab.net con su cuenta (sin comprobar allí con cuenta).
         cada 20 días).
       - Franjas: con hora de inicio y fin ("de 16:00 a 19:00"), y varias
         en el mismo día ("de 13:00 a 14:00 y de 16:00 a 19:00").
-- [ ] B1 [3] Repasos: el opositor elige cada cuánto repasa un tema (por
-      etapas: lejos del examen, últimos meses, último mes). Por defecto,
-      cada N días, siendo N el número de temas que lleva. Pensar qué pasa
-      con los repasos cercanos al estudio del tema (hoy 3 y 7 días) y si
-      se mantienen.
-      Arrastra: la portada y el correo de bienvenida dicen "Cada tema
-      vuelve a los 3, 7, 14 y 30 días" (`components/landing/teaser.tsx`,
-      `lib/email/welcome.ts`); el mapa funcional, igual. Si cambia, hay
-      que cambiar los tres, y el vídeo si lo cuenta.
-- [ ] B2 [4] Franjas horarias por día, con hora de inicio y fin y varias
-      por día. Cada sesión del plan sale con su hora dentro de una franja.
-      Sustituye a "horas por semana" y "días que estudias" (se calculan de
-      las franjas). Arrastra: nuevas preguntas en la configuración inicial
-      y en Ajustes; recalcular el plan de quien ya lo tenga (Silvia); el
-      calendario y Hoy enseñan la hora; y el PDF (E4) también.
+Hecha el 1 de diciembre de 2026 en local, sin subir.
+Comprobado: tipos, estilo, compilación y 72 pruebas (8 nuevas: repasos
+por etapas, reparto de los temas marcados a mano, franjas, horas dentro
+de las franjas, guardado con y sin las columnas nuevas).
+
+**Falta el SQL.** `supabase/proposals/20261201_franjas_y_repasos.sql`
+añade cuatro columnas a la configuración (franjas y los tres ritmos de
+repaso) y una al calendario (hora de la sesión). Solo añade columnas
+vacías; se puede ejecutar más de una vez. Hasta que Dani lo ejecute, la
+app funciona igual que antes más los repasos nuevos: guarda horas y días
+(calculados de las franjas), el plan sale sin horas y Ajustes avisa en
+ámbar de que las horas aún no se guardan. El orden da igual: se puede
+subir el código antes o después del SQL.
+
+Probado por Claude el 1 de diciembre en local (`localhost:3000`, base de
+datos real, sin el SQL) con la cuenta de prueba: Ajustes enseña las
+franjas (propuestas a partir de sus 12 horas y sus 5 días: de 16:00 a
+18:30) y los repasos ("75 (automático)", 38 y 19, porque lleva 75
+temas); al guardar sale "Cambios guardados" y el aviso ámbar; Calendario
+y Hoy cargan sin error; "Recalcular plan" crea 372 sesiones (73 temas
+nuevos a 4 por semana, 259 repasos, 27 prácticos, 13 simulacros) y dice
+"cada tema vuelve a la semana de estudiarlo y después cada 75 días (38
+en los últimos tres meses y 19 en el último mes)". Las horas en Hoy y
+Calendario, vistas en `/dev-preview/hoy` y `/dev-preview/calendario`. La
+cuenta de prueba queda con 13 horas a la semana (antes 12: cinco franjas
+de dos horas y media) y el plan recalculado.
+
+**Con el SQL** (ejecutado por Dani el 1 de diciembre), probado por
+Claude en local con la cuenta de prueba, sin errores: Ajustes guarda una
+segunda franja el lunes (de 19:30 a 21:30) y "30" días de repaso con más
+de 3 meses, sin el aviso ámbar, y los vuelve a enseñar al recargar;
+"Recalcular plan" crea 424 sesiones y dice "cada 30 días (38 en los
+últimos tres meses y 19 en el último mes). Cada sesión tiene su hora
+dentro de tus franjas"; el lunes 7 salen cuatro sesiones a las 16:00,
+17:00, 19:30 y 20:30 (las dos franjas); cambiar a mano la hora de una a
+las 12:15 se guarda y pasa a ser la primera del día; Hoy enseña
+"16:00–17:00", "17:00–18:00" y "18:00–18:30". La cuenta de prueba queda
+así (dos franjas el lunes, repaso cada 30 días, una sesión del lunes 7
+a las 12:15).
+
+**Sin probar**: que una sesión puesta a mano con hora no se pise con las
+del plan al recalcular (solo con pruebas automáticas), el editor de
+franjas en móvil y todo ello en opolab.net.
+
+Visto al probar, ya pasaba antes: los temas nuevos de la semana caen
+juntos el primer día que caben (cuatro temas nuevos el lunes 7).
+Convendría repartirlos por la semana; preguntar a Silvia (B4).
+
+- [x] B1 [3] Repasos por etapas. Cada tema vuelve por primera vez a la
+      semana de estudiarlo y después cada N días hasta el examen. N lo
+      elige el opositor en Ajustes ("Cada cuántos días repasas un tema"),
+      con tres etapas: con más de 3 meses por delante, en los últimos 3
+      meses y en el último mes. Si lo deja vacío: tantos días como temas
+      lleva (20 temas, cada 20 días: sale un repaso al día), la mitad en
+      los últimos tres meses y la cuarta parte en el último (20, 10 y 5;
+      con 75 temas, 75, 38 y 19). Sin fecha de examen solo cuenta la
+      primera etapa.
+      Decidido por Claude, a falta de que Silvia lo vea:
+      - De los repasos a 3 y 7 días se queda uno, a la semana. Así nunca
+        hay dos repasos del mismo tema en la misma semana (su queja),
+        salvo en el último mes si el ritmo es menor de 7 días, que es lo
+        que ella hace al final.
+      - Ya no hay "4 repasos y luego mantenimiento si sobra hueco": todos
+        los temas estudiados, también los que dominas, vuelven en cada
+        ronda hasta el examen. Si un día no caben todos, pasan primero
+        los que llevan más tiempo esperando y, a igualdad, los que peor
+        dominas; el resto espera (la ronda se alarga, no se pierde).
+      - Los temas nuevos van antes que los repasos: con muy poco tiempo
+        se ve todo el temario una vez antes que parte dos veces.
+      - Los temas marcados "Estudiado" a mano, sin fecha, no caen todos
+        el primer día: se reparten a lo largo de la primera ronda.
+      Simulado (examen el 19 de junio, 12 horas, de lunes a viernes): con
+      20 temas, cada tema se repasa a los 7, 20, 21, 21, 21, 21, 10, 11,
+      11, 12, 13, 7, 8, 7 y 9 días; diciembre tiene 5 repasos y mayo 59.
+      Con 75 temas, 4 repasos por tema (a los 8, 77, 49 y 36 días).
+      Ojo, ya pasaba antes: con 20 temas y 12 horas el plan solo usa unas
+      4 horas a la semana al principio (un tema por semana, porque reparte
+      la primera vuelta en el 75 % del tiempo). Si Silvia lo ve vacío,
+      se puede adelantar la primera vuelta o bajar el ritmo de repaso
+      por defecto. Preguntárselo.
+      Código: `lib/study/planner.ts` (`defaultReviewDays`,
+      `resolveReviewDays`, `FIRST_REVIEW_DAYS`, `REVIEW_STAGE_DAYS`).
+      Arrastra, hecho: portada (`components/landing/teaser.tsx`: el texto
+      y las cuatro fichas "+7, 20, 10, 5"), correo de bienvenida
+      (`lib/email/welcome.ts`), la tarjeta del plan y el mapa funcional.
+      Arrastra, pendiente: el vídeo (escena 5, fichas "+3, +7, +14, +30")
+      y que Dani revise el texto nuevo de portada y correo.
+- [x] B2 [4] Franjas horarias. En la configuración inicial y en Ajustes,
+      "Tus franjas de estudio": por cada día de la semana, las franjas
+      que quieras con hora de inicio y fin (hasta 6 por día, de un cuarto
+      de hora como mínimo). Sustituyen a "horas por semana" y "días
+      disponibles", que se calculan de las franjas y se siguen guardando
+      (Progreso los usa). Cada día tiene el tiempo de sus franjas (antes
+      se repartía igual entre los días) y cada sesión del plan sale con
+      su hora dentro de una franja, sin pisarse con otra. Hoy y
+      Calendario enseñan "16:00–17:00" y ordenan por hora; en Calendario
+      se puede poner o cambiar la hora de una sesión a mano ("Hora
+      (opcional)").
+      Quien ya tenía cuenta (Silvia) ve en Ajustes unas franjas propuestas
+      a partir de sus horas y días (misma duración cada día, desde las
+      16:00): tiene que corregirlas, guardar y recalcular el plan. Hasta
+      que guarde, su plan sigue como antes, sin horas. Ajustes lo recuerda
+      al guardar, con enlace a Calendario.
+      Lo que no hace todavía: saber que una franja de hoy ya ha pasado
+      (si recalculas a las 20:00, puede poner sesiones hoy a las 16:00);
+      avisar de que el plan ha quedado viejo al cambiar franjas (hay que
+      recalcular a mano); días bloqueados o vacaciones; y una sesión más
+      larga que todas las franjas del día entra igual si el día está
+      vacío, sobresaliendo de la franja.
+      Código: `lib/study/slots.ts`, `components/onboarding/SlotsEditor.tsx`,
+      `lib/onboarding/data.ts` (`loadPlanSettings`), `lib/study/load.ts`
+      (lee la hora si la columna existe) y `lib/supabase/missing-column.ts`.
+      Arrastra, hecho: el mapa funcional. Arrastra, pendiente: el PDF
+      (E4) y la vista semanal (E2) tienen que enseñar la hora; el vídeo
+      (la configuración inicial ya no pregunta horas y días); el texto de
+      portada y correo "Le dices tu fecha de examen y tus horas" sigue
+      valiendo.
+- [x] B3 Dani ejecuta el SQL y Claude prueba lo que quedó sin probar
+      (1 de diciembre; detalle arriba).
+- [ ] B4 Silvia pone sus franjas, recalcula y dice si los repasos se
+      parecen a como estudia ella (y si quiere otro ritmo por defecto).
 
 **Fase C. Todas las especialidades** (medio; lo que más cosas arrastra)
 
@@ -427,7 +539,11 @@ estén quietas; ir añadiendo)
 
 - [ ] Vídeo de presentación: capturas nuevas de `/dev-preview/*` (ya
       estaba pendiente: sale "Hola, Marta" y "Andalucía", y debería salir
-      Castilla-La Mancha) y lo que arrastren B1 y C3. De la fase A: la
+      Castilla-La Mancha) y lo que arrastren B1 y C3. De la fase B: la
+      escena 5 enseña los repasos con fichas "+3, +7, +14, +30" (fase
+      B: ahora es a la semana y después por rondas); la configuración
+      inicial ya no pregunta horas y días sino franjas; Hoy y Calendario
+      enseñan la hora de cada sesión. De la fase A: la
       escena 4 enseña cómo se eligen las bolas (ahora se tocan, con modo
       "Elegir temas"); el círculo de Progreso ya no es el porcentaje
       general sino el de la semana; Temas tiene filtros nuevos ("Los
@@ -528,6 +644,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Respuesta (27 de noviembre): que lo elija cada opositor; por
       defecto, cada tantos días como temas lleva (20 temas, cada 20 días).
       Va en el paso B1.
+      Hecho el 1 de diciembre de 2026 (B1), sin subir.
 
 - [ ] **4. Franjas horarias por día** (Silvia, 27 de noviembre de 2026). Tipo: idea.
       Que se pueda decir qué franja tienes cada día de la semana para
@@ -541,6 +658,8 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Respuesta (27 de noviembre): franjas con hora ("de 16:00 a
       19:00") y varias el mismo día ("de 13:00 a 14:00 y de 16:00 a
       19:00"). Va en el paso B2.
+      Hecho el 1 de diciembre de 2026 (B2), con el SQL ejecutado, sin
+      subir.
 
 - [ ] **5. Plan con poco tiempo: sin aviso de "no llegas" y sin dejar fuera los prácticos** (Silvia, 27 de noviembre de 2026). Tipo: fallo.
       Hecho el 27 de noviembre de 2026 (A4), sin commit ni prueba con cuenta real.
@@ -1489,6 +1608,10 @@ Revisado sin problemas: redirecciones de las rutas de autenticación,
   sesiones con `is_auto_generated = true` y pendientes, también las atrasadas (cambiado el 23 de noviembre: antes se
   quedaban para siempre en "Se te ha quedado atrás"). No toca las manuales,
   las completadas ni las canceladas.
+- Columnas nuevas sin romper nada: lo que lee o escribe una columna que
+  puede no existir todavía (franjas, ritmos de repaso, hora de la sesión)
+  pasa por `isMissingColumn` (`lib/supabase/missing-column.ts`) y sigue sin
+  ella. Así el código se puede subir antes de que Dani ejecute el SQL.
 - No hay clave de administrador de Supabase en el proyecto. Con la seguridad
   aplicada, los cambios de esquema o de catálogo se entregan como SQL en
   `supabase/proposals/` para que los ejecute Dani.

@@ -10,6 +10,7 @@ import {
   type PlanTopic,
 } from "@/lib/study/planner";
 import { loadCalendarTasks } from "@/lib/study/load";
+import { loadPlanSettings } from "@/lib/onboarding/data";
 import { replacePlan } from "@/lib/study/replace-plan";
 import { getSessionKind } from "@/lib/study/sessions";
 import { createClient } from "@/lib/supabase/server";
@@ -46,6 +47,7 @@ type KeptSession = {
   user_topic_id: string | null;
   estimated_duration_minutes: number | null;
   is_auto_generated: boolean | null;
+  start_time?: string | null;
 };
 
 function completedOnKey(session: KeptSession) {
@@ -98,7 +100,13 @@ export async function generatePlanAction(
     redirect("/onboarding");
   }
 
-  const [baseTopicsResult, userTopicsResult, practicalsResult, sessionsResult] = await Promise.all([
+  const [
+    baseTopicsResult,
+    userTopicsResult,
+    practicalsResult,
+    sessionsResult,
+    planSettings,
+  ] = await Promise.all([
     supabase
       .from("base_topics")
       .select("id, topic_number, title")
@@ -117,8 +125,9 @@ export async function generatePlanAction(
     loadCalendarTasks<KeptSession>(
       supabase,
       user.id,
-      "id, title, task_type, task_date, status, completed_at, user_topic_id, estimated_duration_minutes, is_auto_generated",
+      "id, title, task_type, task_date, status, completed_at, user_topic_id, estimated_duration_minutes, is_auto_generated, start_time",
     ),
+    loadPlanSettings(supabase, user.id),
   ]);
   const loadError =
     baseTopicsResult.error ??
@@ -202,6 +211,7 @@ export async function generatePlanAction(
     .map((session) => ({
       dateKey: (session.task_date as string).slice(0, 10),
       minutes: session.estimated_duration_minutes ?? 0,
+      startTime: session.start_time ?? null,
     }));
 
   const topics: PlanTopic[] = (
@@ -264,6 +274,9 @@ export async function generatePlanAction(
     examDateKey: profile.opposition_date ? profile.opposition_date.slice(0, 10) : null,
     availableDays: profile.available_days ?? [],
     weeklyHours: profile.weekly_available_hours ?? 10,
+    // Slots only count when the calendar can hold the time of each session.
+    slots: sessionsResult.hasStartTime ? planSettings.slots : null,
+    reviewDays: planSettings.reviewDays,
     topicMinutes: profile.default_topic_duration_minutes ?? 60,
     practicalMinutes: profile.default_practical_duration_minutes ?? 90,
     topics,
@@ -273,7 +286,7 @@ export async function generatePlanAction(
 
   if (plan.summary.reason === "no-days") {
     return {
-      error: "No hay días de estudio disponibles. Revisa tus días en Ajustes.",
+      error: "No hay días de estudio disponibles. Revisa tus franjas en Ajustes.",
       summary: null,
     };
   }
@@ -287,7 +300,7 @@ export async function generatePlanAction(
 
   if (plan.tasks.length === 0) {
     return {
-      error: "No queda nada por planificar: todos tus temas están estudiados y dominados.",
+      error: "No queda nada por planificar. Revisa los temas que llevas y tus franjas de estudio.",
       summary: null,
     };
   }
@@ -306,6 +319,9 @@ export async function generatePlanAction(
     task_date: task.task_date,
     task_type: task.task_type,
     estimated_duration_minutes: task.estimated_duration_minutes,
+    // Only sent when there is a time: a database without the column yet
+    // still takes the plan.
+    ...(task.start_time ? { start_time: task.start_time } : {}),
     base_topic_id: task.base_topic_id,
     user_topic_id: task.user_topic_id,
     user_practical_id: task.user_practical_id,

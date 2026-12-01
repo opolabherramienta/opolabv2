@@ -17,11 +17,21 @@ días, fecha de examen si la sabes), marca tus temas y crea el plan.
       para ti? ¿Te parece mucho, poco o bien?
 - [ ] **Duración de un tema.** OpoLab cuenta 1 hora para estudiar un tema
       nuevo. ¿Cuánto tardas tú de verdad en un tema la primera vez?
-- [ ] **Repasos.** Cada tema se repasa a los 3, 7, 14 y 30 días, media
-      hora cada vez. ¿Son los repasos que tú harías? ¿Sobran, faltan, los
-      espaciarías de otra forma?
-- [ ] **Repasos de mantenimiento.** Pasado el mes, un tema ya estudiado
-      vuelve cada dos semanas si hay hueco. ¿Tiene sentido?
+- [ ] **Repasos** (cambiado el 1 de diciembre con tus respuestas). Cada
+      tema vuelve a la semana de estudiarlo y después cada tantos días
+      como temas llevas (20 temas, cada 20 días), el doble de seguido en
+      los últimos tres meses y el cuádruple en el último mes; media hora
+      cada vez. Lo puedes cambiar en Ajustes. ¿Se parece a como estudias
+      tú? ¿El primer repaso a la semana te vale, o lo quitarías?
+- [ ] **Al principio el plan va holgado.** Con 20 temas y 12 horas a la
+      semana, los primeros meses usa unas 4 horas: un tema nuevo por
+      semana y pocos repasos. ¿Prefieres que adelante temas nuevos o que
+      repase más seguido desde el principio?
+- [ ] **Temas nuevos juntos.** Los temas nuevos de la semana caen todos
+      el primer día que caben (cuatro un lunes). ¿Los repartirías por la
+      semana, uno al día?
+- [ ] **Franjas.** En Ajustes, pon tus franjas de cada día y recalcula.
+      ¿Las horas que te pone en cada sesión tienen sentido?
 - [ ] **Prácticos.** Uno a la semana, hora y media, el penúltimo día de
       estudio. ¿Es lo que tú haces? ¿Cuánto dura de verdad un supuesto?
 - [ ] **Simulacros.** Uno cada dos semanas sobre un tema ya estudiado, con

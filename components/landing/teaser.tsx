@@ -42,11 +42,13 @@ const today: Array<{ icon: IconName; title: string; kind: string; tone: string; 
   },
 ];
 
+// How often a topic comes back with 20 topics: a week after studying it,
+// then every 20 days, 10 in the last three months and 5 in the last one.
 const reviews = [
-  { day: "+3", label: "días" },
-  { day: "+7", label: "días" },
-  { day: "+14", label: "días" },
-  { day: "+30", label: "días" },
+  { day: "+7", label: "primer repaso" },
+  { day: "20", label: "días, al principio" },
+  { day: "10", label: "últimos 3 meses" },
+  { day: "5", label: "último mes" },
 ];
 
 const facts: Array<{ icon: IconName; title: string; body: string }> = [
@@ -58,7 +60,7 @@ const facts: Array<{ icon: IconName; title: string; body: string }> = [
   {
     icon: "repeat",
     title: "Repasos cuando toca",
-    body: "Cada tema vuelve a los 3, 7, 14 y 30 días, que es cuando empieza a olvidarse.",
+    body: "Cada tema vuelve a la semana de estudiarlo y después por rondas, más seguidas cuanto más cerca está el examen. El ritmo lo eliges tú.",
   },
   {
     icon: "flame",
@@ -261,7 +263,7 @@ export function Teaser() {
               </div>
             </div>
             <p className="mt-5 text-sm font-semibold text-slate-700">
-              Cada tema vuelve solo:
+              Cada tema vuelve solo, y más seguido al final:
             </p>
             <ul className="mt-2 grid grid-cols-4 gap-2 text-center">
               {reviews.map((review) => (

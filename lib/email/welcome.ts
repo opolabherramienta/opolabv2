@@ -39,7 +39,7 @@ const facts = [
   {
     icon: "icono-repasos.png",
     title: "Repasos cuando toca",
-    body: "Cada tema vuelve a los 3, 7, 14 y 30 días, que es cuando empieza a olvidarse.",
+    body: "Cada tema vuelve a la semana de estudiarlo y después por rondas, más seguidas cuanto más cerca está el examen. El ritmo lo eliges tú.",
   },
   {
     icon: "icono-racha.png",

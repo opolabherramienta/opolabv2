@@ -22,6 +22,7 @@ import {
   formatMinutes,
   type TodaySession,
 } from "@/lib/study/today";
+import { formatSessionTime } from "@/lib/study/slots";
 import { createClient } from "@/lib/supabase/client";
 
 type TodayClientProps = {
@@ -132,7 +133,12 @@ function SessionRow({
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-slate-500">
             <Chip>{sessionKindLabels[kind]}</Chip>
-            {session.estimatedMinutes ? (
+            {session.startTime ? (
+              <span className="inline-flex items-center gap-1 font-bold text-slate-700 tabular-nums">
+                <Icon name="clock" size={15} />
+                {formatSessionTime(session.startTime, session.estimatedMinutes)}
+              </span>
+            ) : session.estimatedMinutes ? (
               <span className="inline-flex items-center gap-1">
                 <Icon name="clock" size={15} />
                 {formatMinutes(session.estimatedMinutes)}
@@ -558,7 +564,11 @@ export function TodayClient({
                   <span className="min-w-0 flex-1 truncate font-semibold text-slate-800">
                     {session.title || "Sesión sin título"}
                   </span>
-                  {session.estimatedMinutes ? (
+                  {session.startTime ? (
+                    <span className="shrink-0 text-sm font-bold text-slate-600 tabular-nums">
+                      {formatSessionTime(session.startTime, session.estimatedMinutes)}
+                    </span>
+                  ) : session.estimatedMinutes ? (
                     <span className="shrink-0 text-sm font-medium text-slate-500">
                       {formatMinutes(session.estimatedMinutes)}
                     </span>

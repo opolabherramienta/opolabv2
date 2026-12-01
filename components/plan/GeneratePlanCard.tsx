@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { generatePlanAction, type PlanActionState } from "@/app/plan/actions";
 import { Button } from "@/components/ui/Button";
@@ -39,7 +40,7 @@ export function GeneratePlanCard({ hasPlan }: GeneratePlanCardProps) {
           <p className="mt-1 text-[15px] leading-6 text-slate-600">
             {planExists
               ? "Recalcúlalo cuando cambies de temas, de horario o te retrases. Solo se sustituyen las sesiones automáticas pendientes."
-              : "Reparte tus temas hasta el examen según tus horas, con repasos a los 3, 7, 14 y 30 días, un práctico por semana y simulacros."}
+              : "Reparte tus temas hasta el examen dentro de tus franjas de estudio, con repasos cada vez más seguidos, un práctico por semana y simulacros."}
           </p>
         </div>
         <form action={formAction}>
@@ -83,6 +84,18 @@ export function GeneratePlanCard({ hasPlan }: GeneratePlanCardProps) {
               </li>
             ))}
           </ul>
+          <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-slate-700">
+            Repasos: cada tema vuelve a la semana de estudiarlo y después
+            cada {summary.reviewDays.far} días ({summary.reviewDays.mid} en
+            los últimos tres meses y {summary.reviewDays.last} en el último
+            mes).{" "}
+            {summary.timed
+              ? "Cada sesión tiene su hora dentro de tus franjas."
+              : "Pon tus franjas de estudio en Ajustes y cada sesión saldrá con su hora."}{" "}
+            <Link className="font-bold text-violet-700 underline" href="/ajustes">
+              Cambiarlo en Ajustes
+            </Link>
+          </p>
           {/* No "you will not make it" warning: each opositor decides their
               time (Silvia, 27 November). Only what the plan left out. */}
           {summary.topicsLeftForLater > 0 ? (
@@ -96,7 +109,7 @@ export function GeneratePlanCard({ hasPlan }: GeneratePlanCardProps) {
           {summary.practicalsLeftOut ? (
             <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-[15px] leading-6 font-medium text-slate-700">
               Ninguna semana tiene hueco para un práctico entero. Si quieres
-              prácticos en el plan, sube tus horas en Ajustes.
+              prácticos en el plan, amplía tus franjas en Ajustes.
             </p>
           ) : null}
         </div>

@@ -21,6 +21,7 @@ type CalendarTask = {
   user_practical_id: string | null;
   estimated_duration_minutes: number | null;
   is_auto_generated: boolean | null;
+  start_time?: string | null;
 };
 
 export default async function HoyPage() {
@@ -48,7 +49,7 @@ export default async function HoyPage() {
   const tasksResult = await loadCalendarTasks<CalendarTask>(
     supabase,
     user.id,
-    "id, title, description, task_date, task_type, status, completed_at, created_at, user_topic_id, user_practical_id, estimated_duration_minutes, is_auto_generated",
+    "id, title, description, task_date, task_type, status, completed_at, created_at, user_topic_id, user_practical_id, estimated_duration_minutes, is_auto_generated, start_time",
   );
   const tasks = tasksResult.data ?? [];
   const todayKey = madridDateKey();
@@ -63,6 +64,7 @@ export default async function HoyPage() {
     userTopicId: task.user_topic_id,
     userPracticalId: task.user_practical_id,
     estimatedMinutes: task.estimated_duration_minutes,
+    startTime: task.start_time ?? null,
   }));
   const hasPlan = tasks.some(
     (task) =>

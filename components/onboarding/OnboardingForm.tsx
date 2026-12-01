@@ -4,7 +4,10 @@ import { useActionState, type ReactNode } from "react";
 import { saveOnboardingAction, saveSettingsAction } from "@/app/onboarding/actions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { SlotsEditor } from "@/components/onboarding/SlotsEditor";
+import { resolveReviewDays, type ReviewDaysChoice } from "@/lib/study/planner";
 import { madridDateKey } from "@/lib/study/sessions";
+import { slotsFromWeeklyHours, type WeekSlots } from "@/lib/study/slots";
 
 type CatalogOption = {
   id: string;
@@ -30,21 +33,27 @@ type OnboardingFormProps = {
   mode?: "onboarding" | "settings";
   profile: UserOppositionProfile | null;
   specialties: CatalogOption[];
+  /** Study slots and review days saved so far. */
+  planSettings?: { slots: WeekSlots | null; reviewDays: ReviewDaysChoice };
+  /** Topics the user prepares: the default gap between reviews comes from it. */
+  chosenTopicCount?: number;
 };
+
+/** Monday to Friday, two hours each afternoon: something to start editing. */
+const starterSlots: WeekSlots = slotsFromWeeklyHours(
+  ["monday", "tuesday", "wednesday", "thursday", "friday"],
+  10,
+);
+
+const reviewStages: Array<{ field: "far" | "mid" | "last"; label: string }> = [
+  { field: "far", label: "Con más de 3 meses por delante" },
+  { field: "mid", label: "En los últimos 3 meses" },
+  { field: "last", label: "En el último mes" },
+];
 
 const initialState = {
   error: "",
 };
-
-const dayOptions = [
-  { value: "monday", label: "Lunes" },
-  { value: "tuesday", label: "Martes" },
-  { value: "wednesday", label: "Miércoles" },
-  { value: "thursday", label: "Jueves" },
-  { value: "friday", label: "Viernes" },
-  { value: "saturday", label: "Sábado" },
-  { value: "sunday", label: "Domingo" },
-];
 
 const goalOptions = [
   "Primera vuelta del temario",
@@ -96,12 +105,19 @@ export function OnboardingForm({
   mode = "onboarding",
   profile,
   specialties,
+  planSettings,
+  chosenTopicCount = 0,
 }: OnboardingFormProps) {
   const [state, formAction, pending] = useActionState(
     mode === "settings" ? saveSettingsAction : saveOnboardingAction,
     initialState,
   );
-  const selectedDays = new Set(profile?.available_days ?? []);
+  // Saved slots; for an account from before slots existed, its hours a week
+  // shared out among its days; for a new one, a week to start from.
+  const legacySlots = slotsFromWeeklyHours(profile?.available_days, profile?.weekly_available_hours);
+  const initialSlots =
+    planSettings?.slots ?? (Object.keys(legacySlots).length > 0 ? legacySlots : starterSlots);
+  const automaticReviewDays = resolveReviewDays(chosenTopicCount);
 
   return (
     <form action={formAction} className="grid grid-cols-1 gap-6">
@@ -152,7 +168,7 @@ export function OnboardingForm({
         </SelectField>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Input
           defaultValue={profile?.opposition_date ?? ""}
           id="opposition_date"
@@ -160,15 +176,6 @@ export function OnboardingForm({
           min={madridDateKey()}
           name="opposition_date"
           type="date"
-        />
-        <Input
-          defaultValue={profile?.weekly_available_hours ?? 12}
-          id="weekly_available_hours"
-          label="Horas disponibles por semana"
-          min={1}
-          name="weekly_available_hours"
-          required
-          type="number"
         />
         <SelectField
           defaultValue={profile?.main_goal ?? "Preparacion general"}
@@ -184,28 +191,7 @@ export function OnboardingForm({
         </SelectField>
       </div>
 
-      <fieldset className="grid grid-cols-1 gap-3">
-        <legend className="text-sm font-medium text-slate-700">
-          Días disponibles
-        </legend>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {dayOptions.map((day) => (
-            <label
-              className="flex h-11 items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700"
-              key={day.value}
-            >
-              <input
-                className="h-4 w-4 rounded border-slate-300 text-violet-700 focus:ring-violet-500"
-                defaultChecked={selectedDays.has(day.value)}
-                name="available_days"
-                type="checkbox"
-                value={day.value}
-              />
-              {day.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <SlotsEditor initialSlots={initialSlots} name="study_slots" />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Input
@@ -227,6 +213,39 @@ export function OnboardingForm({
           type="number"
         />
       </div>
+
+      {mode === "settings" ? (
+        <fieldset className="grid grid-cols-1 gap-3">
+          <legend className="text-sm font-semibold text-slate-700">
+            Cada cuántos días repasas un tema
+          </legend>
+          <p className="text-sm leading-6 text-slate-600">
+            Lo normal es repasar más espaciado al principio y más seguido
+            cuando se acerca el examen. Si lo dejas vacío, OpoLab lo calcula:
+            cada tema vuelve cada tantos días como temas llevas
+            {chosenTopicCount > 0 ? ` (ahora llevas ${chosenTopicCount})` : ""}, el
+            doble de seguido en los últimos tres meses y el cuádruple en el
+            último. El primer repaso de un tema nuevo llega siempre a la
+            semana de estudiarlo.
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {reviewStages.map((stage) => (
+              <Input
+                defaultValue={planSettings?.reviewDays[stage.field] ?? ""}
+                id={`review_days_${stage.field}`}
+                inputMode="numeric"
+                key={stage.field}
+                label={stage.label}
+                max={365}
+                min={1}
+                name={`review_days_${stage.field}`}
+                placeholder={`${automaticReviewDays[stage.field]} (automático)`}
+                type="number"
+              />
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
 
       {state.error ? (
         <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
