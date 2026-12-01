@@ -28,8 +28,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   con lo que arrastra cada una, en "Plan de la tanda de Silvia" (justo
   antes del buzón). Fase A hecha (27 de noviembre, y A8 el 1 de
   diciembre) y probada con la cuenta de prueba el 1 de diciembre: todo
-  bien. Para el próximo día: 1) subir la fase A a GitHub y opolab.net si
-  no está subida; 2) fase B
+  bien. Subida y publicada en opolab.net el mismo día: fase A cerrada.
+  Lo siguiente: fase B
   con Fable: las respuestas de Silvia ya están en B0. Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -223,7 +223,11 @@ consola ni en el servidor:
 La cuenta de prueba queda con 3 sesiones más completadas hoy (Repaso Tema
 2, Tema 3, Práctico de prueba 2) y el plan recalculado.
 
-Falta solo subirla a GitHub y a opolab.net para darla por cerrada.
+Subida el 1 de diciembre (`opolab-v2`, hasta `994ae92`) y publicada en
+opolab.net: Vercel y las comprobaciones de GitHub en verde; la portada,
+`/login` y `/aviso-legal` responden y `/calendario` manda al login.
+**Fase A cerrada.** Silvia ya puede ver las entradas 18 y 19 en
+opolab.net con su cuenta (sin comprobar allí con cuenta).
 
 - [x] A1 [12] Confirmación en "Llevar todos" (en `components/topics/`).
 - [x] A2 [6] Borrar el plan entero, una semana o un mes, con
