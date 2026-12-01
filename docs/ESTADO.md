@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 1 de diciembre de 2026 (fase B hecha, con el SQL ejecutado y probada en local; falta subirla).
+Última actualización: 1 de diciembre de 2026 (fase B cerrada: subida y publicada en opolab.net).
 
 ## Qué es
 
@@ -31,11 +31,11 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   bien. Subida y publicada en opolab.net el mismo día: fase A cerrada.
   Fase B (repasos por etapas y franjas horarias) hecha el 1 de diciembre
   en local, con el SQL ejecutado por Dani y probada con la cuenta de
-  prueba; commit hecho, sin subir. Lo siguiente, por este orden: 1) Dani
-  revisa el texto nuevo de portada y correo y da el visto bueno para
-  subir (sale a opolab.net); 2) que Silvia ponga sus franjas, recalcule y
-  diga si el reparto de repasos se parece a como estudia (B4); 3) fase C
-  con Opus (todas las especialidades).
+  prueba. Subida el 1 de diciembre (commit `e36f588`) y publicada en
+  opolab.net: fase B cerrada. Lo siguiente, por este orden: 1) que Silvia
+  ponga sus franjas en Ajustes, recalcule y diga si el reparto de repasos
+  se parece a como estudia (B4); 2) fase C con Opus (todas las
+  especialidades), en un chat nuevo.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -291,7 +291,7 @@ opolab.net con su cuenta (sin comprobar allí con cuenta).
         cada 20 días).
       - Franjas: con hora de inicio y fin ("de 16:00 a 19:00"), y varias
         en el mismo día ("de 13:00 a 14:00 y de 16:00 a 19:00").
-Hecha el 1 de diciembre de 2026 en local, sin subir.
+Hecha el 1 de diciembre de 2026.
 Comprobado: tipos, estilo, compilación y 72 pruebas (8 nuevas: repasos
 por etapas, reparto de los temas marcados a mano, franjas, horas dentro
 de las franjas, guardado con y sin las columnas nuevas).
@@ -331,9 +331,14 @@ las 12:15 se guarda y pasa a ser la primera del día; Hoy enseña
 así (dos franjas el lunes, repaso cada 30 días, una sesión del lunes 7
 a las 12:15).
 
+Subida el 1 de diciembre (`opolab-v2`, commit `e36f588`) y publicada en
+opolab.net: Vercel y las comprobaciones de GitHub en verde; la portada
+enseña el texto nuevo de los repasos, `/login` y `/aviso-legal`
+responden y `/calendario` manda al login. **Fase B cerrada.**
+
 **Sin probar**: que una sesión puesta a mano con hora no se pise con las
 del plan al recalcular (solo con pruebas automáticas), el editor de
-franjas en móvil y todo ello en opolab.net.
+franjas en móvil y lo de dentro en opolab.net con una cuenta.
 
 Visto al probar, ya pasaba antes: los temas nuevos de la semana caen
 juntos el primer día que caben (cuatro temas nuevos el lunes 7).
@@ -644,7 +649,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Respuesta (27 de noviembre): que lo elija cada opositor; por
       defecto, cada tantos días como temas lleva (20 temas, cada 20 días).
       Va en el paso B1.
-      Hecho el 1 de diciembre de 2026 (B1), sin subir.
+      Hecho el 1 de diciembre de 2026 (B1) y publicado.
 
 - [ ] **4. Franjas horarias por día** (Silvia, 27 de noviembre de 2026). Tipo: idea.
       Que se pueda decir qué franja tienes cada día de la semana para
@@ -658,8 +663,8 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Respuesta (27 de noviembre): franjas con hora ("de 16:00 a
       19:00") y varias el mismo día ("de 13:00 a 14:00 y de 16:00 a
       19:00"). Va en el paso B2.
-      Hecho el 1 de diciembre de 2026 (B2), con el SQL ejecutado, sin
-      subir.
+      Hecho el 1 de diciembre de 2026 (B2), con el SQL ejecutado, y
+      publicado.
 
 - [ ] **5. Plan con poco tiempo: sin aviso de "no llegas" y sin dejar fuera los prácticos** (Silvia, 27 de noviembre de 2026). Tipo: fallo.
       Hecho el 27 de noviembre de 2026 (A4), sin commit ni prueba con cuenta real.
