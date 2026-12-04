@@ -18,11 +18,14 @@ export function SpecialtyFields({
   specialties,
   initialCommunityId,
   initialSpecialtyId,
+  onCommunityChange,
 }: {
   autonomousCommunities: Option[];
   specialties: Option[];
   initialCommunityId: string;
   initialSpecialtyId: string;
+  /** Lets the form show what depends on the community (its balls). */
+  onCommunityChange?: (communityId: string) => void;
 }) {
   const [communityId, setCommunityId] = useState(initialCommunityId);
   const [specialtyId, setSpecialtyId] = useState(initialSpecialtyId);
@@ -31,6 +34,7 @@ export function SpecialtyFields({
 
   function changeCommunity(nextId: string) {
     setCommunityId(nextId);
+    onCommunityChange?.(nextId);
     const nextSlug = autonomousCommunities.find((c) => c.id === nextId)?.slug ?? null;
     const chosen = specialties.find((s) => s.id === specialtyId);
 

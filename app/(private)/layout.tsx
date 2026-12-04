@@ -10,6 +10,7 @@ const privateItems: SidebarItem[] = [
   { href: "/practicos", label: "Prácticos", icon: "flask" },
   { href: "/calendario", label: "Calendario", icon: "calendar", shortLabel: "Agenda" },
   { href: "/progreso", label: "Progreso", icon: "chart" },
+  { href: "/sorteo", label: "Sorteo", icon: "target" },
   { href: "/ajustes", label: "Ajustes", icon: "settings" },
 ];
 

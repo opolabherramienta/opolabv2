@@ -354,9 +354,14 @@ export function DashboardView({
         <section className="edge min-w-0 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-xl font-extrabold text-slate-950">Tu bombo</h2>
-            <Link className="text-sm font-bold text-violet-700" href="/temas">
-              Ver temas
-            </Link>
+            <span className="flex gap-4">
+              <Link className="text-sm font-bold text-violet-700" href="/sorteo">
+                Sorteo
+              </Link>
+              <Link className="text-sm font-bold text-violet-700" href="/temas">
+                Ver temas
+              </Link>
+            </span>
           </div>
 
           {balls.length === 0 ? (

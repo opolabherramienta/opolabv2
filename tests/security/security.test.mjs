@@ -18,6 +18,7 @@ function load(file, mocks) {
     if (name === '@/lib/study/slots') return load('lib/study/slots.ts', {});
     if (name === '@/lib/supabase/missing-column') return load('lib/supabase/missing-column.ts', {});
     if (name === '@/lib/specialties/groups') return load('lib/specialties/groups.ts', {});
+    if (name === '@/lib/exam/draw') return load('lib/exam/draw.ts', {});
     if (name === '@/lib/specialties/catalog') return load('lib/specialties/catalog.ts', {});
     if (!(name in mocks)) throw new Error(`Unmocked dependency: ${name}`);
     return mocks[name];

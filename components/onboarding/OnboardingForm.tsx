@@ -1,11 +1,13 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { saveOnboardingAction, saveSettingsAction } from "@/app/onboarding/actions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { SlotsEditor } from "@/components/onboarding/SlotsEditor";
 import { SpecialtyFields } from "@/components/onboarding/SpecialtyFields";
+import { DEFAULT_EXAM_BALLS, MAX_EXAM_BALLS, MIN_EXAM_BALLS } from "@/lib/exam/draw";
+import type { ExamBallsSetting } from "@/lib/exam/data";
 import { resolveReviewDays, type ReviewDaysChoice } from "@/lib/study/planner";
 import { madridDateKey } from "@/lib/study/sessions";
 import { slotsFromWeeklyHours, type WeekSlots } from "@/lib/study/slots";
@@ -39,6 +41,8 @@ type OnboardingFormProps = {
   planSettings?: { slots: WeekSlots | null; reviewDays: ReviewDaysChoice };
   /** Topics the user prepares: the default gap between reviews comes from it. */
   chosenTopicCount?: number;
+  /** Balls of the exam draw: their own and each community's. */
+  examBalls?: ExamBallsSetting;
 };
 
 /** Monday to Friday, two hours each afternoon: something to start editing. */
@@ -109,7 +113,10 @@ export function OnboardingForm({
   specialties,
   planSettings,
   chosenTopicCount = 0,
+  examBalls,
 }: OnboardingFormProps) {
+  const [communityId, setCommunityId] = useState(profile?.autonomous_community_id ?? "");
+  const communityBalls = examBalls?.byCommunity[communityId] ?? null;
   const [state, formAction, pending] = useActionState(
     mode === "settings" ? saveSettingsAction : saveOnboardingAction,
     initialState,
@@ -141,6 +148,7 @@ export function OnboardingForm({
           autonomousCommunities={autonomousCommunities}
           initialCommunityId={profile?.autonomous_community_id ?? ""}
           initialSpecialtyId={profile?.specialty_id ?? ""}
+          onCommunityChange={setCommunityId}
           specialties={specialties}
         />
       </div>
@@ -190,6 +198,30 @@ export function OnboardingForm({
           type="number"
         />
       </div>
+
+      {examBalls?.available ? (
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:items-end md:gap-4">
+          <Input
+            defaultValue={examBalls.own ?? ""}
+            id="exam_balls"
+            inputMode="numeric"
+            label="Bolas que salen en el sorteo del examen"
+            max={MAX_EXAM_BALLS}
+            min={MIN_EXAM_BALLS}
+            name="exam_balls"
+            placeholder={`${communityBalls ?? DEFAULT_EXAM_BALLS} (${
+              communityBalls === null ? "lo más habitual" : "las de tu comunidad"
+            })`}
+            type="number"
+          />
+          <p className="text-sm leading-6 text-slate-600 md:pb-3">
+            {communityBalls === null
+              ? `Aún no sabemos cuántas saca tu comunidad: si lo dejas vacío, contamos ${DEFAULT_EXAM_BALLS}.`
+              : `En tu comunidad salen ${communityBalls}. Déjalo vacío salvo que tu convocatoria diga otra cosa.`}{" "}
+            Con ellas se calcula la probabilidad del Sorteo.
+          </p>
+        </div>
+      ) : null}
 
       {mode === "settings" ? (
         <fieldset className="grid grid-cols-1 gap-3">

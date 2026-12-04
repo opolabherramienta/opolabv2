@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { friendlyError } from "@/lib/errors";
 import { daysWithSlots, parseWeekSlots, weekMinutes } from "@/lib/study/slots";
 import { isMissingColumn } from "@/lib/supabase/missing-column";
+import { MAX_EXAM_BALLS, MIN_EXAM_BALLS, parseExamBalls } from "@/lib/exam/draw";
 import { specialtyAvailableIn } from "@/lib/specialties/groups";
 
 type OnboardingActionState = {
@@ -135,6 +136,16 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     }
   }
 
+  // Empty means "the ones of my community".
+  const examBallsText = String(formData.get("exam_balls") ?? "").trim();
+  const examBalls = examBallsText ? parseExamBalls(examBallsText) : null;
+
+  if (examBallsText && examBalls === null) {
+    return {
+      error: `Las bolas del sorteo tienen que ser un número entre ${MIN_EXAM_BALLS} y ${MAX_EXAM_BALLS}, o déjalo vacío.`,
+    };
+  }
+
   if (
     weeklyAvailableHours <= 0 ||
     defaultTopicDurationMinutes <= 0 ||
@@ -193,22 +204,41 @@ async function saveOppositionProfile(formData: FormData, destination: string) {
     extra.review_days_last = getReviewDays(formData, "review_days_last");
   }
 
+  // The balls of the draw live in a column added by
+  // supabase/proposals/20261204_bolas_del_sorteo.sql; only the form that
+  // shows the field sends it.
+  const balls: Record<string, unknown> = formData.has("exam_balls")
+    ? { exam_balls: examBalls }
+    : {};
+
   const hasExtra = Object.keys(extra).length > 0;
+  const hasBalls = Object.keys(balls).length > 0;
+  const pendingNotes: string[] = [];
   let { error } = await supabase
     .from("user_opposition_profiles")
-    .upsert({ ...base, ...extra }, { onConflict: "user_id" });
+    .upsert({ ...base, ...extra, ...balls }, { onConflict: "user_id" });
+
+  if (error && hasBalls && isMissingColumn(error)) {
+    // The balls SQL has not been run yet: save the rest.
+    console.error("Configuración: falta la columna de las bolas del sorteo.");
+    pendingNotes.push("bolas=pendiente");
+    ({ error } = await supabase
+      .from("user_opposition_profiles")
+      .upsert({ ...base, ...extra }, { onConflict: "user_id" }));
+  }
 
   if (error && hasExtra && isMissingColumn(error)) {
     // The SQL has not been run yet: keep what the database can hold (hours
     // and days, worked out from the slots) and say so.
     console.error("Configuración: faltan las columnas de franjas y repasos.");
+    pendingNotes.push("franjas=pendiente");
     ({ error } = await supabase
       .from("user_opposition_profiles")
       .upsert(base, { onConflict: "user_id" }));
+  }
 
-    if (!error) {
-      redirect(`${destination}${destination.includes("?") ? "&" : "?"}franjas=pendiente`);
-    }
+  if (!error && pendingNotes.length > 0) {
+    redirect(`${destination}${destination.includes("?") ? "&" : "?"}${pendingNotes.join("&")}`);
   }
 
   if (error) {

@@ -34,6 +34,7 @@ export default async function OnboardingPage() {
           <OnboardingForm
             autonomousCommunities={data.autonomousCommunities}
             educationStages={data.educationStages}
+            examBalls={data.examBalls}
             planSettings={data.planSettings}
             profile={data.profile}
             specialties={data.specialties}

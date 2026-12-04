@@ -9,6 +9,7 @@ const items: SidebarItem[] = [
   { href: "/dev-preview/practicos", label: "Prácticos", icon: "flask" },
   { href: "/dev-preview/calendario", label: "Calendario", icon: "calendar", shortLabel: "Agenda" },
   { href: "/dev-preview/progreso", label: "Progreso", icon: "chart" },
+  { href: "/dev-preview/sorteo", label: "Sorteo", icon: "target" },
 ];
 
 export default function DevPreviewLayout({

@@ -4,6 +4,7 @@ import { OnboardingForm } from "@/components/onboarding/OnboardingForm";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { DEFAULT_EXAM_BALLS } from "@/lib/exam/draw";
 import { loadOnboardingData } from "@/lib/onboarding/data";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
@@ -66,6 +67,16 @@ export default async function AjustesPage({
         </p>
       ) : null}
 
+      {params.bolas === "pendiente" ? (
+        <p
+          className="rounded-md bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900"
+          role="status"
+        >
+          Las bolas del sorteo todavía no se pueden guardar. De momento el
+          Sorteo cuenta {DEFAULT_EXAM_BALLS} bolas.
+        </p>
+      ) : null}
+
       <Card>
         <h2 className="text-lg font-semibold text-slate-950">Tu oposición</h2>
         <p className="mt-1 mb-6 text-sm leading-6 text-slate-600">
@@ -80,6 +91,7 @@ export default async function AjustesPage({
           <OnboardingForm
             autonomousCommunities={data.autonomousCommunities}
             educationStages={data.educationStages}
+            examBalls={data.examBalls}
             chosenTopicCount={data.chosenTopicCount}
             mode="settings"
             planSettings={data.planSettings}

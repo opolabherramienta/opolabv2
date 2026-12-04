@@ -60,13 +60,16 @@ Obligatorio antes de usar la app. Pide 9 cosas de golpe:
   lunes a viernes de 16:00 a 18:00. ⚠️ Las horas solo se guardan cuando
   Dani ejecute el SQL del 1 de diciembre; hasta entonces cuentan los días
   y el total de horas.
+- Bolas que salen en el sorteo del examen (opcional; desde el 4 de
+  diciembre). Vacío: las de tu comunidad (Castilla-La Mancha, 4) o 4 si
+  aún no sabemos las suyas.
 - Minutos por tema (60) y por práctico (90).
 - Objetivo principal (primera vuelta, repasar, prácticos, simulacros,
   preparación general).
 
 Cosas a saber:
-- ⚠️ **La comunidad no cambia nada**: ni número de bolas, ni fechas, ni el
-  plan. Solo se enseña en Inicio.
+- ⚠️ **La comunidad casi no cambia nada**: decide las bolas del Sorteo,
+  pero no las fechas ni el plan.
 - ⚠️ **El objetivo principal se guarda pero no se usa** en ningún sitio.
 - ✅ Cada día tiene el tiempo de sus franjas: se puede decir "el martes 3
   horas y el jueves 1". ❌ No se pueden marcar vacaciones o semanas
@@ -78,10 +81,10 @@ Cosas a saber:
 
 ## El menú
 
-- Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Ajustes y
-  Cerrar sesión.
+- Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Sorteo,
+  Ajustes y Cerrar sesión.
 - Móvil: abajo Inicio, Hoy, Temas, Prácticos y Agenda (el calendario);
-  Progreso y Ajustes son iconos arriba. Cerrar sesión solo desde Ajustes.
+  Progreso, Sorteo y Ajustes son iconos arriba. Cerrar sesión solo desde Ajustes.
 
 ## Inicio
 
@@ -91,7 +94,8 @@ Resumen de cómo vas. Casi todo es para mirar.
 - ✅ Esta semana: sesiones hechas de las previstas (de lunes a domingo).
 - ✅ Racha y nivel con su experiencia (ver "Racha, experiencia y niveles").
 - ✅ Tu bombo: todas las bolas coloreadas según cómo las llevas. Tocar una
-  la elige o la quita (si ya tiene trabajo, pregunta antes).
+  la elige o la quita (si ya tiene trabajo, pregunta antes). Al lado,
+  enlace al Sorteo.
 - ✅ Lo siguiente: las 5 próximas sesiones.
 - ✅ Botón "Crear mi plan" si aún no hay plan.
 - ⚠️ Al crear el plan desaparece la tarjeta con el resumen (y con ella el
@@ -181,6 +185,22 @@ Elegir qué temas llevas y apuntar cómo los tienes.
   repasos.
 - ❌ Buscador, añadir un tema propio, adjuntar archivos.
 
+## Sorteo
+
+El bombo del examen, para probar suerte (hecho el 4 de diciembre).
+- ✅ Un bombo con todas tus bolas, con sus colores. "Girar el bombo": da
+  dos vueltas, salen las bolas una a una y dice cuáles llevas ("¡Sale un
+  tema tuyo! Elegirías el 12").
+- ✅ Cuántas bolas salen: las tuyas de Ajustes, si no las de tu comunidad,
+  si no 4. Con − y + se prueban otras sin guardarlas.
+- ✅ Tus posibilidades: la probabilidad de que salga al menos un tema
+  tuyo (con 75 temas, 4 bolas y 30 elegidos, un 88 %).
+- ✅ "¿Y si llevaras más?": una barra para probar con más o menos temas, y
+  cuántos hacen falta para un 50, un 75 y un 90 %.
+- ✅ Tras varios sorteos compara lo que ha salido con la cuenta ("en 8 de
+  10 ha salido un tema tuyo; la cuenta dice 88 %").
+- ✅ Enlazado desde el bombo de Inicio y el de Temas ("Girarlo").
+
 ## Prácticos
 
 Tu lista de supuestos prácticos. Empieza vacía: los apunta cada uno.
@@ -219,13 +239,14 @@ Cómo va la semana y desglose. Solo para mirar.
 - ✅ Bloques de temas, prácticos y sesiones.
 - ✅ "Tu siguiente paso": consejos según reglas fijas (p. ej. "recalcula el
   plan" si hay 5 o más atrasadas).
-- ❌ Gráficas en el tiempo, horas hechas frente a previstas, racha o nivel,
-  probabilidad de que salga un tema que llevas (la "calculadora de bolas").
+- ❌ Gráficas en el tiempo, horas hechas frente a previstas, racha o nivel.
+  La probabilidad de que salga un tema tuyo está en Sorteo.
 
 ## Ajustes
 
 - ✅ Cambiar todo lo de la configuración inicial, franjas incluidas. Si
   cambias de especialidad, lo de la anterior se conserva por si vuelves.
+- ✅ Bolas del sorteo del examen (ver configuración inicial).
 - ✅ "Cada cuántos días repasas un tema": tres casillas (más de 3 meses,
   últimos 3 meses, último mes). Vacías, lo calcula OpoLab y enseña el
   número que usaría.
@@ -257,14 +278,15 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
   el 26 de noviembre).
 - Parte B (programación didáctica y exposición) y el Coach de exposición con
   IA, que será la parte de pago.
-- Datos por comunidad: número de bolas del sorteo y fechas de convocatoria
-  de Castilla-La Mancha (es lo que debe estar bien al abrir).
+- Datos por comunidad: fechas de convocatoria de Castilla-La Mancha (es lo
+  que debe estar bien al abrir). Las bolas ya están (4, fase D).
 
 ## Para Claude: dónde mirar en el código
 
 Pantallas en `app/(private)/*` y `components/*` (Hoy: `components/today`,
 Temas: `components/topics`, Calendario: `components/calendar`...). Plan:
 `lib/study/planner.ts` y `app/plan/actions.ts`. Experiencia y niveles:
-`lib/study/gamification.ts`. Página próximamente y lista de espera:
+`lib/study/gamification.ts`. Sorteo: `components/draw/`, la cuenta en
+`lib/exam/draw.ts`. Página próximamente y lista de espera:
 `components/landing/`, `app/waitlist/actions.ts`, `lib/email/`. Admin:
 `app/admin/`.

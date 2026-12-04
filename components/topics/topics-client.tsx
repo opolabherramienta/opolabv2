@@ -654,7 +654,12 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-slate-950">El bombo</h2>
+          <div className="flex items-baseline gap-3">
+            <h2 className="text-xl font-extrabold text-slate-950">El bombo</h2>
+            <Link className="text-sm font-bold text-violet-700" href="/sorteo">
+              Girarlo
+            </Link>
+          </div>
           {stats.selected > 0 ? (
             <div
               aria-label="Qué hace tocar una bola"

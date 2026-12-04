@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 1 de diciembre de 2026 (fase C cerrada: probada en escritorio y móvil, subida y publicada en opolab.net).
+Última actualización: 4 de diciembre de 2026 (fase D cerrada: el Sorteo con el bombo que gira y las bolas por comunidad, con su SQL ejecutado, probada con la cuenta de prueba y subida).
 
 ## Qué es
 
@@ -39,9 +39,10 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   con la cuenta de prueba en escritorio y en móvil, subida (commit
   `4749f68`) y publicada en opolab.net, con Vercel y las comprobaciones
   de GitHub en verde y la portada diciendo ya "Las 69 especialidades":
-  fase C cerrada (detalle en la fase C). 3) Fase D con
-  Opus, en un chat nuevo: cómo empezarla, en "Cómo hacer la fase D",
-  justo debajo de la fase D.
+  fase C cerrada (detalle en la fase C). 3) Fase D (bombo que gira y
+  bolas por comunidad): hecha el 4 de diciembre con Opus, con su SQL
+  ejecutado por Dani, probada con la cuenta de prueba y subida: fase D
+  cerrada (detalle en la fase D). 4) Lo siguiente es la fase E.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -131,7 +132,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 - [ ] Prueba completa con la cuenta de Dani y la de Silvia, en móvil y
       escritorio: "Siguientes pasos", punto 1. Incluye entrar y recuperar la
       contraseña en opolab.net, que están sin probar.
-- [ ] Lo de Castilla-La Mancha: número de bolas, fechas y textos.
+- [ ] Lo de Castilla-La Mancha: fechas y textos. El número de bolas (4)
+      ya está (fase D).
 - [ ] Cuenta de Silvia para probar en opolab.net desde cualquier ordenador
       (pedido por Dani el 24 de noviembre). El registro está cerrado, así
       que Dani la crea en Supabase > Authentication > Users > Add user >
@@ -514,16 +516,64 @@ Convendría repartirlos por la semana; preguntar a Silvia (B4).
 
 **Fase D. Bombo que gira y calculadora** (medio)
 
-- [ ] D1 Número de bolas por comunidad: Castilla-La Mancha, 4 (dato de
-      Silvia; cree que en todas sus especialidades). El resto, que lo
-      elija el opositor. Es parte de "Lo de Castilla-La Mancha" del
-      bloque 2 del mapa.
-- [ ] D2 [11] Bombo que gira y saca bolas, con la probabilidad de que
-      salga un tema tuyo. Arrastra: es buen material para redes y para el
-      vídeo vertical de Instagram (bloque 1).
+- [x] D1 Número de bolas por comunidad: Castilla-La Mancha, 4 (dato de
+      Silvia; Dani confirma el 4 de diciembre que son 4 en todas las
+      especialidades de Castilla-La Mancha, tenga el temario 49 temas o
+      75). El resto queda vacío y cuenta 4 hasta saberlo; cada opositor
+      puede poner el suyo en Ajustes o en la configuración inicial
+      ("Bolas que salen en el sorteo del examen"; vacío, las de su
+      comunidad). Hecho el 4 de diciembre, con su SQL ejecutado.
+- [x] D2 [11] Bombo que gira y saca bolas, con la probabilidad de que
+      salga un tema tuyo. Hecho el 4 de diciembre, en una
+      pantalla propia, **Sorteo** (`/sorteo`, en el menú tras Progreso;
+      en móvil, icono arriba), como decidió Dani para que se pueda
+      enseñar bien en redes y en el vídeo. Enlazado desde el bombo de
+      Inicio ("Sorteo") y el de Temas ("Girarlo"). Arrastra: es buen
+      material para redes y para el vídeo vertical de Instagram (bloque 1).
+
+**Cómo quedó la fase D** (4 de diciembre, Opus)
+
+- Decisiones de Dani el 4 de diciembre: el número de bolas se guarda por
+  comunidad y el opositor lo cambia en Ajustes; el bombo que gira va en
+  una pantalla propia; en Castilla-La Mancha son 4 bolas siempre.
+- Sorteo: el bombo con todas las bolas y sus colores; "Girar el bombo" da
+  dos vueltas (1,8 s), saca las bolas una a una y dice cuáles llevas y
+  cuál elegirías. Con − y + se prueban otros números de bolas sin
+  guardarlos. Al lado, "Tus posibilidades" (el porcentaje grande) y "¿Y
+  si llevaras más?" (una barra de temas y cuántos hacen falta para un 50,
+  75 y 90 %). Tras varios sorteos compara lo salido con la cuenta. Con
+  "reducir movimiento" en el móvil, el resultado sale sin animación.
+- La cuenta, en `lib/exam/draw.ts`: 1 - C(T-E, N) / C(T, N), comprobada
+  con pruebas automáticas contra la de combinaciones exacta. Biología (75
+  temas, 4 bolas): 30 temas, 88 %; 20 temas, 72 %. Servicios a la
+  Comunidad (49 temas, 4 bolas): 20 temas, 89 %; 30 temas, 98 %. Para un
+  90 % con 75 temas y 4 bolas hacen falta 33 temas (con 49, 21).
+- SQL: `supabase/proposals/20261204_bolas_del_sorteo.sql` añade
+  `exam_balls` a `autonomous_communities` y a `user_opposition_profiles`
+  (de 1 a 10, o vacío) y pone 4 a Castilla-La Mancha. Solo añade: se puede
+  ejecutar dos veces. No usa tablas temporales, así que "Run and enable
+  RLS" no debería fallar como en la C. Mientras no esté ejecutado, la app
+  cuenta 4 bolas, Ajustes no enseña la casilla y nada se rompe.
+- Probado el 4 de diciembre: tipos, estilo y las 84 pruebas automáticas
+  (6 nuevas del sorteo) en verde; la pantalla de muestra
+  `/dev-preview/sorteo` (75 temas, 30 elegidos) en escritorio y en móvil
+  (375 px): el bombo gira, salen 4 bolas en una fila y el texto acierta.
+  Dani ejecutó el SQL el 4 de diciembre y, con la cuenta de prueba (en
+  local, contra la base de datos real): Ajustes enseña la casilla con
+  "En tu comunidad salen 4"; guardar 3 hace que el Sorteo diga "Salen 3
+  bolas · Las que pusiste en Ajustes"; un giro con sus temas reales sale
+  bien (la cuenta lleva los 75, así que da 100 %). Se dejó otra vez vacía:
+  el Sorteo vuelve a "Salen 4 bolas · Las que saca tu comunidad".
+- Subida el 4 de diciembre (commit en el historial de git, "Fase D: ...").
+- Arrastra (sin hacer): la portada podría contar el Sorteo; el vídeo
+  vertical de Instagram (bloque 1) puede grabarse en `/dev-preview/sorteo`
+  o en `/sorteo`. `package.json` y `package-lock.json` tienen `recharts`
+  y `sonner` añadidos de antes de esta fase, sin subir: no son de la D y
+  se quedaron fuera de su commit; Dani dirá si se usan o se quitan.
 
 **Cómo hacer la fase D** (apuntado el 1 de diciembre al cerrar la C)
 
+- (Historia: así se planteó; lo hecho está en "Cómo quedó la fase D".)
 - Modelo: **Opus** (tabla de modelos de arriba). La cuenta es sencilla y
   la animación es trabajo de pantalla; no cambia las reglas del plan.
 - Cómo empezar: en un chat nuevo, "vamos a por la fase D habiendo leído
@@ -838,6 +888,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       abajo un "Ver los que no llevo (N)".
 
 - [ ] **11. Bombo que gira y calculadora de probabilidad** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 4 de diciembre de 2026 (fase D, pantalla Sorteo), probado con la cuenta de prueba y subido.
       Un bombo de verdad que gira y saca bolas, para que el opositor vea
       qué posibilidades tiene de que le salga un tema suyo. Se elige
       cuántas bolas salen (en Castilla-La Mancha, 4) y cuántos temas
@@ -1501,7 +1552,8 @@ que salga. Puntos sin verificar con datos reales:
 ### 6. Mejoras del planificador
 
 - Calculadora de bolas: probabilidad de que salga un tema estudiado según
-  cuántos lleva y cuántas bolas saca su comunidad.
+  cuántos lleva y cuántas bolas saca su comunidad. Hecha en la fase D
+  (Sorteo, 4 de diciembre).
 - Franjas horarias por día, como el Excel de estudio de Silvia.
 - Aviso cuando el plan se queda atrás (sesiones pendientes de días pasados) y
   botón para recolocarlas.

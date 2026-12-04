@@ -2,6 +2,7 @@ import type { createClient } from "@/lib/supabase/server";
 import type { ReviewDaysChoice } from "@/lib/study/planner";
 import { parseWeekSlots, type WeekSlots } from "@/lib/study/slots";
 import { isMissingColumn } from "@/lib/supabase/missing-column";
+import { loadExamBalls } from "@/lib/exam/data";
 
 type ServerClient = Awaited<ReturnType<typeof createClient>>;
 
@@ -97,6 +98,7 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
     profileResult,
     planSettings,
     chosenTopicsResult,
+    examBalls,
   ] = await Promise.all([
     supabase
       .from("education_stages")
@@ -139,6 +141,7 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
       .select("base_topic_id, base_topics(specialty_id)")
       .eq("user_id", userId)
       .eq("is_selected", true),
+    loadExamBalls(supabase, userId),
   ]);
   const error = [
     educationStagesResult.error,
@@ -170,6 +173,7 @@ export async function loadOnboardingData(supabase: ServerClient, userId: string)
     profile,
     planSettings,
     chosenTopicCount,
+    examBalls,
     specialties: (
       (specialtiesResult.data ?? []) as unknown as Array<{
         id: string;
