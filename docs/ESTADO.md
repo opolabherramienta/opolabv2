@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 4 de diciembre de 2026 (fase E hecha en local: simulacro con cuenta atrás, vistas de semana y de varios meses con notas, planning en PDF, premio por entrar y medallas; SQL ejecutado y probada con la cuenta de prueba; falta subirla).
+Última actualización: 4 de diciembre de 2026 (fase E hecha en local: simulacro con cuenta atrás, vistas de semana y de varios meses con notas, planning en PDF, premio por entrar y medallas; SQL ejecutado y probada con la cuenta de prueba; subida a opolab.net con el commit ab0e286: fase E cerrada).
 
 ## Qué es
 
@@ -44,8 +44,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   ejecutado por Dani, probada con la cuenta de prueba y subida: fase D
   cerrada (detalle en la fase D). 4) Fase E (simulacro, vistas, PDF y
   premios): hecha el 4 de diciembre en local con Opus, con su SQL
-  ejecutado por Dani y probada con la cuenta de prueba; falta subirla
-  (detalle en "Cómo quedó la fase E"). 5) Después, la fase F.
+  ejecutado por Dani, probada con la cuenta de prueba y subida: fase E
+  cerrada (detalle en "Cómo quedó la fase E"). 5) Después, la fase F.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -689,7 +689,9 @@ ir entrando durante la beta)
   entrando" (ahora "Empiezas tu racha de días entrando"); la medalla de
   repasos contaba distinto que el bloque de Temas (ahora usa la cifra
   mayor de las dos).
-- Pendiente para cerrarla: subir y comprobar en opolab.net.
+- Subida el 4 de diciembre (commit ab0e286), con Vercel y GitHub en
+  verde. En opolab.net, /simulacro y /calendario/imprimir piden entrar
+  y las vistas de prueba (/dev-preview) dan 404. Fase E cerrada.
 - Arrastra (sin hacer): portada y correo de bienvenida ("Racha,
   experiencia y niveles": añadir premios, medallas, simulacro con reloj y
   planning en PDF si se quieren contar); vídeo (ver "Lo que hay que
