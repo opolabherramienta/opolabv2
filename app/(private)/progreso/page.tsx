@@ -1,7 +1,11 @@
 import { ProgressView } from "@/components/progress/progress-view";
+import { summarizeCheckIns } from "@/lib/study/checkins";
+import { loadCheckInDays } from "@/lib/study/checkins-data";
+import { summarizeGame } from "@/lib/study/gamification";
 import { loadCalendarTasks } from "@/lib/study/load";
+import { getMedals } from "@/lib/study/medals";
 import { buildWeekProgress } from "@/lib/study/today";
-import { madridDateKey } from "@/lib/study/sessions";
+import { getSessionKind, madridDateKey } from "@/lib/study/sessions";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { friendlyError } from "@/lib/errors";
@@ -47,6 +51,7 @@ type CalendarTask = {
   task_date: string | null;
   task_type: CalendarTaskType | null;
   status: CalendarTaskStatus | null;
+  completed_at: string | null;
 };
 
 function getLoadError(errors: Array<{ message: string } | null>) {
@@ -144,7 +149,7 @@ export default async function ProgresoPage() {
     redirect("/login");
   }
 
-  const [profileResult, topicsResult, practicalsResult, tasksResult] =
+  const [profileResult, topicsResult, practicalsResult, tasksResult, checkInDays] =
     await Promise.all([
       supabase
         .from("user_opposition_profiles")
@@ -183,8 +188,9 @@ export default async function ProgresoPage() {
       loadCalendarTasks<CalendarTask>(
         supabase,
         user.id,
-        "id, title, task_date, task_type, status",
+        "id, title, task_date, task_type, status, completed_at",
       ),
+      loadCheckInDays(supabase, user.id),
     ]);
 
   if (profileResult.error) {
@@ -282,8 +288,52 @@ export default async function ProgresoPage() {
     ).length,
   });
 
+  const checkIns = summarizeCheckIns(checkInDays.days, todayKey);
+  const game = summarizeGame(
+    allTasks.map((task) => ({
+      taskType: task.task_type,
+      title: task.title,
+      status: task.status,
+      completedAt: task.completed_at,
+      taskDate: task.task_date,
+    })),
+    todayKey,
+    { total: checkIns.xpTotal, thisWeek: checkIns.xpThisWeek },
+  );
+  const completedKinds = allTasks
+    .filter((task) => task.status === "completed")
+    .map((task) => getSessionKind(task.task_type, task.title));
+  const medals = getMedals({
+    sessionsDone: completedKinds.filter((kind) => kind !== "rest").length,
+    topicsSelected: topicStats.selected,
+    topicsStudied: topicStats.studied,
+    // The same numbers the Temas block shows, or the sessions done if more
+    // (a mock exam saved on its own is tied to no topic).
+    reviewsDone: Math.max(
+      topicStats.reviews,
+      completedKinds.filter((kind) => kind === "review").length,
+    ),
+    simulationsDone: Math.max(
+      topicStats.simulations,
+      completedKinds.filter((kind) => kind === "simulation").length,
+    ),
+    practicalsMastered: practicalStats.mastered,
+    bestStudyStreak: game.bestStreak,
+    bestCheckInStreak: checkIns.bestStreak,
+    level: game.level.number,
+  });
+
   return (
     <ProgressView
+      medals={medals}
+      rewards={{
+        available: checkInDays.available,
+        streak: checkIns.streak,
+        bestStreak: checkIns.bestStreak,
+        freeDays: checkIns.freeDays,
+        daysToFreeDay: checkIns.daysToFreeDay,
+        xpTotal: checkIns.xpTotal,
+      }}
       week={week}
       loadError={loadError}
       nextTaskLabel={

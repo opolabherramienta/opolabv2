@@ -56,7 +56,7 @@ export function Sidebar({ footerAction, items, productName }: SidebarProps) {
   return (
     <>
       {/* Desktop: side rail */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-boli px-4 py-6 text-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-boli px-4 py-6 text-white lg:flex print:hidden">
         <div className="px-2">
           <Brand productName={productName} />
         </div>
@@ -90,7 +90,7 @@ export function Sidebar({ footerAction, items, productName }: SidebarProps) {
       </aside>
 
       {/* Mobile: slim top bar */}
-      <header className="sticky top-0 z-20 flex items-center justify-between bg-boli px-4 py-2.5 text-white lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center justify-between bg-boli px-4 py-2.5 text-white lg:hidden print:hidden">
         <Brand productName={productName} />
         <div className="flex items-center gap-1">
           {extras.map((item) => {
@@ -117,7 +117,7 @@ export function Sidebar({ footerAction, items, productName }: SidebarProps) {
       {/* Mobile: bottom tab bar */}
       <nav
         aria-label="Secciones"
-        className="fixed inset-x-0 bottom-0 z-20 grid auto-cols-fr grid-flow-col border-t-2 border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid auto-cols-fr grid-flow-col border-t-2 border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
       >
         {tabs.map((item) => {
           const isActive = isActiveItem(pathname, item.href, items);

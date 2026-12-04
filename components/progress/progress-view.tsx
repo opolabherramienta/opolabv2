@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ProgressBar, ProgressRing } from "@/components/ui/Progress";
+import type { Medal } from "@/lib/study/medals";
+import { RewardsSection, type RewardsSummary } from "./rewards-section";
 
 export type ProgressViewProps = {
   loadError: string | null;
@@ -34,6 +36,8 @@ export type ProgressViewProps = {
     rest: number;
   };
   recommendations: string[];
+  medals: Medal[];
+  rewards: RewardsSummary;
 };
 
 function percent(value: number, total: number) {
@@ -102,9 +106,11 @@ function Block({
 export function ProgressView({
   week,
   loadError,
+  medals,
   nextTaskLabel,
   practicals,
   recommendations,
+  rewards,
   tasks,
   topics,
 }: ProgressViewProps) {
@@ -219,6 +225,8 @@ export function ProgressView({
           </dl>
         </Block>
       </div>
+
+      <RewardsSection medals={medals} rewards={rewards} />
 
       <section className="rounded-[1.375rem] border-2 border-b-[5px] border-subrayador-edge/50 bg-amber-50 p-5 sm:p-6">
         <h2 className="text-xl font-extrabold text-slate-950">

@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 4 de diciembre de 2026 (fase D cerrada: el Sorteo con el bombo que gira y las bolas por comunidad, con su SQL ejecutado, probada con la cuenta de prueba y subida).
+Última actualización: 4 de diciembre de 2026 (fase E hecha en local: simulacro con cuenta atrás, vistas de semana y de varios meses con notas, planning en PDF, premio por entrar y medallas; SQL ejecutado y probada con la cuenta de prueba; falta subirla).
 
 ## Qué es
 
@@ -42,7 +42,10 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   fase C cerrada (detalle en la fase C). 3) Fase D (bombo que gira y
   bolas por comunidad): hecha el 4 de diciembre con Opus, con su SQL
   ejecutado por Dani, probada con la cuenta de prueba y subida: fase D
-  cerrada (detalle en la fase D). 4) Lo siguiente es la fase E.
+  cerrada (detalle en la fase D). 4) Fase E (simulacro, vistas, PDF y
+  premios): hecha el 4 de diciembre en local con Opus, con su SQL
+  ejecutado por Dani y probada con la cuenta de prueba; falta subirla
+  (detalle en "Cómo quedó la fase E"). 5) Después, la fase F.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -602,14 +605,97 @@ Convendría repartirlos por la semana; preguntar a Silvia (B4).
 **Fase E. Antes de abrir** (la beta prueba lo que esté hecho; esto puede
 ir entrando durante la beta)
 
-- [ ] E1 [14] Simulacro con cuenta atrás a pantalla completa (2 horas,
-      en morado). Usa el dato 1 del buzón (duración del examen).
-- [ ] E2 [8, parte grande] Vista semanal del calendario.
-- [ ] E3 [15] Vista de varios meses o del año, con notas por mes.
-- [ ] E4 [16] Planning en PDF (semana, mes o trimestre).
-- [ ] E5 [9, parte pequeña] Premio por entrar cada día y medallas.
+- [x] E1 [14] Simulacro con cuenta atrás a pantalla completa (2 horas,
+      en morado). Usa el dato 1 del buzón (duración del examen). Hecho el
+      4 de diciembre, en local.
+- [x] E2 [8, parte grande] Vista semanal del calendario. Hecho el 4 de
+      diciembre, en local.
+- [x] E3 [15] Vista de varios meses o del año, con notas por mes. Hecho
+      el 4 de diciembre, en local (las notas, con su SQL).
+- [x] E4 [16] Planning en PDF (semana, mes o trimestre). Hecho el 4 de
+      diciembre, en local.
+- [x] E5 [9, parte pequeña] Premio por entrar cada día y medallas. Hecho
+      el 4 de diciembre, en local (el premio, con su SQL).
       Arrastra: la portada y el correo hablan de "Racha, experiencia y
-      niveles"; añadir los premios si se quieren contar.
+      niveles"; añadir los premios si se quieren contar (sin hacer, ver
+      abajo).
+
+**Cómo quedó la fase E** (4 de diciembre, Opus)
+
+- Decisiones de Dani el 4 de diciembre, a las preguntas que Silvia dejó
+  abiertas en el buzón: el simulacro se elige al empezar (teoría 2 h,
+  práctico 2 h o día completo: 2 h, media hora de descanso y 2 h), avisa a
+  los 15 minutos y al terminar pregunta si marcar la sesión; la vista de
+  varios meses enseña un punto por tipo de sesión; el PDF lo hace el
+  navegador ("Guardar como PDF") desde una página preparada para imprimir,
+  sin librerías nuevas; premios: premio por entrar cada día, medallas y
+  día libre que protege la racha.
+- E1 Simulacro: pantalla propia `/simulacro` (en el menú tras Sorteo; en
+  móvil, icono arriba) y botón "Empezar simulacro" en las sesiones de
+  simulacro de Hoy. Pantalla entera en morado (el descanso, más claro),
+  cuenta atrás grande, pausar y terminar; pitido, vibración y cartel a los
+  15 minutos y al cambiar de parte; pantalla completa donde se puede y la
+  pantalla no se apaga (Wake Lock). El reloj se guarda en el navegador: si
+  se recarga o se bloquea el móvil, sigue donde iba. Al terminar marca la
+  sesión del plan (y suma el simulacro al tema) o apunta una sesión hecha
+  hoy ("Simulacro: teoría (2 h)"), que cuenta como simulacro.
+- E2 Semana y E3 Varios meses: pestañas Mes · Semana · Varios meses en
+  Calendario. La semana, un renglón por día, con su % (como "Esta semana"
+  de Hoy). Varios meses (3 o 6) a todo el ancho, con los días que quedan,
+  el examen en rojo, puntos por tipo y una nota por mes (se guarda al
+  salir de la casilla). Pulsar un día lleva al mes.
+- E4 PDF: "Descargar PDF" en Calendario abre `/calendario/imprimir`
+  (semana, mes o trimestre, con flechas). A4 apaisado; en trimestre, un mes
+  por hoja con su nota. Comprobado sacando los tres PDF con Chrome.
+- E5 Premios: el primer día que se abre la app sale "Premio de hoy: +5 XP"
+  (10 desde 7 días seguidos) y se suma al nivel en Inicio, Hoy y Progreso.
+  Cada 7 días seguidos entrando se guarda un día libre (máximo 2) que se
+  gasta solo si un día no se entra. Ojo: el día libre protege la racha de
+  entrar, no la de estudio, porque la de estudio ya aguanta 6 días sin
+  estudiar (regla de antes); si Dani quiere cambiar eso, es otra decisión.
+  Medallas: 12, en Progreso, con cuánto falta para cada una (lista en el
+  mapa funcional). Salen de lo ya hecho: no hay que guardar nada.
+- SQL: `supabase/proposals/20261204_fase_e_notas_y_premios.sql` crea dos
+  tablas, `user_month_notes` (nota por mes) y `user_daily_checkins` (día
+  que se abrió la app), cada una con sus permisos: cada persona solo ve lo
+  suyo, y los días solo se pueden apuntar (hoy o ayer), no borrar ni
+  cambiar, para que nadie se fabrique una racha. Solo crea: se puede
+  ejecutar dos veces. Mientras no esté ejecutado, la app no se rompe: no
+  salen premios por entrar y el Calendario avisa de que las notas aún no
+  se pueden guardar.
+- Probado el 4 de diciembre: tipos, estilo y las 99 pruebas automáticas
+  (15 nuevas: premio diario, medallas, simulacro y PDF) en verde; en las
+  pantallas de muestra (`/dev-preview/calendario`, `/simulacro?rapido=60`,
+  con el reloj 60 veces más rápido, `/progreso` y
+  `/calendario/imprimir`), en escritorio y en móvil (375 px): las tres
+  vistas, la nota del mes, el examen marcado, el simulacro de día completo
+  de principio a fin (aviso de 15 minutos, descanso, final, marcar la
+  sesión) y retomarlo tras recargar. Las rutas nuevas piden entrar.
+  Sin probar: con la cuenta de prueba (antes, el SQL); el pitido y la
+  vibración en un móvil de verdad; guardar el PDF desde el iPhone.
+- Dani ejecutó el SQL el 4 de diciembre (comprobado: las dos tablas
+  existen y quien no ha entrado no puede leerlas). Probado ese día con la
+  cuenta de prueba, en local contra la base de datos real: al abrir Hoy
+  salió "Premio de hoy: +5 XP" y Progreso lo cuenta (1 día, 5 XP, 6 para el
+  día libre); medallas con sus datos (1 de 12); la nota de diciembre se
+  guarda, sale en el PDF del mes y se borra; varios meses con los 179 días
+  que quedan y los simulacros del plan en rojo; "Empezar simulacro" en Hoy;
+  un simulacro de teoría ligado a "Simulacro: Tema 1" (con el reloj
+  adelantado) marca la sesión, suma 1 simulacro al tema y da la medalla
+  "Primer simulacro". Después se dejó todo como estaba: la sesión otra vez
+  pendiente el 12 de diciembre, el tema con 0 simulacros y sin nota. La
+  cuenta conserva el premio de hoy (no se puede borrar desde la app, a
+  propósito). Arreglado de paso: el primer día decía "1 día seguido
+  entrando" (ahora "Empiezas tu racha de días entrando"); la medalla de
+  repasos contaba distinto que el bloque de Temas (ahora usa la cifra
+  mayor de las dos).
+- Pendiente para cerrarla: subir y comprobar en opolab.net.
+- Arrastra (sin hacer): portada y correo de bienvenida ("Racha,
+  experiencia y niveles": añadir premios, medallas, simulacro con reloj y
+  planning en PDF si se quieren contar); vídeo (ver "Lo que hay que
+  rehacer al final"). `package.json` y `package-lock.json` siguen con
+  `recharts` y `sonner` sin usar: tampoco los usa la E (el aviso del premio
+  es propio); Dani dirá si se quitan.
 
 **Fase F. También antes de abrir** (decidido por Dani el 27 de
 noviembre; antes estaba para después; es lo más grande)
@@ -695,7 +781,12 @@ estén quietas; ir añadiendo)
       míos", "No los llevo"); Calendario tiene "Borrar varias sesiones";
       Hoy tiene "Mover a…" y la barra de la semana.
 - [ ] Vídeo vertical para Instagram (bloque 1), con el bombo de D2 si
-      está.
+      está. El simulacro en morado con la cuenta atrás (E1) también es
+      buen material.
+- [ ] De la fase E, para el vídeo de presentación: Calendario tiene
+      pestañas (Mes, Semana, Varios meses) y "Descargar PDF"; hay pantalla
+      Simulacro en el menú; Progreso tiene "Premio por entrar" y
+      "Medallas"; Hoy tiene "Empezar simulacro" en los simulacros.
 - [ ] Revisar juntos la portada, el correo de bienvenida y el formulario
       de la lista de espera, para que digan lo mismo que la app.
 
@@ -847,6 +938,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Valoración de Claude: esfuerzo pequeño. Gratis. Antes de enero.
 
 - [ ] **8. El porcentaje de Progreso confunde** (Silvia, 27 de noviembre de 2026). Tipo: duda e idea.
+      Vista semanal hecha el 4 de diciembre de 2026 (E2), en local, con su porcentaje de la semana.
       Hecho el 27 de noviembre de 2026 (A7, la parte pequeña; la vista semanal sigue pendiente (E2)), sin commit ni prueba con cuenta real.
       Le sale 33 % y no sabe si es del día o del total. Cree que un 100 %
       del total no es realista (se repasa hasta el examen) y que el
@@ -861,6 +953,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       enero; la vista semanal en la beta.
 
 - [ ] **9. Premios, premio por entrar cada día y clasificación** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Premio por entrar cada día, día libre y medallas hechos el 4 de diciembre de 2026 (E5), en local. La clasificación sigue en la fase F.
       Quiere premiar el progreso, un premio por abrir la app cada mañana
       (para que sea lo primero que abran) y una clasificación con apodos:
       solo con los de tu especialidad, con todos, o las dos. No sabe qué
@@ -920,6 +1013,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Falta saber: si lo quiere en Inicio, en Temas o en los dos.
 
 - [ ] **14. Simulacro con cuenta atrás a pantalla completa** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 4 de diciembre de 2026 (E1), en local: se elige teoría, práctico o día completo; avisa a los 15 minutos; al terminar se marca la sesión.
       Un botón "Empezar simulacro" que pone la pantalla entera en el
       morado de OpoLab con una cuenta atrás de 2 horas, para que el
       opositor siga dentro de la app mientras lo hace. Se abriría al
@@ -934,6 +1028,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       si al terminar se marca la sesión como hecha.
 
 - [ ] **15. Vista de varios meses o del año, con notas** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 4 de diciembre de 2026 (E3), en local: 3 o 6 meses, días que quedan, puntos por tipo de sesión y notas por mes.
       Mantener el calendario como está (le parece muy intuitivo) y añadir
       dentro otra pestaña con varios meses a la vista, los días que
       quedan para el examen y notas por mes para organizarse a largo
@@ -945,6 +1040,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       o el tipo de sesión).
 
 - [ ] **16. Sacar el planning en PDF** (Silvia, 27 de noviembre de 2026). Tipo: idea.
+      Hecho el 4 de diciembre de 2026 (E4), en local: semana, mes o trimestre, desde "Descargar PDF" en Calendario. Como imagen, no (se puede hacer captura del PDF).
       Descargar en PDF el planning semanal, mensual o trimestral (también
       con lo que ella ha puesto a mano) para tenerlo en el móvil como
       foto o documento. Si cambia algo, lo vuelve a descargar. Le parece

@@ -7,6 +7,7 @@ import {
 import { GeneratePlanCard } from "@/components/plan/GeneratePlanCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { loadCalendarTasks, needsOnboarding } from "@/lib/study/load";
+import { loadMonthNotes } from "@/lib/study/month-notes";
 import { madridDateKey } from "@/lib/study/sessions";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -20,6 +21,7 @@ type CalendarTaskStatus = "pending" | "completed" | "cancelled";
 type UserOppositionProfile = {
   onboarding_completed: boolean | null;
   specialty_id: string | null;
+  opposition_date: string | null;
 };
 
 type CalendarTask = {
@@ -83,7 +85,7 @@ export default async function CalendarioPage() {
 
   const profileResult = await supabase
     .from("user_opposition_profiles")
-    .select("onboarding_completed, specialty_id")
+    .select("onboarding_completed, specialty_id, opposition_date")
     .eq("user_id", user.id)
     .maybeSingle();
   const profile = profileResult.data as UserOppositionProfile | null;
@@ -93,7 +95,7 @@ export default async function CalendarioPage() {
   }
 
   const specialtyId = profile?.specialty_id ?? null;
-  const [tasksResult, baseTopicsResult, userTopicsResult, practicalsResult] = await Promise.all([
+  const [tasksResult, baseTopicsResult, userTopicsResult, practicalsResult, monthNotes] = await Promise.all([
     loadCalendarTasks<CalendarTask>(
       supabase,
       user.id,
@@ -117,6 +119,7 @@ export default async function CalendarioPage() {
       .select("id, name")
       .eq("user_id", user.id)
       .order("created_at", { ascending: true }),
+    loadMonthNotes(supabase, user.id),
   ]);
   // What a session put by hand can be tied to: the topics you study and your
   // practicals. A failure here only leaves the lists empty.
@@ -184,7 +187,10 @@ export default async function CalendarioPage() {
       <GeneratePlanCard hasPlan={hasPlan} />
 
       <CalendarClient
+        examDateKey={profile?.opposition_date ? profile.opposition_date.slice(0, 10) : null}
         initialSessions={sessions}
+        monthNotes={monthNotes.notes}
+        notesAvailable={monthNotes.available}
         key={`${tasks.length}-${sessionsVersion}`}
         practicalOptions={practicalOptions}
         timesEnabled={tasksResult.hasStartTime}

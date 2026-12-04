@@ -2,7 +2,8 @@
 
 Auditoría funcional en lenguaje llano, para Silvia y para cualquiera que no
 programe. Hecha leyendo el código el 24 de noviembre de 2026 y corregida
-el 27 con lo arreglado el día 26. Si algo de
+el 27 con lo arreglado el día 26 (y al día con lo hecho hasta la fase E,
+4 de diciembre). Si algo de
 aquí no coincide con lo que ves en la app, manda la app: díselo a Claude con
 `/silvia` y lo corregimos.
 
@@ -82,9 +83,13 @@ Cosas a saber:
 ## El menú
 
 - Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Sorteo,
-  Ajustes y Cerrar sesión.
+  Simulacro, Ajustes y Cerrar sesión.
 - Móvil: abajo Inicio, Hoy, Temas, Prácticos y Agenda (el calendario);
-  Progreso, Sorteo y Ajustes son iconos arriba. Cerrar sesión solo desde Ajustes.
+  Progreso, Sorteo, Simulacro y Ajustes son iconos arriba. Cerrar sesión
+  solo desde Ajustes.
+- Premio por entrar (fase E, 4 de diciembre): la primera vez que abres la
+  app cada día sale abajo una tarjeta "Premio de hoy: +5 XP · N días
+  seguidos entrando". ⚠️ Necesita su SQL (ver ESTADO); sin él no sale.
 
 ## Inicio
 
@@ -164,8 +169,9 @@ Lo que toca hoy, lo atrasado y un vistazo a mañana.
   hoy".
 - ✅ Al completar: un tema nuevo pasa a "estudiado", un repaso o simulacro
   suma uno al tema, un práctico suma un intento.
-- ❌ Crear, editar o borrar sesiones (eso en Calendario), ver el tema,
-  cronómetro.
+- ✅ En las sesiones de simulacro, "Empezar simulacro" abre la cuenta atrás
+  (ver Simulacro).
+- ❌ Crear, editar o borrar sesiones (eso en Calendario), ver el tema.
 
 ## Temas
 
@@ -201,6 +207,27 @@ El bombo del examen, para probar suerte (hecho el 4 de diciembre).
   10 ha salido un tema tuyo; la cuenta dice 88 %").
 - ✅ Enlazado desde el bombo de Inicio y el de Temas ("Girarlo").
 
+## Simulacro
+
+El examen con reloj, a pantalla completa (hecho el 4 de diciembre, fase E).
+- ✅ Eliges qué parte: Teoría (2 h), Práctico (2 h) o Día completo (2 h de
+  teoría, media hora de descanso y 2 h de práctico).
+- ✅ Si tienes sesiones de simulacro en el plan (de dos semanas antes a
+  dos después), eliges cuál es; desde Hoy llega ya elegida.
+- ✅ La pantalla entera en morado con la cuenta atrás. Pausar y seguir;
+  terminar antes (pide confirmación). Pantalla completa en ordenador y
+  Android; en iPhone el morado tapa la página pero se ve la barra del
+  navegador.
+- ✅ Avisa (pitido, vibración y un cartel amarillo) cuando quedan 15
+  minutos de cada parte y al cambiar de parte. El descanso va en un morado
+  más claro.
+- ✅ La pantalla no se apaga mientras dura (en los navegadores que lo
+  permiten). Si recargas o sales, el tiempo sigue y lo retoma.
+- ✅ Al terminar: "Marcar la sesión como hecha" (suma XP y un simulacro al
+  tema) o, si no era del plan, "Apuntarlo en el calendario" de hoy.
+- ❌ Sacar las bolas dentro del simulacro (hay un enlace al Sorteo),
+  guardar lo escrito o cronometrar la parte B.
+
 ## Prácticos
 
 Tu lista de supuestos prácticos. Empieza vacía: los apunta cada uno.
@@ -213,9 +240,24 @@ Tu lista de supuestos prácticos. Empieza vacía: los apunta cada uno.
 
 ## Calendario
 
-El mes entero con tus sesiones.
+Tus sesiones por mes, por semana o varios meses a la vista.
+- ✅ Tres pestañas: Mes, Semana y Varios meses (fase E, 4 de diciembre).
 - ✅ Vista de mes, con puntos de color por tipo (tema, práctico, descanso,
   hecha).
+- ✅ Vista de semana: un renglón por día con sus sesiones (hora, título,
+  hecha), la barra "Esta semana" con su % y flechas para ir de semana en
+  semana. Pulsar un día lo abre al lado para editarlo.
+- ✅ Varios meses (3 o 6): los días que quedan para el examen, el día del
+  examen en rojo, un punto por cada tipo de sesión del día (tema nuevo,
+  repaso, simulacro, práctico, descanso) y una nota por mes que se guarda
+  sola al salir de la casilla. Pulsar un día lleva a ese mes. ⚠️ Las notas
+  necesitan su SQL (ver ESTADO); sin él se ve todo salvo las notas.
+- ✅ "Descargar PDF": abre el planning listo para imprimir (semana, mes o
+  trimestre, con flechas para cambiar de periodo). "Guardar en PDF" abre la
+  ventana de imprimir del navegador, donde se elige "Guardar como PDF". Sale
+  en A4 apaisado: cada sesión con su hora, su color y ✓ si está hecha,
+  también las puestas a mano; el día del examen, los días que quedan y las
+  notas del mes. En trimestre, un mes por hoja.
 - ✅ Pulsar un día: ver sus sesiones por orden de hora, marcarlas,
   editarlas (título, día, hora, tipo, estado, notas) o borrarlas.
 - ✅ Cada sesión enseña su hora ("16:00–17:00") si el plan se hizo con
@@ -228,7 +270,8 @@ El mes entero con tus sesiones.
 - ⚠️ Repasos y simulacros salen como "Tema", con el mismo color.
 - ❌ Una sesión puesta a mano no se puede ligar a un tema concreto.
 - ❌ Duración de una sesión a mano, sesiones que se repiten, arrastrar
-  de un día a otro, vista semanal, pasarlo a Google Calendar.
+  de un día a otro, pasarlo a Google Calendar, sacar el planning como
+  imagen.
 
 ## Progreso
 
@@ -239,6 +282,11 @@ Cómo va la semana y desglose. Solo para mirar.
 - ✅ Bloques de temas, prácticos y sesiones.
 - ✅ "Tu siguiente paso": consejos según reglas fijas (p. ej. "recalcula el
   plan" si hay 5 o más atrasadas).
+- ✅ Premio por entrar (fase E): días seguidos entrando, tu mejor racha,
+  días libres guardados, XP ganada y cuántos días faltan para el próximo
+  día libre.
+- ✅ Medallas (fase E): 12, conseguidas en color y las demás en gris con
+  cuánto falta ("3 de 10"). Ver "Racha, experiencia y niveles".
 - ❌ Gráficas en el tiempo, horas hechas frente a previstas, racha o nivel.
   La probabilidad de que salga un tema tuyo está en Sorteo.
 
@@ -266,7 +314,18 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
   dedicado (500), Especialista (900), Opositor experto (1400), Maestro del
   temario (2000), Opositor élite (2800), Crack de la oposición (3800), Gran
   maestro (5000), Catedrático supremo (6500).
-- ❌ Logros, medallas, ranking, recordatorios.
+- Premio por entrar (fase E): 5 XP el primer día que abres la app; desde 7
+  días seguidos, 10. Cada 7 días seguidos se guarda un día libre (como
+  mucho 2): si un día no entras, se gasta solo y la racha de entrar sigue.
+  Esta racha es aparte de la de estudio (que ya aguanta 6 días sin
+  estudiar). La XP del premio cuenta para el nivel.
+- Medallas (fase E): Primer paso (1 sesión), Diez bolas (10 temas
+  estudiados), Primera vuelta al temario (todos los tuyos estudiados),
+  Cincuenta repasos, Primer simulacro, Diez simulacros, Práctico dominado,
+  Una semana de racha (7 días de estudio), Un mes de racha (30), Siete
+  mañanas (7 días seguidos entrando), Treinta mañanas (30) y Especialista
+  (nivel 5).
+- ❌ Ranking o clasificación (fase F), recordatorios.
 
 ## Lo que no existe todavía
 
@@ -286,7 +345,11 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
 Pantallas en `app/(private)/*` y `components/*` (Hoy: `components/today`,
 Temas: `components/topics`, Calendario: `components/calendar`...). Plan:
 `lib/study/planner.ts` y `app/plan/actions.ts`. Experiencia y niveles:
-`lib/study/gamification.ts`. Sorteo: `components/draw/`, la cuenta en
+`lib/study/gamification.ts`; premio diario `lib/study/checkins.ts` y
+`app/rewards/actions.ts`; medallas `lib/study/medals.ts`. Simulacro:
+`components/simulacro/`, `lib/study/simulacro.ts`. Vistas de semana y
+meses: `components/calendar/week-view.tsx` y `months-view.tsx`; PDF:
+`components/calendar/print-sheet.tsx` y `app/(private)/calendario/imprimir`. Sorteo: `components/draw/`, la cuenta en
 `lib/exam/draw.ts`. Página próximamente y lista de espera:
 `components/landing/`, `app/waitlist/actions.ts`, `lib/email/`. Admin:
 `app/admin/`.

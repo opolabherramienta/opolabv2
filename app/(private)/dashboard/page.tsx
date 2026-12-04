@@ -5,6 +5,8 @@ import {
 } from "@/components/dashboard/dashboard-view";
 import { getTopicBallState } from "@/components/ui/Ball";
 import { summarizeGame } from "@/lib/study/gamification";
+import { summarizeCheckIns } from "@/lib/study/checkins";
+import { loadCheckInDays } from "@/lib/study/checkins-data";
 import { loadCalendarTasks } from "@/lib/study/load";
 import { madridDateKey } from "@/lib/study/sessions";
 import { createClient } from "@/lib/supabase/server";
@@ -158,6 +160,7 @@ export default async function DashboardPage() {
     topicsResult,
     practicalsResult,
     tasksResult,
+    checkInDays,
   ] = await Promise.all([
     supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
     supabase.from("specialties").select("id, name"),
@@ -185,6 +188,7 @@ export default async function DashboardPage() {
       user.id,
       "id, title, task_date, task_type, status, completed_at, is_auto_generated",
     ),
+    loadCheckInDays(supabase, user.id),
   ]);
 
   const firstError = [
@@ -283,6 +287,10 @@ export default async function DashboardPage() {
           taskDate: task.task_date,
         })),
         todayKey,
+        (() => {
+          const checkIns = summarizeCheckIns(checkInDays.days, todayKey);
+          return { total: checkIns.xpTotal, thisWeek: checkIns.xpThisWeek };
+        })(),
       )}
       hasPlan={tasks.some(
         (task) =>

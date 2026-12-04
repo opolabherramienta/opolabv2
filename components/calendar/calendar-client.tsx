@@ -8,7 +8,9 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { fieldClasses } from "@/components/ui/Input";
 import { Chip } from "@/components/ui/Progress";
 import { getCompletionXp } from "@/lib/study/gamification";
-import { linkedSessionTitle } from "@/lib/study/sessions";
+import { addDays as addDayKeys, linkedSessionTitle } from "@/lib/study/sessions";
+import { MonthsView, monthKeyOf } from "./months-view";
+import { WeekView, weekStartOf } from "./week-view";
 import { formatSessionTime, minutesFromClock } from "@/lib/study/slots";
 import { revertsProgressOnDelete, syncSessionProgress } from "@/lib/study/progress-sync";
 import { createClient } from "@/lib/supabase/client";
@@ -90,7 +92,23 @@ type CalendarClientProps = {
   practicalOptions?: CalendarPracticalOption[];
   /** True when the database can hold the time of day of a session. */
   timesEnabled?: boolean;
+  /** Exam day, for the long view. */
+  examDateKey?: string | null;
+  /** Notes by month (key: first day of the month). */
+  monthNotes?: Record<string, string>;
+  /** False while the table for the month notes does not exist yet. */
+  notesAvailable?: boolean;
+  /** Page that prints the planning ("Descargar PDF"). */
+  printPath?: string;
 };
+
+type CalendarView = "month" | "week" | "months";
+
+const viewOptions: Array<{ value: CalendarView; label: string }> = [
+  { value: "month", label: "Mes" },
+  { value: "week", label: "Semana" },
+  { value: "months", label: "Varios meses" },
+];
 
 type CalendarDay = {
   date: Date;
@@ -604,8 +622,19 @@ export function CalendarClient({
   topicOptions = [],
   practicalOptions = [],
   timesEnabled = false,
+  examDateKey = null,
+  monthNotes = {},
+  notesAvailable = false,
+  printPath = "/calendario/imprimir",
 }: CalendarClientProps) {
   const supabase = createClient();
+  const [view, setView] = useState<CalendarView>("month");
+  const [monthsCount, setMonthsCount] = useState<3 | 6>(3);
+  const [monthsStart, setMonthsStart] = useState(() => {
+    const date = dateFromKey(getTodayInputValue()) ?? new Date();
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+  });
+  const [notes, setNotes] = useState(monthNotes);
   // "" = not tied to anything: a free session, as before.
   const [newTopicId, setNewTopicId] = useState("");
   const [newTopicWork, setNewTopicWork] = useState<TopicWork>("study");
@@ -918,13 +947,30 @@ export function CalendarClient({
     }
   }
 
+  function shiftWeek(days: number) {
+    const key = addDayKeys(selectedDateKey, days);
+    const date = dateFromKey(key) ?? new Date();
+    setVisibleMonth(new Date(date.getFullYear(), date.getMonth(), 1));
+    selectDay(key);
+  }
+
   function goToPreviousMonth() {
+    if (view === "week") return shiftWeek(-7);
+    if (view === "months") {
+      setMonthsStart((current) => new Date(current.getFullYear(), current.getMonth() - monthsCount, 1));
+      return;
+    }
     setVisibleMonth(
       (current) => new Date(current.getFullYear(), current.getMonth() - 1, 1),
     );
   }
 
   function goToNextMonth() {
+    if (view === "week") return shiftWeek(7);
+    if (view === "months") {
+      setMonthsStart((current) => new Date(current.getFullYear(), current.getMonth() + monthsCount, 1));
+      return;
+    }
     setVisibleMonth(
       (current) => new Date(current.getFullYear(), current.getMonth() + 1, 1),
     );
@@ -933,8 +979,61 @@ export function CalendarClient({
   function goToToday() {
     const today = new Date();
     setVisibleMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+    setMonthsStart(new Date(today.getFullYear(), today.getMonth(), 1));
     selectDay(toDateKey(today));
   }
+
+  function pickDayFromMonths(dateKey: string) {
+    const date = dateFromKey(dateKey) ?? new Date();
+    setVisibleMonth(new Date(date.getFullYear(), date.getMonth(), 1));
+    selectDay(dateKey);
+    setView("month");
+  }
+
+  async function saveMonthNote(monthKey: string, note: string) {
+    if (userId === "preview") {
+      setNotes((current) => ({ ...current, [monthKey]: note }));
+      return true;
+    }
+
+    try {
+      const result = note
+        ? await supabase
+            .from("user_month_notes")
+            .upsert(
+              { user_id: userId, month: monthKey, note, updated_at: new Date().toISOString() },
+              { onConflict: "user_id,month" },
+            )
+        : await supabase
+            .from("user_month_notes")
+            .delete()
+            .eq("user_id", userId)
+            .eq("month", monthKey);
+
+      if (result.error) throw result.error;
+
+      setNotes((current) => ({ ...current, [monthKey]: note }));
+      return true;
+    } catch (saveError) {
+      console.error("Error guardando la nota del mes:", saveError);
+      return false;
+    }
+  }
+
+  const headerTitle =
+    view === "week"
+      ? "Semana"
+      : view === "months"
+        ? `${monthsCount} meses`
+        : formatMonth(visibleMonth);
+  const printHref =
+    view === "week"
+      ? `${printPath}?vista=semana&desde=${weekStartOf(selectedDateKey)}`
+      : view === "months"
+        ? `${printPath}?vista=trimestre&desde=${monthKeyOf(monthsStart)}`
+        : `${printPath}?vista=mes&desde=${monthKeyOf(visibleMonth)}`;
+  const previousLabel = view === "week" ? "Semana anterior" : view === "months" ? "Meses anteriores" : "Mes anterior";
+  const nextLabel = view === "week" ? "Semana siguiente" : view === "months" ? "Meses siguientes" : "Mes siguiente";
 
   function selectDay(dateKey: string) {
     setSelectedDateKey(dateKey);
@@ -1062,11 +1161,39 @@ export function CalendarClient({
         </p>
       ) : null}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
-        <section aria-label="Mes" className="edge p-3 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div aria-label="Vista" className="inline-flex rounded-xl border-2 border-slate-200 bg-white p-1" role="group">
+          {viewOptions.map((option) => (
+            <button
+              aria-pressed={view === option.value}
+              className={[
+                "h-10 rounded-lg px-3 text-sm font-bold transition-colors sm:px-4",
+                view === option.value ? "bg-boli text-white" : "text-slate-600 hover:bg-slate-100",
+              ].join(" ")}
+              key={option.value}
+              onClick={() => setView(option.value)}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <Button href={printHref} variant="secondary">
+          <Icon name="note" size={18} />
+          Descargar PDF
+        </Button>
+      </div>
+
+      <div
+        className={[
+          "grid grid-cols-1 items-start gap-6",
+          view === "months" ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]",
+        ].join(" ")}
+      >
+        <section aria-label={headerTitle} className="edge p-3 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <button
-              aria-label="Mes anterior"
+              aria-label={previousLabel}
               className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-slate-200 bg-white text-slate-700 [--press-edge:var(--color-slate-200)]"
               onClick={goToPreviousMonth}
               type="button"
@@ -1075,7 +1202,7 @@ export function CalendarClient({
             </button>
             <div className="min-w-0 text-center">
               <h2 className="truncate text-xl font-extrabold text-slate-950 first-letter:uppercase">
-                {formatMonth(visibleMonth)}
+                {headerTitle}
               </h2>
               <button
                 className="rounded-md px-2 text-sm font-bold text-violet-700 hover:underline"
@@ -1086,7 +1213,7 @@ export function CalendarClient({
               </button>
             </div>
             <button
-              aria-label="Mes siguiente"
+              aria-label={nextLabel}
               className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-slate-200 bg-white text-slate-700 [--press-edge:var(--color-slate-200)]"
               onClick={goToNextMonth}
               type="button"
@@ -1095,6 +1222,46 @@ export function CalendarClient({
             </button>
           </div>
 
+          {view === "months" ? (
+            <>
+              <div className="mt-2 flex justify-center gap-1">
+                {([3, 6] as const).map((count) => (
+                  <button
+                    aria-pressed={monthsCount === count}
+                    className={[
+                      "h-9 rounded-lg px-3 text-sm font-bold",
+                      monthsCount === count ? "bg-violet-100 text-violet-800" : "text-slate-500 hover:bg-slate-100",
+                    ].join(" ")}
+                    key={count}
+                    onClick={() => setMonthsCount(count)}
+                    type="button"
+                  >
+                    {count} meses
+                  </button>
+                ))}
+              </div>
+              <MonthsView
+                count={monthsCount}
+                examDateKey={examDateKey}
+                firstMonth={monthsStart}
+                notes={notes}
+                notesAvailable={notesAvailable}
+                onPickDay={pickDayFromMonths}
+                onSaveNote={saveMonthNote}
+                sessions={sessions}
+                todayKey={getTodayInputValue()}
+              />
+            </>
+          ) : view === "week" ? (
+            <WeekView
+              dayKey={selectedDateKey}
+              onSelectDay={selectDay}
+              selectedDateKey={selectedDateKey}
+              sessions={sessions}
+              todayKey={getTodayInputValue()}
+            />
+          ) : (
+            <>
           <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400">
             {weekDays.map((day) => (
               <span key={day.name} title={day.name}>
@@ -1175,7 +1342,10 @@ export function CalendarClient({
             </li>
           </ul>
 
-          {clearGroups.plan.length + clearGroups.month.length + clearGroups.week.length > 0 ? (
+            </>
+          )}
+
+          {view !== "months" && clearGroups.plan.length + clearGroups.month.length + clearGroups.week.length > 0 ? (
             <details className="mt-4 rounded-xl border-2 border-slate-100 px-3 py-2">
               <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-sm font-bold text-slate-700">
                 <Icon name="trash" size={16} />
@@ -1221,7 +1391,7 @@ export function CalendarClient({
           ) : null}
         </section>
 
-        <section className="space-y-3">
+        <section className={view === "months" ? "hidden" : "space-y-3"}>
           <div className="min-w-0">
             <h2 className="text-xl font-extrabold text-slate-950">
               {isSelectedToday ? "Hoy" : formatLongDate(selectedDateKey)}

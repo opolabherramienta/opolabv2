@@ -1,4 +1,6 @@
 import { TodayClient } from "@/components/today/today-client";
+import { summarizeCheckIns } from "@/lib/study/checkins";
+import { loadCheckInDays } from "@/lib/study/checkins-data";
 import { loadCalendarTasks, needsOnboarding } from "@/lib/study/load";
 import { madridDateKey } from "@/lib/study/sessions";
 import type { TodaySession } from "@/lib/study/today";
@@ -46,6 +48,7 @@ export default async function HoyPage() {
   }
 
   // Every session is needed: the streak comes from all the completed ones.
+  const checkInsPromise = loadCheckInDays(supabase, user.id);
   const tasksResult = await loadCalendarTasks<CalendarTask>(
     supabase,
     user.id,
@@ -80,6 +83,8 @@ export default async function HoyPage() {
   );
   const loadError = profileResult.error ?? tasksResult.error;
 
+  const checkIns = summarizeCheckIns((await checkInsPromise).days, todayKey);
+
   return (
     <div className="space-y-6">
       {loadError ? (
@@ -89,6 +94,7 @@ export default async function HoyPage() {
       ) : null}
 
       <TodayClient
+        bonusXp={{ total: checkIns.xpTotal, thisWeek: checkIns.xpThisWeek }}
         hasPlan={hasPlan}
         initialSessions={sessions}
         key={`${tasks.length}-${sessionsVersion}`}

@@ -97,6 +97,8 @@ function getWeekStartKey(todayKey: string) {
 export function summarizeGame(
   sessions: CompletedSession[],
   today: Date | string = new Date(),
+  /** XP earned outside sessions: the daily reward for opening the app. */
+  bonusXp: { total: number; thisWeek: number } = { total: 0, thisWeek: 0 },
 ): GameSummary {
   const todayKey = typeof today === "string" ? today.slice(0, 10) : madridDateKey(today);
   const weekStartKey = getWeekStartKey(todayKey);
@@ -134,6 +136,9 @@ export function summarizeGame(
       xpThisWeek += xp;
     }
   }
+
+  xpTotal += bonusXp.total;
+  xpThisWeek += bonusXp.thisWeek;
 
   // A streak nobody has fed for a week is over.
   if (lastDayKey && daysBetween(lastDayKey, todayKey) >= STREAK_GRACE_DAYS) {

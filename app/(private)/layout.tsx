@@ -1,7 +1,8 @@
-﻿import { LogoutButton } from "@/components/auth/LogoutButton";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 import { FeedbackLink } from "@/components/feedback/FeedbackLink";
 import { LegalLinks } from "@/components/legal/LegalPage";
 import { Sidebar, type SidebarItem } from "@/components/layout/Sidebar";
+import { DailyCheckIn } from "@/components/rewards/DailyCheckIn";
 
 const privateItems: SidebarItem[] = [
   { href: "/dashboard", label: "Inicio", icon: "home" },
@@ -11,6 +12,7 @@ const privateItems: SidebarItem[] = [
   { href: "/calendario", label: "Calendario", icon: "calendar", shortLabel: "Agenda" },
   { href: "/progreso", label: "Progreso", icon: "chart" },
   { href: "/sorteo", label: "Sorteo", icon: "target" },
+  { href: "/simulacro", label: "Simulacro", icon: "clock" },
   { href: "/ajustes", label: "Ajustes", icon: "settings" },
 ];
 
@@ -26,13 +28,16 @@ export default function PrivateLayout({
         items={privateItems}
         productName="OpoLab"
       />
-      <main className="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:py-10">
-        <div className="mx-auto w-full max-w-5xl">
+      <main className="min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:py-10 print:p-0">
+        <div className="mx-auto w-full max-w-5xl print:max-w-none">
           {children}
-          <FeedbackLink />
-          <LegalLinks className="mt-3 justify-center text-xs font-medium text-slate-400" />
+          <div className="print:hidden">
+            <FeedbackLink />
+            <LegalLinks className="mt-3 justify-center text-xs font-medium text-slate-400" />
+          </div>
         </div>
       </main>
+      <DailyCheckIn />
     </div>
   );
 }

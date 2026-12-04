@@ -33,6 +33,8 @@ type TodayClientProps = {
   hasPlan: boolean;
   /** Sample data: changes stay on screen and never reach the network. */
   preview?: boolean;
+  /** XP from the daily reward for opening the app. */
+  bonusXp?: { total: number; thisWeek: number };
 };
 
 const kindIcons: Record<SessionKind, IconName> = {
@@ -74,6 +76,8 @@ type RowProps = {
   minMoveKey?: string;
   onMoveTo?: (dateKey: string) => void;
   onToggle: () => void;
+  /** Mock exams: where "Empezar simulacro" goes. */
+  simulacroHref?: string;
 };
 
 function SessionRow({
@@ -85,6 +89,7 @@ function SessionRow({
   onMoveTo,
   onToggle,
   session,
+  simulacroHref,
   xpOnComplete,
 }: RowProps) {
   const [pickingDay, setPickingDay] = useState(false);
@@ -190,6 +195,12 @@ function SessionRow({
 
       {!isCompleted && ((onMove && moveLabel) || onMoveTo) ? (
         <div className="mt-2 flex flex-wrap justify-end gap-1">
+          {kind === "simulation" && simulacroHref ? (
+            <Button className="mr-auto" href={simulacroHref} size="sm">
+              <Icon name="clock" size={17} />
+              Empezar simulacro
+            </Button>
+          ) : null}
           {onMove && moveLabel ? (
             <button
               className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-violet-700 transition-colors hover:bg-violet-50 disabled:opacity-50"
@@ -249,6 +260,7 @@ function SessionRow({
 }
 
 export function TodayClient({
+  bonusXp,
   hasPlan,
   initialSessions,
   preview = false,
@@ -256,6 +268,7 @@ export function TodayClient({
   userId,
 }: TodayClientProps) {
   const supabase = useMemo(() => (preview ? null : createClient()), [preview]);
+  const simulacroBase = preview ? "/dev-preview/simulacro" : "/simulacro";
   const [sessions, setSessions] = useState(initialSessions);
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
   const [error, setError] = useState("");
@@ -273,8 +286,10 @@ export function TodayClient({
           completedAt: session.completedAt,
           taskDate: session.taskDate,
         })),
+        undefined,
+        bonusXp,
       ),
-    [sessions],
+    [sessions, bonusXp],
   );
 
   async function save(session: TodaySession, next: TodaySession) {
@@ -457,6 +472,7 @@ export function TodayClient({
               onMoveTo={(dateKey) => move(session, dateKey)}
               onToggle={() => toggle(session)}
               session={session}
+              simulacroHref={`${simulacroBase}?sesion=${session.id}`}
               xpOnComplete={() => getCompletionXp(sessions, session)}
             />
           ))}
@@ -517,6 +533,7 @@ export function TodayClient({
                 onMoveTo={(dateKey) => move(session, dateKey)}
                 onToggle={() => toggle(session)}
                 session={session}
+                simulacroHref={`${simulacroBase}?sesion=${session.id}`}
                 xpOnComplete={() => getCompletionXp(sessions, session)}
               />
             ))}
