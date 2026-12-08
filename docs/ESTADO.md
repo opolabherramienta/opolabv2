@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL y está probada con la cuenta de prueba: falta subirla. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80: falta ver el botón de WhatsApp en opolab.net. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -47,8 +47,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   ejecutado por Dani, probada con la cuenta de prueba y subida: fase E
   cerrada (detalle en "Cómo quedó la fase E"). 5) Fase F (clasificación,
   Temarios y Parte B): hecha el 8 de diciembre en local con Fable, con su
-  SQL ejecutado por Dani y probada con la cuenta de prueba; falta subirla
-  y ver el botón de WhatsApp en opolab.net (detalle en "Cómo quedó la fase F"). 6) Después, la fase G.
+  SQL ejecutado por Dani, probada con la cuenta de prueba y subida
+  (commit a31fa80); falta ver el botón de WhatsApp en opolab.net (detalle en "Cómo quedó la fase F"). 6) Después, la fase G.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -833,8 +833,13 @@ noviembre; antes estaba para después; es lo más grande)
     un ensayo de la unidad 1, terminado y apuntado, sube su contador.
     Después se dejó todo vacío; queda 1 ensayo apuntado en la unidad 1 de
     la cuenta de prueba (no hay botón para quitar ensayos).
-  **Sin probar**: el botón de WhatsApp (en local no está la variable: se
-  ve en opolab.net cuando se suba), un apodo repetido (hace falta otra
+- Subida el 8 de diciembre (commit a31fa80): Vercel desplegó bien y la
+  comprobación automática pasó. En opolab.net, Clasificación, Temarios,
+  Parte B y la lista de interesados piden entrar, Privacidad dice "8 de
+  diciembre de 2026" y las pantallas de muestra no existen (404).
+  **Sin probar**: el botón de WhatsApp en opolab.net (hay que entrar con
+  una cuenta y abrir Temarios; si no sale, falta la variable o volver a
+  desplegar), un apodo repetido (hace falta otra
   cuenta), `/admin/interes-temarios` con la cuenta de Dani y el pitido
   en un móvil de verdad.
 - Arrastra (sin hacer): portada, correo de bienvenida y vídeo no cuentan
