@@ -1020,8 +1020,12 @@ noviembre; antes estaba para después; es lo más grande)
   GitHub en verde. En opolab.net: la portada enseña "¿Y cuánto cuesta?",
   `/pro` y `/admin/interes-pro` piden entrar, Privacidad nombra el aviso
   de OpoLab Pro y `/dev-preview/pro` da 404. **Fase G cerrada**, a falta
-  del estudio de mercado, que Dani hace en otro chat. Sin comprobar en
-  opolab.net con una cuenta dentro.
+  del estudio de mercado, que Dani hace en otro chat. Con la cuenta de
+  prueba dentro de opolab.net: "Avísame" con "De 10 a 15 €" apunta y
+  sigue apuntado al recargar, sin errores de consola. **La cuenta de
+  prueba queda apuntada a propósito**, para que Dani vea una fila en
+  `/admin/interes-pro` con su cuenta (sin comprobar); después, quitarla
+  desde la pantalla OpoLab Pro.
 - Arrastra (sin hacer): el vídeo no habla de precio; nada más.
 
 **Propuesta de Claude para G1** (8 de diciembre, Fable; pendiente de que
