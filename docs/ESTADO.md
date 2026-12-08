@@ -30,8 +30,11 @@ pase de 59 €; a Dani le parece poco, ver "Cómo quedó la fase G"). G2
 hecho el 8 de diciembre en local: el modelo contado en la portada y el
 correo y la pantalla "OpoLab Pro, próximamente" con "Avísame", con su
 SQL ejecutado, probada con la cuenta de prueba y subida (commit
-`014983c`): fase G cerrada. **Falta el estudio de mercado del precio
-que pidió Dani (lo hace en otro chat).** Después, la fase H (Dani, 8 de diciembre:
+`014983c`): fase G cerrada. El estudio de mercado del precio está hecho
+(`docs/ESTUDIO-PRECIOS.md`, 8 de diciembre) y Dani aprobó la tabla ese
+día: Pro 14,99 €, Pro+ 29,99 € y pase hasta el examen 119 € (89 € de
+lanzamiento). **Falta decidir cuándo se publican** y lo que se trae de
+Opolevel (`docs/COMPETENCIA-OPOLEVEL.md`). Después, la fase H (Dani, 8 de diciembre:
 se hará más adelante, no ahora); de ella, antes de abrir
 solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
 
@@ -992,14 +995,89 @@ noviembre; antes estaba para después; es lo más grande)
   más el pase, separados por uso y no por funciones sueltas (por ejemplo,
   Pro con unas pocas exposiciones al mes y Pro+ con muchas más, la
   corrección del tema escrito y la defensa de la programación).
-- [ ] **Estudio de mercado extenso del precio** (pedido por Dani el 8 de
-  diciembre): qué cobran y cómo las academias, preparadores, apps de
-  oposiciones y herramientas con IA parecidas; niveles; mensual, anual o
-  por convocatoria; qué va en cada nivel; y qué dice el recuento de
-  `/admin/interes-pro`. Sale de él la tabla de precios definitiva.
-  Conviene hacerlo antes de rehacer la portada y el vídeo, porque decide
-  qué se promete como gratis; no frena la apertura, porque no se cobra
-  hasta que exista el Coach.
+- [x] **Estudio de mercado extenso del precio** (pedido por Dani el 8 de
+  diciembre; hecho ese día, Fable): está en `docs/ESTUDIO-PRECIOS.md`,
+  con los precios de academias, preparadores, temarios, apps de
+  oposiciones y herramientas con IA, el coste de cada exposición y el
+  tamaño del mercado. Los precios de la competencia los leyeron búsquedas
+  automáticas: comprobar a mano los que se vayan a citar.
+  - **Decidido por Dani el 8 de diciembre ("sí, me vale")**, a propuesta
+    de Claude: Pro a 14,99 €
+    al mes (8 exposiciones), Pro+ a 29,99 € (30 exposiciones, más la
+    corrección del tema escrito y la defensa de la programación cuando
+    existan) y un pase hasta el examen de 119 € en lugar de plan anual
+    (89 € de lanzamiento para quien esté en "Avísame"). Prueba: 2
+    exposiciones gratis sin tarjeta. Exposiciones de más: 5 por 4,99 €.
+  - **Temas de Biología de Silvia, en la lista de precios** (pedido por
+    Dani el 8 de diciembre; es el punto 17 del buzón de Silvia).
+    **Decidido por Dani el 8 de diciembre ("sí, me valen")**, a
+    propuesta de Claude: tema suelto en PDF a 4,99 €,
+    pack de 10 a 39 € y temario completo (75 temas) a 149 €, en pago
+    único y aparte de Pro, Pro+ y el pase. Falta hablarlo con Silvia.
+    Antes de venderlos (Dani y Silvia): cuántos temas tiene terminados, reparto del dinero
+    y derechos por escrito, si el IVA es el 4 % de los libros
+    electrónicos (al gestor), cómo se protege el PDF y qué dice
+    `/admin/interes-temarios`. Detalle en `docs/ESTUDIO-PRECIOS.md`,
+    "Temas desarrollados".
+  - Lo gratis sigue gratis: el estudio no da motivos para retirar la
+    promesa de la portada.
+  - Coste de una exposición de una hora: unos 0,30 a 0,35 €, hasta
+    0,65 € en el peor caso. Calculado, no medido.
+  - Aviso de calendario: Secundaria en Castilla-La Mancha se examina a
+    finales de junio de 2027 (949 plazas, según el blog de una academia;
+    sin confirmar en el DOCM). Para vender en esta convocatoria, el Coach
+    tendría que estar hacia marzo o abril; la siguiente de Secundaria en
+    la región sería 2029.
+  - Competencia directa que no estaba apuntada: Opolevel (anuncia
+    simulador de tribunal con voz), Opositor AI, Preparalia, EstudiaFacil
+    y Tribunal 360º (lista de espera).
+  - Sin hacer: el recuento de `/admin/interes-pro` (solo lo ve Dani y
+    la única fila es la de la cuenta de prueba: mirarlo con 30 o 40
+    respuestas reales), medir el coste real con
+    exposiciones de Silvia, y el IVA de Canarias, Ceuta y Melilla (al
+    gestor).
+  - Arrastra (sin hacer): portada, correo de bienvenida y `/pro` siguen
+    diciendo "todavía no tiene precio" y sin cifras, y una prueba
+    automática comprueba que no las haya. Falta que Dani diga si los
+    precios se publican ya o cuando exista el Coach; al publicarlos
+    cambian los tres, la prueba y el vídeo. La pregunta del precio en
+    "Avísame" puede seguir: sirve para contrastar.
+- **Opolevel, competidor directo** (dicho por Dani el 8 de diciembre;
+  análisis de Claude ese día en `docs/COMPETENCIA-OPOLEVEL.md`, leyendo
+  su web pública, sin probarlo por dentro). Tiene ya a la venta nueve
+  herramientas de IA, entre ellas un simulador de tribunal, desde
+  12,99 € al mes. Está pensado para maestros: en Secundaria es flojo, y
+  ahí y en el planificador gana OpoLab. Lo que se trae, sin hacer:
+  - Antes de abrir o con la apertura:
+    - [ ] Algo que se pruebe sin cuenta: el Sorteo o la calculadora de
+          bolas en una página pública (va con H1).
+    - [ ] Línea de tiempo en la portada: organizar gratis desde el
+          primer día, Pro para ensayar cerca del examen.
+    - [ ] Decir que OpoLab complementa a la academia y al preparador,
+          no los sustituye (portada y H3).
+    - [ ] Página de la convocatoria de Castilla-La Mancha 2027 con las
+          plazas por especialidad, con fecha de revisión (va con H1).
+  - Con el Coach:
+    - [ ] Informe con cifras: palabras por minuto, muletillas contadas,
+          tiempo por apartado y epígrafes que faltaron.
+    - [ ] Dos o tres preguntas del tribunal al terminar, con valoración
+          de la respuesta.
+    - [ ] En la Parte B, nombrar la norma y el artículo que falta
+          (estatales y de Castilla-La Mancha).
+    - [ ] Aviso al acercarse al tope del mes y promesa escrita de no
+          cobrar de más sin pedirlo.
+    - [ ] Vídeo corto del Coach funcionando, página de precios con
+          "para quién es cada plan" y preguntas frecuentes, y
+          testimonios de la beta en audio con permiso.
+  - Más adelante, por decidir (Dani y Silvia): revisión de Silvia como
+    extra suelto, auditoría de la programación en PDF, guía gratuita a
+    cambio del correo y canal de Telegram o Instagram.
+  - No copiar: los puntos, las nueve herramientas a la vez, generar
+    temas con IA, analizar el vídeo y las listas de interinos.
+  - Ojo con el precio: su simulador entra desde 12,99 € y Pro sale a
+    14,99 €. El Coach tiene que ser claramente mejor en Secundaria; si
+    al probarlo no lo es, revisar el precio de Pro.
+  - Sin hacer: probar su simulador con una cuenta gratuita.
 - SQL: `supabase/proposals/20261208_fase_g_interes_pro.sql`, ejecutado
   por Dani el 8 de diciembre. Crea la tabla `pro_interest` con sus
   permisos (cada persona solo lo suyo; la cuenta admin lee todo). Con la
@@ -1020,7 +1098,8 @@ noviembre; antes estaba para después; es lo más grande)
   GitHub en verde. En opolab.net: la portada enseña "¿Y cuánto cuesta?",
   `/pro` y `/admin/interes-pro` piden entrar, Privacidad nombra el aviso
   de OpoLab Pro y `/dev-preview/pro` da 404. **Fase G cerrada**, a falta
-  del estudio de mercado, que Dani hace en otro chat. Con la cuenta de
+  del estudio de mercado (hecho después, el mismo día, en otro chat:
+  `docs/ESTUDIO-PRECIOS.md`). Con la cuenta de
   prueba dentro de opolab.net: "Avísame" con "De 10 a 15 €" apunta y
   sigue apuntado al recargar, sin errores de consola. **La cuenta de
   prueba queda apuntada a propósito**, para que Dani vea una fila en
@@ -1425,8 +1504,10 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Valoración de Claude: es una decisión de negocio, no de código:
       quién los escribe, derechos, precio. La tienda en sí es medio; los
       temas, grande. Después de abrir. Decide Dani.
-      Falta saber: si escribiría ella los temas de Biología y cuántos
-      tiene hechos.
+      Falta saber: cuántos temas de Biología tiene hechos. (Dani, 8 de
+      diciembre: serían sus temas de Biología; precios aprobados por
+      Dani ese día, en `docs/ESTUDIO-PRECIOS.md`, "Temas
+      desarrollados". Falta hablarlo con ella.)
 
 - [ ] **18. Borrar el calendario sin ir día por día** (Silvia, 1 de diciembre de 2026). Tipo: fallo.
       Dice que si el plan no le gusta no puede quitarlo y tiene que ir
