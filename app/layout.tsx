@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { VisitBeacon } from "@/components/analytics/VisitBeacon";
 import { siteName, siteUrl } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const display = Bricolage_Grotesque({
   variable: "--font-opolab-display",
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className="min-h-full">
         {children}
         <VisitBeacon />
+        <Analytics />
       </body>
     </html>
   );
