@@ -29,8 +29,9 @@ cobros.** Stripe y el Coach van después de abrir (propuesta completa en
 pase de 59 €; a Dani le parece poco, ver "Cómo quedó la fase G"). G2
 hecho el 8 de diciembre en local: el modelo contado en la portada y el
 correo y la pantalla "OpoLab Pro, próximamente" con "Avísame", con su
-SQL ejecutado y probada con la cuenta de prueba. **Falta subirlo (sin
-commit) y el estudio de mercado del precio que pidió Dani.** Después, la fase H (Dani, 8 de diciembre:
+SQL ejecutado, probada con la cuenta de prueba y subida (commit
+`014983c`): fase G cerrada. **Falta el estudio de mercado del precio
+que pidió Dani (lo hace en otro chat).** Después, la fase H (Dani, 8 de diciembre:
 se hará más adelante, no ahora); de ella, antes de abrir
 solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
 
@@ -1015,9 +1016,12 @@ noviembre; antes estaba para después; es lo más grande)
   consola. **Sin probar:** `/admin/interes-pro` con la cuenta de Dani, la
   portada de después de abrir (en local sale la de antes) y el correo
   enviado de verdad.
-- Con commit el 8 de diciembre ("Fase G: ..."), **sin subir** a GitHub:
-  al subirlo sale a opolab.net. El estudio de mercado lo hace Dani en
-  otro chat.
+- Subida el 8 de diciembre (commit `014983c`), con las comprobaciones de
+  GitHub en verde. En opolab.net: la portada enseña "¿Y cuánto cuesta?",
+  `/pro` y `/admin/interes-pro` piden entrar, Privacidad nombra el aviso
+  de OpoLab Pro y `/dev-preview/pro` da 404. **Fase G cerrada**, a falta
+  del estudio de mercado, que Dani hace en otro chat. Sin comprobar en
+  opolab.net con una cuenta dentro.
 - Arrastra (sin hacer): el vídeo no habla de precio; nada más.
 
 **Propuesta de Claude para G1** (8 de diciembre, Fable; pendiente de que
