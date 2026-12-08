@@ -190,6 +190,16 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
           compilación (102 páginas); visto en local en escritorio y en
           móvil (375 px, sin desbordar con el nombre más largo), sin
           errores de consola; una dirección inventada da 404.
+        - En opolab.net tras subir (commit `17da834`): `/temario`, y las
+          páginas de Biología y Tecnología responden, con su título, su
+          dirección canónica y el botón "Apúntate a la lista"; el sitemap
+          lista 74 direcciones; la portada enlaza a `/temario`; una
+          dirección inventada da 404 y `/temarios` sigue pidiendo entrar.
+          En Search Console, pedida la indexación de `/temario` (las 69
+          páginas las encontrará Google por el sitemap y por ese índice;
+          tarda días o semanas). **Sin probar**: las 69 una a una en
+          opolab.net (se generan todas con la misma plantilla y la
+          compilación las hizo todas).
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
