@@ -36,7 +36,7 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 - ✅ Freno a abusos: 5 intentos por hora desde la misma conexión.
 - ❌ Darse de baja de la lista uno mismo (hay que escribir por correo).
 
-**Buscadores y enlaces compartidos** (8 de diciembre, ⚠️ sin subir)
+**Buscadores y enlaces compartidos** (8 de diciembre)
 - ✅ `robots.txt` y `sitemap.xml`: Google puede leer la portada y las
   páginas legales; lo de dentro de la app queda cerrado.
 - ✅ Al pegar un enlace de opolab.net en WhatsApp o redes sale una imagen

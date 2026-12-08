@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (lo último: `robots`, `sitemap` e imagen para compartir hechos en local, sin subir; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (lo último: `robots`, `sitemap` e imagen para compartir, subidos con el commit 4cb60c9 y comprobados en opolab.net; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -79,8 +79,8 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       reloj, Parte B, clasificación, premios, PDF) y lo que se decida en
       la fase G sobre el precio.
 - [x] `robots`, `sitemap` e imagen para compartir. Hecho el 8 de
-      diciembre en local, **sin subir** (falta el visto bueno de Dani a
-      la imagen). Es el principio de H1.
+      diciembre y subido ese día (commit `4cb60c9`). Es el principio de
+      H1.
       - `opolab.net/robots.txt` (`app/robots.ts`): deja pasar a los
         buscadores a lo público y les cierra todo lo de dentro, `/admin`,
         los enlaces que solo valen desde un correo y `/dev-preview`. Una
@@ -108,10 +108,14 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       - Probado en local: tipos, estilo, compilación y 119 pruebas (4
         nuevas); `robots.txt`, `sitemap.xml`, la imagen y las etiquetas
         de la portada, `/proximamente` y `/privacidad` pedidos al
-        servidor local. **Sin probar**: en opolab.net (que la imagen
-        salga con la dirección de opolab.net y no otra) y pegando el
-        enlace en WhatsApp.
-      - Después de subir, **solo Dani**: darse de alta en Google Search
+        servidor local. En opolab.net, tras subir: `robots.txt` y
+        `sitemap.xml` (4 páginas) responden, la portada anuncia la imagen
+        con la dirección de opolab.net, la imagen sale con las dos
+        tipografías, `/proximamente` lleva "noindex" y `/pro` sigue
+        pidiendo entrar. **Sin probar**: pegar el enlace en WhatsApp (si
+        ya se compartió antes, WhatsApp puede tardar en cambiar la vista
+        previa).
+      - Ya se puede, **solo Dani**: darse de alta en Google Search
         Console con opolab.net y enviar `https://opolab.net/sitemap.xml`.
         Sin eso Google acaba llegando, pero más tarde.
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
