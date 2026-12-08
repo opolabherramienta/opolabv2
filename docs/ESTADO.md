@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (lo último: `robots`, `sitemap` e imagen para compartir hechos en local, sin subir; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -78,9 +78,42 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       formulario, para que cuenten lo que hay hoy (Sorteo, simulacro con
       reloj, Parte B, clasificación, premios, PDF) y lo que se decida en
       la fase G sobre el precio.
-- [ ] `robots`, `sitemap` e imagen para compartir (no existen,
-      comprobado el 8 de diciembre). Es el principio de H1, que conviene
-      adelantar porque Google tarda semanas.
+- [x] `robots`, `sitemap` e imagen para compartir. Hecho el 8 de
+      diciembre en local, **sin subir** (falta el visto bueno de Dani a
+      la imagen). Es el principio de H1.
+      - `opolab.net/robots.txt` (`app/robots.ts`): deja pasar a los
+        buscadores a lo público y les cierra todo lo de dentro, `/admin`,
+        los enlaces que solo valen desde un correo y `/dev-preview`. Una
+        prueba falla si se añade una pantalla privada al `proxy.ts` y no
+        aquí (`lib/site.ts`).
+      - `opolab.net/sitemap.xml` (`app/sitemap.ts`): la portada y las
+        tres páginas legales. Cuando haya páginas públicas nuevas (por
+        especialidad, la convocatoria, el Sorteo público), se añaden en
+        `publicPages` de `lib/site.ts`.
+      - Imagen al compartir un enlace (`app/opengraph-image.tsx`, 1200
+        por 630): logo, "Que la bola que salga sea una de las tuyas.",
+        "Tu temario en bolas, un plan que se hace solo y repasos que
+        llegan cuando toca", cuatro bolas y opolab.net. Sin fechas ni
+        precios, para que valga antes y después de abrir (una prueba lo
+        vigila). Lleva las dos tipografías de la web (pedido por Dani
+        el 8 de diciembre): Bricolage Grotesque en el lema y las bolas y
+        Figtree en lo demás. Sus archivos están en `app/_fonts`
+        (descargados de Google Fonts, licencia libre OFL), porque la
+        imagen no puede usar las que cargan las páginas.
+      - De paso: dirección única `https://opolab.net` para los
+        buscadores (la portada se declara "canónica"), título y
+        descripción para redes en todas las páginas, y `/proximamente`
+        marcada para que Google no la guarde (es la misma página que la
+        portada mientras dure el "próximamente").
+      - Probado en local: tipos, estilo, compilación y 119 pruebas (4
+        nuevas); `robots.txt`, `sitemap.xml`, la imagen y las etiquetas
+        de la portada, `/proximamente` y `/privacidad` pedidos al
+        servidor local. **Sin probar**: en opolab.net (que la imagen
+        salga con la dirección de opolab.net y no otra) y pegando el
+        enlace en WhatsApp.
+      - Después de subir, **solo Dani**: darse de alta en Google Search
+        Console con opolab.net y enviar `https://opolab.net/sitemap.xml`.
+        Sin eso Google acaba llegando, pero más tarde.
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
       aviso del día de la apertura (audiencia de Resend y enlace de
       baja). Ojo: el plan gratuito de Resend limita los envíos por día
@@ -1230,6 +1263,10 @@ estén quietas; ir añadiendo)
       material para el vídeo vertical.
 - [ ] Revisar juntos la portada, el correo de bienvenida y el formulario
       de la lista de espera, para que digan lo mismo que la app.
+- [ ] La imagen para compartir (`app/opengraph-image.tsx`) repite el
+      lema y una frase de la portada: si cambian, cambiarla también. Y el
+      título de la pestaña fuera del "próximamente" ("Organiza tu
+      oposición docente") es el de julio: revisarlo con la portada nueva.
 
 ## Buzón de Silvia
 

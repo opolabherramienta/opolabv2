@@ -36,6 +36,14 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 - ✅ Freno a abusos: 5 intentos por hora desde la misma conexión.
 - ❌ Darse de baja de la lista uno mismo (hay que escribir por correo).
 
+**Buscadores y enlaces compartidos** (8 de diciembre, ⚠️ sin subir)
+- ✅ `robots.txt` y `sitemap.xml`: Google puede leer la portada y las
+  páginas legales; lo de dentro de la app queda cerrado.
+- ✅ Al pegar un enlace de opolab.net en WhatsApp o redes sale una imagen
+  con el logo y "Que la bola que salga sea una de las tuyas."
+- ❌ Alta en Google Search Console (Dani) y páginas públicas por
+  especialidad o comunidad (fase H1).
+
 **Entrar y contraseña**
 - ✅ Entrar con correo y contraseña. "He olvidado mi contraseña" manda un
   enlace por correo.
@@ -456,4 +464,6 @@ calcula los puntos (si cambian los XP de `lib/study/gamification.ts` hay
 que cambiarlos también ahí; una prueba lo vigila); Parte B en
 `lib/part-b/units.ts` y `components/part-b/part-b-client.tsx`; Temarios en
 `components/store/`, `app/store/actions.ts` y `lib/contact.ts` (WhatsApp);
-menú "Más" del móvil en `components/layout/Sidebar.tsx`.
+menú "Más" del móvil en `components/layout/Sidebar.tsx`. Buscadores: `lib/site.ts`
+(dirección, páginas públicas y rutas cerradas), `app/robots.ts`,
+`app/sitemap.ts` y `app/opengraph-image.tsx`.

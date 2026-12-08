@@ -99,8 +99,9 @@ export const metadata: Metadata = isTeaserMode
       title: "OpoLab · Abrimos en enero de 2027",
       description:
         "El planificador para opositores a profesorado de Secundaria: tu temario en bolas, un plan que se hace solo y repasos que llegan cuando toca. Apúntate y entra antes que nadie.",
+      alternates: { canonical: "/" },
     }
-  : {};
+  : { alternates: { canonical: "/" } };
 
 export default function Home() {
   if (isTeaserMode) {
