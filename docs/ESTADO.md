@@ -73,6 +73,30 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       su cuenta (Claude no puede: no es su cuenta) y revisar el párrafo
       nuevo "Contador de visitas" de la política de cookies.
 
+Añadido el 8 de diciembre, al cerrar la sesión de SEO y GEO (lo pidió
+Dani para tenerlo a mano en otra sesión):
+
+- [ ] Search Console: mirar en unos días el estado de `sitemap.xml`.
+      Recién enviado decía "No se ha podido obtener", que es normal al
+      principio; si sigue así, avisar a Claude.
+- [ ] Bing Webmaster Tools: en bing.com/webmasters, "Importar desde
+      Google Search Console". ChatGPT y Copilot buscan con Bing.
+- [ ] Revisar con Silvia los textos que escribió Claude ese día: las
+      preguntas frecuentes de la portada, las páginas de temario
+      (`/temario` y una de especialidad), la calculadora de bolas, la
+      línea de tiempo y el título nuevo de la pestaña.
+- [ ] Decidir el titular de la portada: "Algo se está cociendo en el
+      laboratorio" no dice qué es OpoLab, y es lo primero que leen
+      Google y las IA.
+- [ ] Dar permiso a Claude para crear una cuenta de prueba nueva y
+      recorrer con ella el camino completo (primer punto del bloque 2).
+- [ ] Página de la convocatoria de Castilla-La Mancha 2027: hacen falta
+      las plazas y las fechas comprobadas en la fuente oficial; Claude
+      no las tiene.
+- [ ] Que otros sitios hablen de OpoLab (foros de opositores, academias,
+      redes): es lo que más pesa para que las IA lo recomienden y no se
+      hace desde el código.
+
 **2. Claude, antes de la beta** (unas 4 o 5 sesiones)
 
 - [ ] Camino de una cuenta nueva de principio a fin, en móvil y
