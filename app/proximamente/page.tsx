@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Teaser } from "@/components/landing/teaser";
 
 export const metadata: Metadata = {
-  title: "OpoLab · Abrimos en enero de 2027",
+  title: "OpoLab · Planificador de oposiciones de Secundaria",
   description:
-    "El planificador para opositores a profesorado de Secundaria: tu temario en bolas, un plan que se hace solo y repasos que llegan cuando toca. Apúntate y entra antes que nadie.",
+    "Planificador para opositores a profesorado de Secundaria: tu temario oficial en bolas, un plan de estudio que se hace solo y repasos cuando toca. Abrimos en enero de 2027: apúntate y entra antes que nadie.",
   // Same page as the home while the site is in "próximamente": Google
   // should keep only the home.
   alternates: { canonical: "/" },

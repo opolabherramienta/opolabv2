@@ -18,8 +18,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   openGraph: { siteName, locale: "es_ES", type: "website" },
   twitter: { card: "summary_large_image" },
-  title: "OpoLab · Organiza tu oposición docente",
-  description: "Ordena tu temario, tus prácticos y tus semanas de estudio para llegar al examen de oposición sabiendo cómo vas.",
+  title: "OpoLab · Planificador de oposiciones de Secundaria",
+  description:
+    "Planificador para opositores a profesorado de Secundaria: tu temario oficial en bolas, un plan de estudio que se hace solo y repasos cuando toca.",
 };
 
 export default function RootLayout({

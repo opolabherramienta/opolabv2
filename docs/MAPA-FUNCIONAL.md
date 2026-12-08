@@ -41,8 +41,12 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
   páginas legales; lo de dentro de la app queda cerrado.
 - ✅ Al pegar un enlace de opolab.net en WhatsApp o redes sale una imagen
   con el logo y "Que la bola que salga sea una de las tuyas."
-- ❌ Alta en Google Search Console (Dani) y páginas públicas por
-  especialidad o comunidad (fase H1).
+- ✅ "Preguntas frecuentes" al final de la portada (ocho preguntas; se
+  abren al tocarlas) y las mismas en el formato que lee Google.
+- ✅ `opolab.net/llms.txt`: resumen para ChatGPT, Gemini y compañía.
+- ⚠️ Google Search Console: archivo de verificación subido; falta que
+  Dani verifique y envíe el sitemap.
+- ❌ Páginas públicas por especialidad o comunidad (fase H1).
 
 **Entrar y contraseña**
 - ✅ Entrar con correo y contraseña. "He olvidado mi contraseña" manda un
@@ -466,4 +470,5 @@ que cambiarlos también ahí; una prueba lo vigila); Parte B en
 `components/store/`, `app/store/actions.ts` y `lib/contact.ts` (WhatsApp);
 menú "Más" del móvil en `components/layout/Sidebar.tsx`. Buscadores: `lib/site.ts`
 (dirección, páginas públicas y rutas cerradas), `app/robots.ts`,
-`app/sitemap.ts` y `app/opengraph-image.tsx`.
+`app/sitemap.ts`, `app/opengraph-image.tsx`, `lib/faq.ts`,
+`lib/structured-data.ts`, `components/landing/faq.tsx` y `app/llms.txt/route.ts`.

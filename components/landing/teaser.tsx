@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/LegalPage";
 import { WaitlistForm } from "@/components/landing/waitlist-form";
+import { Faq } from "@/components/landing/faq";
 import { PricingNote } from "@/components/landing/pricing-note";
 import { Ball, type BallState } from "@/components/ui/Ball";
 import { Button } from "@/components/ui/Button";
@@ -327,6 +328,8 @@ export function Teaser() {
       <div className="pt-16 sm:pt-20">
         <PricingNote tense="future" />
       </div>
+
+      <Faq open={false} />
 
       {/* Closing call */}
       <section className="px-5 pb-16 sm:pb-20">

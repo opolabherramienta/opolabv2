@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (lo último: `robots`, `sitemap` e imagen para compartir, subidos con el commit 4cb60c9 y comprobados en opolab.net; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (lo último: primera tanda de SEO y GEO, con preguntas frecuentes en la portada, datos estructurados y `llms.txt`; antes, `robots`, `sitemap` e imagen para compartir, commit 4cb60c9; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -117,6 +117,41 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
         pidiendo entrar. **Sin probar**: pegar el enlace en WhatsApp (si
         ya se compartió antes, WhatsApp puede tardar en cambiar la vista
         previa).
+      - **SEO y GEO, primera tanda** (pedido por Dani el 8 de
+        diciembre: "el mejor SEO posible, y también GEO"; adelanta parte
+        de H1 y H2). Hecho y subido ese día:
+        - Título de la pestaña y de Google: "OpoLab · Planificador de
+          oposiciones de Secundaria" (antes "Abrimos en enero de 2027",
+          que no lleva ninguna palabra que alguien busque; la fecha
+          sigue en la descripción y en la página). **Cambia el título
+          que Dani dio por bueno el 26 de noviembre: si no le gusta, se
+          vuelve atrás en `app/page.tsx`.**
+        - "Preguntas frecuentes" al final de la portada, la de antes y
+          la de después de abrir (`components/landing/faq.tsx`, textos
+          en `lib/faq.ts`): qué es, para qué oposiciones, cuántos temas
+          estudiar para que salga uno (72 % con 20 de 75, 88 % con 30,
+          más del 90 % desde 33), cómo van los repasos, qué más tiene,
+          cuánto cuesta, si sustituye a la academia (no: la complementa,
+          que era uno de los puntos de Opolevel) y cuándo abre. **Textos
+          de Claude: que Dani y Silvia los revisen.** Una prueba
+          comprueba que las cifras del sorteo son las de la app y que no
+          hay precios.
+        - Datos estructurados para Google (`lib/structured-data.ts`):
+          quién es OpoLab, que es una aplicación educativa gratuita y
+          las mismas preguntas y respuestas.
+        - `opolab.net/llms.txt` (`app/llms.txt/route.ts`): resumen en
+          texto para ChatGPT, Gemini, Perplexity y Claude, con las mismas
+          preguntas. Cambia solo al quitar el modo "próximamente".
+        - Lo que más pesa y falta (decide Dani): una página pública por
+          especialidad con su temario oficial (69 páginas para búsquedas
+          como "temario oposiciones Biología Secundaria"; ojo, 68
+          temarios vienen de academias y nadie ha revisado sus erratas),
+          el Sorteo o calculadora de bolas en una página pública, la
+          página de la convocatoria de Castilla-La Mancha 2027, y que el
+          titular grande de la portada ("Algo se está cociendo en el
+          laboratorio") no dice qué es OpoLab. GEO fuera de la web:
+          menciones en foros, Reddit y blogs de opositores (H2), que no
+          se hacen desde el código.
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,

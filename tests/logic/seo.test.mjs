@@ -45,3 +45,51 @@ test('SEO: una sola dirección, sin www, y la imagen para compartir no lleva fec
   const image = fs.readFileSync('app/opengraph-image.tsx', 'utf8');
   assert.doesNotMatch(image, /202\d|€|enero|gratis/i);
 });
+
+// The answers are quoted by Google and by AI assistants: every figure in
+// them has to be what the app itself computes or holds.
+function loadWithDeps(file, deps) {
+  const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const mod = { exports: {} };
+  new Function('module', 'exports', 'require', js)(mod, mod.exports, (name) => deps[name]);
+  return mod.exports;
+}
+
+const faq = load('lib/faq.ts');
+const draw = load('lib/exam/draw.ts');
+
+test('SEO: las cifras del sorteo en las preguntas frecuentes son las que da la cuenta de la app', () => {
+  const answer = faq.faqItems(false).find((item) => item.question.includes('sorteo')).answer;
+  const percent = (chosen) => Math.round(draw.chanceOfOwnTopic(75, chosen, 4) * 100);
+  assert.equal(percent(20), 72);
+  assert.equal(percent(30), 88);
+  assert.match(answer, /20 temas tienes un 72 %/);
+  assert.match(answer, /30 temas, un 88 %/);
+  assert.ok(draw.chanceOfOwnTopic(75, 33, 4) > 0.9 && draw.chanceOfOwnTopic(75, 32, 4) < 0.9);
+  assert.match(answer, /a partir de 33 temas pasas del 90 %/);
+});
+
+test('SEO: las preguntas no llevan precios y solo hablan de enero mientras dura el "próximamente"', () => {
+  for (const open of [true, false]) {
+    const text = faq.faqItems(open).map((item) => item.question + ' ' + item.answer).join(' ');
+    assert.doesNotMatch(text, /\d\s*€/);
+    assert.equal(/enero de 2027/.test(text), !open);
+    assert.match(text, /69 especialidades y 4\.755 temas/);
+  }
+  assert.match(faq.faqItems(true).map((item) => item.answer).join(' '), /El planificador es gratis/);
+  assert.match(faq.faqItems(false).map((item) => item.answer).join(' '), /El planificador será gratis/);
+});
+
+test('SEO: los datos para buscadores llevan las mismas preguntas que la página y oferta a 0 €', () => {
+  const site2 = load('lib/site.ts');
+  const data = loadWithDeps('lib/structured-data.ts', { '@/lib/faq': faq, '@/lib/site': site2 }).homeStructuredData(false);
+  const byType = Object.fromEntries(data['@graph'].map((node) => [node['@type'], node]));
+  assert.deepEqual(byType.FAQPage.mainEntity.map((q) => q.name), faq.faqItems(false).map((item) => item.question));
+  assert.equal(byType.WebApplication.offers.price, '0');
+  assert.match(byType.WebApplication.offers.availability, /PreOrder/);
+  assert.equal(byType.Organization.url, 'https://opolab.net');
+  assert.ok(fs.existsSync('public/logo-opolab.png'));
+  assert.ok(fs.existsSync('app/llms.txt/route.ts'));
+});

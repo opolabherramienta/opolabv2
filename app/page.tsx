@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/LegalPage";
+import { Faq } from "@/components/landing/faq";
 import { PricingNote } from "@/components/landing/pricing-note";
 import { Ball, ballStateLabels, type BallState } from "@/components/ui/Ball";
 import { Button } from "@/components/ui/Button";
@@ -96,12 +97,17 @@ const sampleSessions: Array<{ icon: IconName; title: string; kind: string; tone:
 // and the browser tab says so.
 export const metadata: Metadata = isTeaserMode
   ? {
-      title: "OpoLab · Abrimos en enero de 2027",
+      title: "OpoLab · Planificador de oposiciones de Secundaria",
       description:
-        "El planificador para opositores a profesorado de Secundaria: tu temario en bolas, un plan que se hace solo y repasos que llegan cuando toca. Apúntate y entra antes que nadie.",
+        "Planificador para opositores a profesorado de Secundaria: tu temario oficial en bolas, un plan de estudio que se hace solo y repasos cuando toca. Abrimos en enero de 2027: apúntate y entra antes que nadie.",
       alternates: { canonical: "/" },
     }
-  : { alternates: { canonical: "/" } };
+  : {
+      title: "OpoLab · Planificador de oposiciones de Secundaria",
+      description:
+        "Planificador gratis para opositores a profesorado de Secundaria: tu temario oficial en bolas, un plan de estudio que se hace solo, repasos cuando toca, sorteo y simulacros.",
+      alternates: { canonical: "/" },
+    };
 
 export default function Home() {
   if (isTeaserMode) {
@@ -353,6 +359,8 @@ export default function Home() {
       </section>
 
       <PricingNote tense="present" />
+
+      <Faq open />
 
       {/* Closing call */}
       <section className="px-5 pb-20">
