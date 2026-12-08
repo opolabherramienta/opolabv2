@@ -22,7 +22,11 @@ export type IconName =
   | "star"
   | "moon"
   | "note"
-  | "shield";
+  | "shield"
+  | "trophy"
+  | "book"
+  | "board"
+  | "menu";
 
 const paths: Record<IconName, string> = {
   home: "M3 11.5 12 4l9 7.5M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10",
@@ -53,6 +57,11 @@ const paths: Record<IconName, string> = {
   moon: "M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z",
   note: "M6 3.500h9l3.500 3.500v13.500H6zM14.500 3.500V7.500h4M9 12h6.500M9 15.500h6.500",
   shield: "M12 3.500 5 6v5.500c0 4.300 2.900 7.700 7 9 4.100-1.300 7-4.700 7-9V6l-7-2.500ZM9 12l2.200 2.200L15 10.400",
+  trophy:
+    "M8 4.500h8v5a4 4 0 0 1-8 0v-5ZM8 6.500H5v1a3 3 0 0 0 3 3M16 6.500h3v1a3 3 0 0 1-3 3M12 13.500v4M8.500 20h7M9.500 17.500h5",
+  book: "M5.500 4.500H16a2.500 2.500 0 0 1 2.500 2.500v12.500H8a2.500 2.500 0 0 1-2.500-2.500V4.500ZM5.500 17A2.500 2.500 0 0 1 8 14.500h10.500M9.500 8.500h5",
+  board: "M4 5h16v10.500H4zM12 15.500V20M8.500 20h7M8 9h8M8 12h4.500",
+  menu: "M4.500 7h15M4.500 12h15M4.500 17h15",
 };
 
 type IconProps = {

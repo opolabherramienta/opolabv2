@@ -33,7 +33,16 @@ export default function PrivacidadPage() {
         <li>
           <strong>Tu preparación:</strong> especialidad, comunidad, fecha de
           examen, horas y días de estudio, los temas y prácticos que llevas,
-          tus sesiones del calendario, tu progreso y tus notas.
+          tus sesiones del calendario, tu progreso, tus notas y, si la usas,
+          tu Parte B (programación y unidades didácticas).
+        </li>
+        <li>
+          <strong>Clasificación:</strong> un apodo. Te ponemos uno inventado al
+          empezar (por ejemplo, «Bola 4821») y puedes cambiarlo en Ajustes.
+        </li>
+        <li>
+          <strong>Aviso de temarios:</strong> si pulsas «Avísame» en Temarios,
+          que quieres que te escribamos y la especialidad que tenías entonces.
         </li>
         <li>
           <strong>Mensajes que nos envías</strong> desde «Cuéntanos qué falla»:
@@ -51,6 +60,17 @@ export default function PrivacidadPage() {
         No pedimos ni queremos datos sensibles. No los escribas en tus notas.
       </p>
 
+      <h2>Qué ven otras personas</h2>
+      <p>
+        OpoLab tiene una clasificación semanal entre opositores. En ella los
+        demás usuarios ven solo tu apodo, tu especialidad, tus puntos de la
+        semana y cuántos días has estudiado esa semana. Nunca ven tu nombre, tu
+        correo, tus temas, tu calendario ni tus notas. Sales en ella desde el
+        principio con el apodo inventado; en Ajustes puedes cambiarlo o dejar
+        de salir cuando quieras, y entonces nadie te ve en la tabla. No pongas
+        tu nombre y apellidos como apodo.
+      </p>
+
       <h2>Para qué los usamos y con qué base</h2>
       <ul>
         <li>
@@ -61,6 +81,16 @@ export default function PrivacidadPage() {
           <strong>Darte el servicio</strong> (tu cuenta, tu plan, tu
           calendario): porque es necesario para cumplir lo que pides al
           registrarte.
+        </li>
+        <li>
+          <strong>La clasificación con apodos:</strong> por nuestro interés
+          legítimo en que los opositores se animen unos a otros, enseñando lo
+          mínimo y sin identificarte. Puedes oponerte cuando quieras quitando
+          «Salir en la clasificación» en Ajustes.
+        </li>
+        <li>
+          <strong>Avisarte cuando haya temarios</strong> si pulsaste «Avísame»:
+          con tu consentimiento, que retiras en la misma pantalla.
         </li>
         <li>
           <strong>Mantener el servicio seguro y arreglar fallos:</strong> por
@@ -82,6 +112,11 @@ export default function PrivacidadPage() {
         <li>Vercel: alojamiento de la web.</li>
         <li>Resend: envío de correos.</li>
       </ul>
+      <p>
+        Si nos escribes por WhatsApp desde la app, la conversación pasa por
+        WhatsApp (Meta) con sus propias condiciones, y nosotros vemos tu número
+        de teléfono. Solo lo usamos para responderte.
+      </p>
       <p>
         Algunos de estos proveedores tienen su sede en Estados Unidos. Cuando
         los datos salen del Espacio Económico Europeo lo hacen con las

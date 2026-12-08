@@ -1,10 +1,12 @@
 ﻿import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { NicknameForm } from "@/components/leaderboard/NicknameForm";
 import { OnboardingForm } from "@/components/onboarding/OnboardingForm";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { DEFAULT_EXAM_BALLS } from "@/lib/exam/draw";
+import { ensureLeaderboardProfile } from "@/lib/leaderboard/data";
 import { loadOnboardingData } from "@/lib/onboarding/data";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
@@ -26,9 +28,10 @@ export default async function AjustesPage({
     redirect("/login");
   }
 
-  const [data, params] = await Promise.all([
+  const [data, params, leaderboard] = await Promise.all([
     loadOnboardingData(supabase, user.id),
     searchParams,
+    ensureLeaderboardProfile(supabase, user.id),
   ]);
 
   if (!data.errorMessage && !data.profile) {
@@ -100,6 +103,24 @@ export default async function AjustesPage({
           />
         )}
       </Card>
+
+      {leaderboard.profile ? (
+        <Card id="clasificacion">
+          <h2 className="text-lg font-semibold text-slate-950">Clasificación</h2>
+          <p className="mt-1 mb-6 text-sm leading-6 text-slate-600">
+            En la{" "}
+            <Link className="font-bold text-violet-700 underline" href="/clasificacion">
+              clasificación de la semana
+            </Link>{" "}
+            sales con un apodo, nunca con tu nombre ni tu correo. Te pusimos
+            uno al empezar: cámbialo por el que quieras, o deja de salir.
+          </p>
+          <NicknameForm
+            isVisible={leaderboard.profile.isVisible}
+            nickname={leaderboard.profile.nickname}
+          />
+        </Card>
+      ) : null}
 
       <Card>
         <h2 className="text-lg font-semibold text-slate-950">Tu cuenta</h2>

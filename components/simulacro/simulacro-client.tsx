@@ -20,6 +20,7 @@ import {
   type SimulacroState,
 } from "@/lib/study/simulacro";
 import { createClient } from "@/lib/supabase/client";
+import { beep } from "@/lib/ui/beep";
 
 export type SimulacroSessionOption = {
   id: string;
@@ -65,35 +66,6 @@ function formatDuration(mode: SimulacroMode) {
   const rest = minutes % 60;
 
   return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
-}
-
-// A short triple beep, made on the spot: no sound files to load.
-function beep(context: AudioContext | null, times = 3) {
-  if (!context) return;
-
-  try {
-    for (let index = 0; index < times; index++) {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      const start = context.currentTime + index * 0.35;
-
-      oscillator.frequency.value = 880;
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.25, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(start);
-      oscillator.stop(start + 0.3);
-    }
-  } catch {
-    // Sound is a nice extra; the screen already says it.
-  }
-
-  try {
-    navigator.vibrate?.([200, 120, 200, 120, 200]);
-  } catch {
-    // Same.
-  }
 }
 
 function saveState(state: SimulacroState | null) {

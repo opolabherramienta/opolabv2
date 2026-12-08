@@ -7,6 +7,7 @@ const adminItems = [
   { href: "/admin/especialidades", label: "Especialidades" },
   { href: "/admin/temas", label: "Temas" },
   { href: "/admin/sugerencias", label: "Sugerencias" },
+  { href: "/admin/interes-temarios", label: "Interés en temarios" },
   { href: "/admin/usuarios", label: "Usuarios" },
 ];
 

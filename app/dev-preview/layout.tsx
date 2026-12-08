@@ -11,6 +11,9 @@ const items: SidebarItem[] = [
   { href: "/dev-preview/progreso", label: "Progreso", icon: "chart" },
   { href: "/dev-preview/sorteo", label: "Sorteo", icon: "target" },
   { href: "/dev-preview/simulacro", label: "Simulacro", icon: "clock" },
+  { href: "/dev-preview/parte-b", label: "Parte B", icon: "board" },
+  { href: "/dev-preview/clasificacion", label: "Clasificación", icon: "trophy" },
+  { href: "/dev-preview/temarios", label: "Temarios", icon: "book" },
 ];
 
 export default function DevPreviewLayout({

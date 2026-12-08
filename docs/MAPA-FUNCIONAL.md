@@ -2,8 +2,8 @@
 
 Auditoría funcional en lenguaje llano, para Silvia y para cualquiera que no
 programe. Hecha leyendo el código el 24 de noviembre de 2026 y corregida
-el 27 con lo arreglado el día 26 (y al día con lo hecho hasta la fase E,
-4 de diciembre). Si algo de
+el 27 con lo arreglado el día 26 (y al día con lo hecho hasta la fase F,
+8 de diciembre). Si algo de
 aquí no coincide con lo que ves en la app, manda la app: díselo a Claude con
 `/silvia` y lo corregimos.
 
@@ -83,10 +83,12 @@ Cosas a saber:
 ## El menú
 
 - Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Sorteo,
-  Simulacro, Ajustes y Cerrar sesión.
+  Simulacro, Parte B, Clasificación, Temarios, Ajustes y Cerrar sesión.
 - Móvil: abajo Inicio, Hoy, Temas, Prácticos y Agenda (el calendario);
-  Progreso, Sorteo, Simulacro y Ajustes son iconos arriba. Cerrar sesión
-  solo desde Ajustes.
+  arriba, el botón "Más" abre un menú con Progreso, Sorteo, Simulacro,
+  Parte B, Clasificación, Temarios y Ajustes (desde la fase F, 8 de
+  diciembre: antes eran iconos sueltos y ya no cabían). Cerrar sesión solo
+  desde Ajustes.
 - Premio por entrar (fase E, 4 de diciembre): la primera vez que abres la
   app cada día sale abajo una tarjeta "Premio de hoy: +5 XP · N días
   seguidos entrando". ⚠️ Necesita su SQL (ver ESTADO); sin él no sale.
@@ -225,8 +227,79 @@ El examen con reloj, a pantalla completa (hecho el 4 de diciembre, fase E).
   permiten). Si recargas o sales, el tiempo sigue y lo retoma.
 - ✅ Al terminar: "Marcar la sesión como hecha" (suma XP y un simulacro al
   tema) o, si no era del plan, "Apuntarlo en el calendario" de hoy.
-- ❌ Sacar las bolas dentro del simulacro (hay un enlace al Sorteo),
-  guardar lo escrito o cronometrar la parte B.
+- ❌ Sacar las bolas dentro del simulacro (hay un enlace al Sorteo) o
+  guardar lo escrito. La parte B se cronometra en su pantalla (Parte B).
+
+## Parte B
+
+La segunda prueba: programación didáctica y unidades didácticas (hecho el
+8 de diciembre, fase F). ⚠️ Necesita su SQL (ver ESTADO); sin él la
+pantalla dice que todavía no está disponible.
+- ✅ Arriba, cómo es la prueba según Silvia (Castilla-La Mancha):
+  programación de 60 páginas como máximo defendida en media hora; de tus
+  12 unidades salen 3 bolas, eliges una y la expones en media hora. Los
+  tres números se pueden cambiar.
+- ✅ Tu programación: cómo la llevas (sin empezar, en marcha, terminada),
+  páginas escritas y máximo (avisa en rojo si te pasas), fecha de entrega
+  con los días que faltan y notas.
+- ✅ Tus unidades didácticas: 12 por defecto (de 1 a 30), cada una con su
+  título, cómo la llevas (sin empezar, en marcha, lista) y cuántas veces
+  la has ensayado y cuándo la última.
+- ✅ El sorteo de la unidad: saca 3 bolas (de 1 a 10) de tus unidades y
+  dice la probabilidad de que salga al menos una que tienes lista (con 3
+  listas de 12 y 3 bolas, 62 %).
+- ✅ Ensayo con cuenta atrás: de una unidad o de la defensa de la
+  programación, a pantalla morada como el simulacro. 30 minutos por
+  defecto (15, 20, 30, 45 o 60). Pausar, terminar antes, aviso con pitido
+  cuando quedan 5 minutos y al acabar; la pantalla no se apaga y si
+  recargas lo retoma. Al terminar, "Apuntar el ensayo" suma uno a la
+  unidad (y la pasa a "en marcha" si estaba sin empezar) o a la defensa.
+- ❌ Los ensayos no dan experiencia ni salen en el calendario, y el plan
+  automático no reparte tiempo para la parte B: es una pantalla aparte.
+- ❌ Guardar la programación o las unidades escritas (solo títulos y
+  estado), ni el Coach de exposición con IA (parte de pago).
+
+## Clasificación
+
+Quién ha sumado más esta semana (hecho el 8 de diciembre, fase F).
+⚠️ Necesita su SQL; sin él dice que todavía no está disponible.
+- ✅ Dos tablas: "Mi especialidad" y "General". Y dos semanas: esta y la
+  pasada. Podio con los tres primeros y lista hasta el puesto 50; tu fila
+  sale marcada, también si vas por debajo del 50.
+- ✅ De cada persona se ve solo el apodo, la especialidad (en General),
+  los puntos de la semana y cuántos días ha estudiado. Nunca nombre ni
+  correo.
+- ✅ Todos salen desde el primer día con un apodo inventado ("Bola 4821",
+  "Repaso 1203"...). Se cambia en Ajustes (de 3 a 20 caracteres, sin
+  repetir el de otro) y ahí mismo se puede dejar de salir: entonces nadie
+  te ve y tú sigues viendo tus puntos.
+- ✅ Puntos: los de la experiencia por sesión completada (tema nuevo 20,
+  repaso 10, práctico 15, simulacro 30) más 5 por cada día que abres la
+  app. Sin el extra por racha. Como mucho 120 puntos de sesiones al día.
+  Semana de lunes a domingo; el lunes todos a cero.
+- ⚠️ Los puntos no son iguales que "XP de la semana" de Hoy y Progreso
+  (aquí no cuenta el extra por racha y hay tope diario). La pantalla lo
+  explica.
+- ⚠️ Se puede hacer trampa marcando sesiones sin hacerlas, pero el tope
+  diario lo limita y nadie puede escribirse puntos: los calcula la base de
+  datos.
+- ❌ Premios por ganar la semana, historial de semanas anteriores a la
+  pasada, amigos o grupos, y avisar o moderar un apodo ofensivo (hay una
+  lista corta de palabras que no se aceptan).
+
+## Temarios
+
+"Próximamente": temas desarrollados (hecho el 8 de diciembre, fase F).
+- ✅ Cuenta que vendrán los temas desarrollados de tu especialidad.
+- ✅ "Avísame cuando estén": te apunta con tu especialidad de ese
+  momento; se puede quitar. ⚠️ Necesita su SQL; sin él dice que muy pronto
+  te podrás apuntar.
+- ✅ "Pregúntanos por WhatsApp": abre un chat con el mensaje ya escrito.
+  ⚠️ Solo sale si Dani pone el número (variable
+  `NEXT_PUBLIC_WHATSAPP_NUMBER` en Vercel); sin número, no hay botón.
+- ✅ Dani ve en `/admin/interes-temarios` cuántos se han apuntado por
+  especialidad.
+- ❌ No hay temas, precios ni compra: eso va con la fase G (pagos).
 
 ## Prácticos
 
@@ -298,6 +371,8 @@ Cómo va la semana y desglose. Solo para mirar.
 - ✅ "Cada cuántos días repasas un tema": tres casillas (más de 3 meses,
   últimos 3 meses, último mes). Vacías, lo calcula OpoLab y enseña el
   número que usaría.
+- ✅ Clasificación (fase F): tu apodo y la casilla "Salir en la
+  clasificación".
 - ✅ Cambiar contraseña (⚠️ no pide la actual) y cerrar sesión.
 - ✅ Borrar la cuenta (con doble confirmación; ⚠️ sin probar en opolab.net).
 - ❌ Cambiar el nombre o el correo, descargar tus datos, avisos o
@@ -325,7 +400,8 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
   Una semana de racha (7 días de estudio), Un mes de racha (30), Siete
   mañanas (7 días seguidos entrando), Treinta mañanas (30) y Especialista
   (nivel 5).
-- ❌ Ranking o clasificación (fase F), recordatorios.
+- ✅ Clasificación semanal con apodos (fase F): ver "Clasificación".
+- ❌ Recordatorios.
 
 ## Lo que no existe todavía
 
@@ -335,8 +411,11 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
   por Dani. Lo siguiente que se hace es ver la lista de espera.
 - ✅ Aviso legal, privacidad y cookies, y páginas de error propias (hechos
   el 26 de noviembre).
-- Parte B (programación didáctica y exposición) y el Coach de exposición con
-  IA, que será la parte de pago.
+- El Coach de exposición con IA, que será la parte de pago. La Parte B
+  (programación y unidades, con sorteo y ensayos) ya existe desde la fase
+  F; lo que no hay es que el plan automático le reparta tiempo.
+- Vender temas desarrollados: hay pantalla "Próximamente" (Temarios); la
+  venta va con la fase G.
 - Datos por comunidad: fechas de convocatoria de Castilla-La Mancha (es lo
   que debe estar bien al abrir). Las bolas ya están (4, fase D).
 
@@ -352,4 +431,11 @@ meses: `components/calendar/week-view.tsx` y `months-view.tsx`; PDF:
 `components/calendar/print-sheet.tsx` y `app/(private)/calendario/imprimir`. Sorteo: `components/draw/`, la cuenta en
 `lib/exam/draw.ts`. Página próximamente y lista de espera:
 `components/landing/`, `app/waitlist/actions.ts`, `lib/email/`. Admin:
-`app/admin/`.
+`app/admin/`. Fase F: clasificación en `lib/leaderboard/` (apodos y forma
+de la tabla), `components/leaderboard/`, `app/leaderboard/actions.ts` y la
+función `get_weekly_leaderboard` del SQL del 8 de diciembre, que es quien
+calcula los puntos (si cambian los XP de `lib/study/gamification.ts` hay
+que cambiarlos también ahí; una prueba lo vigila); Parte B en
+`lib/part-b/units.ts` y `components/part-b/part-b-client.tsx`; Temarios en
+`components/store/`, `app/store/actions.ts` y `lib/contact.ts` (WhatsApp);
+menú "Más" del móvil en `components/layout/Sidebar.tsx`.

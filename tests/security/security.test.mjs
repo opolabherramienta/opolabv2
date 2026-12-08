@@ -233,7 +233,7 @@ test('all admin entry points enforce server authorization', () => {
   for (const file of [
     'app/admin/layout.tsx', 'app/admin/page.tsx', 'app/admin/usuarios/page.tsx',
     'app/admin/temas/page.tsx', 'app/admin/especialidades/page.tsx',
-    'app/admin/sugerencias/page.tsx',
+    'app/admin/sugerencias/page.tsx', 'app/admin/interes-temarios/page.tsx',
   ]) assert.match(fs.readFileSync(file, 'utf8'), /await requireAdmin\(\)/, file);
 });
 

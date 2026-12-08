@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 4 de diciembre de 2026 (fase E hecha en local: simulacro con cuenta atrás, vistas de semana y de varios meses con notas, planning en PDF, premio por entrar y medallas; SQL ejecutado y probada con la cuenta de prueba; subida a opolab.net con el commit ab0e286: fase E cerrada).
+Última actualización: 8 de diciembre de 2026 (fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL y está probada con la cuenta de prueba: falta subirla. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -45,7 +45,10 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
   cerrada (detalle en la fase D). 4) Fase E (simulacro, vistas, PDF y
   premios): hecha el 4 de diciembre en local con Opus, con su SQL
   ejecutado por Dani, probada con la cuenta de prueba y subida: fase E
-  cerrada (detalle en "Cómo quedó la fase E"). 5) Después, la fase F.
+  cerrada (detalle en "Cómo quedó la fase E"). 5) Fase F (clasificación,
+  Temarios y Parte B): hecha el 8 de diciembre en local con Fable, con su
+  SQL ejecutado por Dani y probada con la cuenta de prueba; falta subirla
+  y ver el botón de WhatsApp en opolab.net (detalle en "Cómo quedó la fase F"). 6) Después, la fase G.
   Decidido por Dani el 27 de
   noviembre: se abre con todo (fases A a G, y desde el 1 de diciembre la
   H: SEO, GEO y plan de ventas; todas las especialidades,
@@ -172,7 +175,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 repasan entera: fase G del "Plan de la tanda de Silvia")
 
 - [ ] Probar el Coach con tres o cuatro exposiciones reales de Silvia.
-- [ ] Construir el Coach de exposición.
+- [ ] Construir el Coach de exposición. (La Parte B gratuita, con
+      ensayo con reloj pero sin IA, existe desde la fase F.)
 - [ ] Decidir precio y qué más lleva el plan de pago (Dani).
 - [ ] Pagos con Stripe.
 - Detalle y criterio gratis/pago: "Siguientes pasos", punto 8.
@@ -702,20 +706,141 @@ ir entrando durante la beta)
 **Fase F. También antes de abrir** (decidido por Dani el 27 de
 noviembre; antes estaba para después; es lo más grande)
 
-- [ ] F1 [9, parte grande] Clasificación con apodos: por especialidad y
-      general. Antes, decidir con Silvia por qué se clasifica
-      (experiencia, horas o racha) y qué se ve de cada uno. Arrastra:
-      textos legales (privacidad: el apodo lo ven otros), Ajustes (elegir
-      apodo, salir de la clasificación).
-- [ ] F2 [17] Vender temas: al abrir, una pantalla "Próximamente" (con
-      botón de WhatsApp, como la página de Esquematízate que le gusta a
-      Silvia). Venderlos de verdad va con la fase G.
-- [ ] F3 [1] Parte B: programación didáctica y unidades didácticas
-      (punto 6 de "Siguientes pasos"), con el formato del examen del audio
-      de Silvia: 12 unidades, sorteo de 3 bolas, media hora. Falta saber
-      cómo quiere Silvia que la app ayude (calendario de entrega,
-      ensayos cronometrados, bombo de 12 bolas...). Arrastra: portada,
-      correo y vídeo, que solo hablan de temas.
+- [x] F1 [9, parte grande] Clasificación con apodos: por especialidad y
+      general. Hecho el 8 de diciembre, en local (con su SQL). Arrastra,
+      hecho: privacidad y Ajustes (apodo y casilla para dejar de salir).
+- [x] F2 [17] Vender temas: pantalla "Próximamente" (Temarios) con
+      "Avísame" y botón de WhatsApp. Hecho el 8 de diciembre, en local
+      ("Avísame", con su SQL; WhatsApp, cuando Dani ponga el número).
+      Venderlos de verdad va con la fase G.
+- [x] F3 [1] Parte B: programación didáctica y unidades didácticas, con
+      el formato del audio de Silvia (12 unidades, sorteo de 3 bolas,
+      media hora). Hecho el 8 de diciembre, en local (con su SQL).
+      Arrastra, sin hacer: portada, correo y vídeo, que solo hablan de
+      temas.
+
+**Cómo quedó la fase F** (8 de diciembre, Fable)
+
+- Decisiones de Dani el 8 de diciembre (Silvia no las ha visto; son las
+  que quedaban abiertas en el buzón, entradas 1, 9 y 17):
+  1. La clasificación ordena por los puntos de la semana (de lunes a
+     domingo, a cero cada lunes), con tope diario.
+  2. Sale todo el mundo desde el primer día con un apodo inventado, que
+     se cambia o se desactiva en Ajustes (no hay que apuntarse).
+  3. Temarios lleva las dos cosas: "Avísame" dentro de la app y WhatsApp.
+  4. La Parte B llega hasta unidades y ensayo; el plan automático no se
+     toca.
+- F1 Clasificación (`/clasificacion`, en el menú): tablas "Mi
+  especialidad" y "General", de esta semana y de la pasada; podio, lista
+  hasta el puesto 50 y tu fila siempre. De cada uno se ve apodo,
+  especialidad, puntos y días con estudio; nada más. El apodo inventado
+  ("Bola 4821") se crea la primera vez que la persona abre la app tras
+  ejecutar el SQL (lo hace el premio diario), o al entrar en Clasificación
+  o en Ajustes.
+  - Puntos: los XP por sesión completada (tema 20, repaso 10, práctico
+    15, simulacro 30), sin el extra por racha, con un máximo de 120 al
+    día, más 5 por cada día que se abre la app. Por eso no coinciden con
+    "XP de la semana" de Hoy; la pantalla lo explica. Decidido por Claude:
+    el tope de 120 (un día fuerte real: 3 temas, 4 repasos y un práctico
+    son 115) y que no cuente el extra por racha (para que quien empieza
+    pueda ganar la semana).
+  - Trampas: nadie puede escribirse puntos, porque los calcula la base
+    de datos (función `get_weekly_leaderboard`) a partir de las sesiones
+    y de los días de entrada, que ya no se podían inventar. Lo que sí se
+    puede es marcar sesiones sin hacerlas, hasta el tope diario. Si
+    molesta, lo siguiente sería pedir una duración mínima por sesión.
+  - Los apodos: de 3 a 20 caracteres, letras, números, espacios, punto y
+    guiones; sin repetir (tampoco cambiando mayúsculas); una lista corta
+    de palabras no se acepta. No hay forma de avisar de un apodo
+    ofensivo ni pantalla para que Dani lo cambie: si pasa, se cambia a
+    mano en Supabase (`leaderboard_profiles`).
+  - Ojo: los XP están escritos dos veces, en `lib/study/gamification.ts`
+    y en la función del SQL. Una prueba automática falla si dejan de
+    coincidir.
+- F2 Temarios (`/temarios`, en el menú): "Próximamente", con "Avísame
+  cuando estén" (apunta a la persona con su especialidad; se puede
+  quitar) y "Pregúntanos por WhatsApp" (abre el chat con "Hola, uso
+  OpoLab y me interesan los temas desarrollados de…"). El botón de
+  WhatsApp solo sale si existe la variable `NEXT_PUBLIC_WHATSAPP_NUMBER`
+  (número con prefijo, por ejemplo 34600111222): **falta que Dani diga
+  qué número y lo ponga en Vercel** (y en `.env.local` para verlo en
+  local). Dani ve el recuento por especialidad en
+  `/admin/interes-temarios`. Los textos son de Claude y prometen tres
+  cosas ("de tu especialidad", "dentro de tu plan", "empezaremos por las
+  especialidades con más gente apuntada"): que Dani y Silvia los revisen.
+- F3 Parte B (`/parte-b`, en el menú): cómo es la prueba, tu
+  programación (estado, páginas de 60, fecha de entrega, notas), tus 12
+  unidades (título, estado, ensayos), sorteo de 3 bolas con la
+  probabilidad de que salga una que tienes lista, y ensayo con cuenta
+  atrás de media hora (unidad o defensa) en morado, como el simulacro.
+  Los números (60 páginas, 12 unidades, 3 bolas, 30 minutos) se pueden
+  cambiar, porque solo sabemos los de Castilla-La Mancha.
+  - Lo que no hace: los ensayos no dan XP ni salen en el calendario (una
+    sesión "Ensayo: …" contaría como tema nuevo y descuadraría Temas y
+    las medallas); el plan automático no reparte tiempo para la parte B;
+    no se guarda el texto de la programación ni de las unidades.
+  - Sigue sin saberse (buzón, entrada 1): si la defensa y la exposición
+    son la misma media hora o dos. Por eso el ensayo deja elegir 15, 20,
+    30, 45 o 60 minutos.
+- Menú: con tres secciones más, en el móvil ya no cabían como iconos
+  arriba; ahora hay un botón "Más" que abre la lista con sus nombres. En
+  ordenador el menú tiene 12 entradas y hace scroll si la pantalla es
+  baja.
+- Privacidad (`app/privacidad/page.tsx`, fecha 8 de diciembre): nuevo
+  apartado "Qué ven otras personas", el apodo y el aviso de temarios en
+  los datos que se guardan, sus bases (interés legítimo con derecho a
+  salir; consentimiento) y una nota sobre WhatsApp. **Texto de Claude:
+  que Dani lo confirme**, como el resto de los textos legales.
+- SQL: `supabase/proposals/20261208_fase_f_clasificacion_temarios_parte_b.sql`.
+  Crea cuatro tablas (`leaderboard_profiles`, `topic_store_interest`,
+  `user_part_b`, `user_didactic_units`), cada una con sus permisos (cada
+  persona solo lee y cambia lo suyo; el interés en temarios lo lee
+  también la cuenta admin), un índice en `calendar_tasks` y la función
+  `get_weekly_leaderboard`, que es lo único que enseña datos de otros
+  (apodo, especialidad, puntos y días). Solo crea: se puede ejecutar dos
+  veces. No usa tablas temporales. Mientras no esté ejecutado, las tres
+  pantallas dicen que todavía no están disponibles, Ajustes no enseña la
+  tarjeta del apodo y nada más cambia.
+  - Riesgo conocido: la función se escribió sin ver el esquema de
+    `calendar_tasks` (no está en el repositorio). Si al ejecutarlo
+    Supabase da un error de tipos en esa función, no se crea nada (va
+    todo en una transacción): copiar el error a Claude.
+- Probado el 8 de diciembre: tipos, estilo, compilación y las 110
+  pruebas automáticas (11 nuevas: apodos, forma de la tabla, que el SQL
+  puntúa como la app y no devuelve datos personales, permisos de las
+  cuatro tablas, enlace de WhatsApp, unidades y reloj del ensayo). En las
+  pantallas de muestra (`/dev-preview/clasificacion`, con `?oculto=1` y
+  `?vacio=1`; `/dev-preview/temarios`, con `?apuntado=1` y `?whatsapp=0`;
+  `/dev-preview/parte-b?rapido=120`), en escritorio y en móvil (375 px):
+  las dos tablas y el podio, el sorteo de unidades (62 % con 3 listas de
+  12), un ensayo entero con el reloj acelerado (cuenta atrás, final,
+  "Apuntar el ensayo" y el contador de la unidad sube) y el menú "Más".
+  Las tres rutas nuevas piden entrar.
+- Dani ejecutó el SQL el 8 de diciembre (comprobado: las cuatro tablas
+  y la función existen y piden sesión) y dice haber puesto
+  `NEXT_PUBLIC_WHATSAPP_NUMBER` en Vercel. Con la cuenta de prueba, en
+  local contra la base de datos real, sin errores de consola:
+  - Clasificación: al abrir Hoy se creó el apodo ("Repaso 2639"); esta
+    semana, 5 puntos (el día de entrada) y puesto 1 de 1; la semana
+    pasada, 50 puntos; pestañas de especialidad y general.
+  - Ajustes: cambiar el apodo se guarda; al quitar "Salir en la
+    clasificación" la tabla queda vacía para los demás y la cuenta sigue
+    viendo sus puntos; se devolvió al apodo y a salir.
+  - Temarios: "Avísame" apunta, al recargar sigue apuntado, y quitarse
+    lo borra. `/admin/interes-temarios` echa a quien no es administrador.
+  - Parte B: estado y páginas de la programación, título y estado de una
+    unidad se guardan y siguen al recargar (el sorteo pasa a "1 de 12");
+    un ensayo de la unidad 1, terminado y apuntado, sube su contador.
+    Después se dejó todo vacío; queda 1 ensayo apuntado en la unidad 1 de
+    la cuenta de prueba (no hay botón para quitar ensayos).
+  **Sin probar**: el botón de WhatsApp (en local no está la variable: se
+  ve en opolab.net cuando se suba), un apodo repetido (hace falta otra
+  cuenta), `/admin/interes-temarios` con la cuenta de Dani y el pitido
+  en un móvil de verdad.
+- Arrastra (sin hacer): portada, correo de bienvenida y vídeo no cuentan
+  la clasificación, la Parte B ni los temarios (ver "Lo que hay que
+  rehacer al final"). `package.json` y `package-lock.json` siguen con
+  `recharts` y `sonner` sin usar: tampoco los usa la F.
 
 **Fase G. Pagos: revisión con Claude antes de abrir** (pedido por Dani el
 27 de noviembre)
@@ -789,6 +914,12 @@ estén quietas; ir añadiendo)
       pestañas (Mes, Semana, Varios meses) y "Descargar PDF"; hay pantalla
       Simulacro en el menú; Progreso tiene "Premio por entrar" y
       "Medallas"; Hoy tiene "Empezar simulacro" en los simulacros.
+- [ ] De la fase F, para el vídeo de presentación y la portada: hay tres
+      pantallas nuevas en el menú (Parte B, Clasificación, Temarios) y en
+      el móvil un botón "Más". La portada y el correo dicen que OpoLab es
+      para los temas: decidir si cuentan también la segunda prueba (Parte
+      B) y la clasificación. El ensayo en morado y el podio son buen
+      material para el vídeo vertical.
 - [ ] Revisar juntos la portada, el correo de bienvenida y el formulario
       de la lista de espera, para que digan lo mismo que la app.
 
@@ -834,6 +965,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Falta saber: si la defensa de la programación y la unidad didáctica
       son la misma media hora o dos; cuántas bolas salen en otras
       comunidades (lo puede elegir el opositor, punto 11).
+      Parte B hecha el 8 de diciembre de 2026 (F3), en local: programación, 12 unidades, sorteo de 3 bolas y ensayo de media hora (la duración se puede cambiar, por la duda de arriba).
 
 - [ ] **2. Temarios de todas las especialidades, agrupados** (Silvia, 27 de noviembre de 2026). Tipo: idea.
       Pasa el Excel con todos los temarios y pide que no salga una lista
@@ -955,7 +1087,8 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       enero; la vista semanal en la beta.
 
 - [ ] **9. Premios, premio por entrar cada día y clasificación** (Silvia, 27 de noviembre de 2026). Tipo: idea.
-      Premio por entrar cada día, día libre y medallas hechos el 4 de diciembre de 2026 (E5), en local. La clasificación sigue en la fase F.
+      Premio por entrar cada día, día libre y medallas hechos el 4 de diciembre de 2026 (E5), en local.
+      Clasificación hecha el 8 de diciembre de 2026 (F1), en local: por especialidad y general, por puntos de la semana, todos con apodo inventado que se cambia o se desactiva en Ajustes (decidido por Dani; Silvia no lo ha visto).
       Quiere premiar el progreso, un premio por abrir la app cada mañana
       (para que sea lo primero que abran) y una clasificación con apodos:
       solo con los de tu especialidad, con todos, o las dos. No sabe qué
@@ -1057,6 +1190,7 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       Le gusta https://editorial-esquematizate.es/temario-oposiciones-biologia-secundaria-72-temas/
       (cómo está organizada, con el botón de WhatsApp) y le ha dado la
       idea de vender temas desde OpoLab.
+      Pantalla "Próximamente" (Temarios) hecha el 8 de diciembre de 2026 (F2), en local, con "Avísame" y WhatsApp (falta el número). Vender de verdad, en la fase G.
       Cómo está hoy: no existe; OpoLab no tiene temas desarrollados, solo
       los títulos oficiales.
       Valoración de Claude: es una decisión de negocio, no de código:

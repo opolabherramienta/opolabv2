@@ -1,5 +1,6 @@
 "use server";
 
+import { ensureLeaderboardProfile } from "@/lib/leaderboard/data";
 import { summarizeCheckIns } from "@/lib/study/checkins";
 import { loadCheckInDays } from "@/lib/study/checkins-data";
 import { madridDateKey } from "@/lib/study/sessions";
@@ -31,6 +32,14 @@ export async function checkInTodayAction(): Promise<CheckInResult> {
   } = await supabase.auth.getUser();
 
   if (!user) return { ok: false };
+
+  // Everybody who opens the app gets their nickname for the ranking here
+  // (fase F). It never stops the daily reward.
+  try {
+    await ensureLeaderboardProfile(supabase, user.id);
+  } catch {
+    // The ranking can wait.
+  }
 
   const todayKey = madridDateKey();
   const before = await loadCheckInDays(supabase, user.id);

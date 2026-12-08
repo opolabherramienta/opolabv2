@@ -13,6 +13,9 @@ const privateItems: SidebarItem[] = [
   { href: "/progreso", label: "Progreso", icon: "chart" },
   { href: "/sorteo", label: "Sorteo", icon: "target" },
   { href: "/simulacro", label: "Simulacro", icon: "clock" },
+  { href: "/parte-b", label: "Parte B", icon: "board" },
+  { href: "/clasificacion", label: "Clasificación", icon: "trophy" },
+  { href: "/temarios", label: "Temarios", icon: "book" },
   { href: "/ajustes", label: "Ajustes", icon: "settings" },
 ];
 

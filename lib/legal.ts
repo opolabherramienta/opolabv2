@@ -9,4 +9,4 @@ export const legalOwner = {
 };
 
 /** Day the legal texts were last changed, shown at the top of each page. */
-export const legalUpdatedOn = "26 de noviembre de 2026";
+export const legalUpdatedOn = "8 de diciembre de 2026";
