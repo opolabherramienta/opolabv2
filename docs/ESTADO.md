@@ -68,6 +68,10 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
 - [ ] `www.opolab.net`: registro DNS en Namecheap y añadirlo en Vercel.
 - [ ] `recharts` y `sonner` en `package.json` (sin subir y sin uso,
       comprobado el 8 de diciembre): Claude recomienda quitarlos.
+- [ ] Panel de administrador: ejecutar en Supabase
+      `supabase/proposals/20261208_panel_admin.sql`, abrir `/admin` con
+      su cuenta (Claude no puede: no es su cuenta) y revisar el párrafo
+      nuevo "Contador de visitas" de la política de cookies.
 
 **2. Claude, antes de la beta** (unas 4 o 5 sesiones)
 
@@ -261,14 +265,70 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
         Mancha; 4) comprobarlo cada mes preguntando a ChatGPT, Gemini,
         Perplexity y Claude "qué planificador hay para oposiciones de
         Secundaria" y apuntando si sale.
+- [x] **Panel de control de administrador** (pedido por Dani el 8 de
+      diciembre: "un dashboard solo para mí: si hay algo caído, cómo
+      están las visitas, si alguien se ha apuntado"). Hecho ese día en
+      local. **Sin subir y con su SQL sin ejecutar.**
+      - Está en `/admin` (antes era una pantalla vacía). Solo entra la
+        cuenta con rol de administrador; a cualquier otra la manda a
+        Inicio (comprobado con la cuenta de prueba).
+      - Qué enseña, de arriba abajo: 1) **Estado**, con un punto verde,
+        ámbar o rojo por cosa: la portada, `/temario` y `/login` de
+        opolab.net (los pide de verdad y mide lo que tardan), la base de
+        datos, el servicio de cuentas de Supabase, que estén las 69
+        especialidades y los 4.755 temas, la clave de Resend y qué SQL
+        falta por ejecutar; 2) cuatro cifras: visitas hoy y en 7 días,
+        lista de espera y cuentas; 3) **Visitas**: barras de 30 días,
+        páginas más vistas y de dónde llegan; 4) **Lista de espera**:
+        altas por día, los últimos apuntados y reparto por especialidad
+        y comunidad; 5) **Cuentas y uso**: cuentas nuevas, cuántos
+        terminaron la configuración, tienen plan o estudiaron esta
+        semana, y las últimas cuentas; 6) mensajes de "Cuéntanos qué
+        falla" e interés en Pro y Temarios; 7) **Sistema**: modo
+        "próximamente", versión publicada y tamaño de la base de datos
+        frente a los 500 MB del plan gratuito.
+      - Se actualiza al abrir o recargar la página; no avisa solo. Si
+        opolab.net entera está caída, el panel tampoco carga: para eso
+        hacen falta avisos de fuera (ver abajo).
+      - **Contador de visitas propio** (adelanta la "analítica sin
+        cookies" de abajo, sin abrir la CSP ni meter a un tercero): cada
+        página avisa a `/api/visita` (`components/analytics/VisitBeacon.tsx`,
+        en el diseño raíz) y se guarda el día, la página, la web de
+        procedencia (o el `utm_source` del enlace) y un número. Sin
+        cookies, sin IP y sin quién. Cuenta páginas abiertas, no
+        personas. No cuenta `/admin`, robots ni lo que se abre en local.
+        Para saber qué llega de Instagram, poner en la bio
+        `opolab.net/?utm_source=instagram`.
+      - SQL: `supabase/proposals/20261208_panel_admin.sql` (tabla
+        `page_views`, función `record_page_view` y función
+        `admin_overview`, que solo responde a un administrador). Sin
+        él, el panel funciona con el estado, la lista de espera, los
+        mensajes y el interés, y dice que falta en Visitas y en Cuentas.
+      - Arrastra, hecho: política de cookies (apartado nuevo "Contador
+        de visitas", **texto de Claude: que Dani lo revise**) y el mapa
+        funcional. No toca portada, correo ni vídeo.
+      - Código: `components/admin/AdminPanel.tsx`, `lib/admin/overview.ts`
+        (carga y comprobaciones), `lib/admin/panel.ts` (reglas, con
+        pruebas), `app/api/visita/route.ts`. Vista con datos inventados
+        en `/dev-preview/admin` (`?sinsql=1`, `?caido=1`).
+      - Probado: 136 pruebas (11 nuevas), tipos y estilo; la vista de
+        ejemplo en escritorio y en móvil (375 px, sin desbordar), sin
+        errores de consola; `/api/visita` responde 204. **Sin probar**:
+        el panel con datos reales (hace falta la cuenta de Dani), el
+        contador guardando visitas (hace falta el SQL y estar en
+        opolab.net) y `npm run build` (había otro servidor de
+        desarrollo abierto en la carpeta).
+      - No hace, y sería lo siguiente: avisos por correo cuando algo se
+        cae, registro de errores de la app, y las pantallas de
+        Usuarios, Especialidades y Temas, que siguen vacías.
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
       aviso del día de la apertura (audiencia de Resend y enlace de
       baja). Ojo: el plan gratuito de Resend limita los envíos por día
       (100, dato de memoria: confirmarlo); si la lista pasa de ahí, un
       mes de plan de pago o enviar en varios días.
-- [ ] Avisos de errores en producción y una analítica sin cookies
-      (altas, planes creados). Hay que abrirles la CSP y cambiar la
-      política de cookies.
+- [ ] Avisos de errores en producción (y de caídas, desde fuera). La
+      analítica sin cookies ya está: es el contador propio del panel de
+      administrador (8 de diciembre), que no necesitó abrir la CSP.
 - [ ] Del planificador, lo que más se nota: aviso de "tu plan está
       desactualizado" al cambiar franjas, temas o fecha; y repartir por
       la semana los temas nuevos, que hoy caen juntos el primer día.

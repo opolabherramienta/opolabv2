@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
+import { VisitBeacon } from "@/components/analytics/VisitBeacon";
 import { siteName, siteUrl } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
@@ -33,7 +34,10 @@ export default function RootLayout({
       lang="es"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <VisitBeacon />
+      </body>
     </html>
   );
 }

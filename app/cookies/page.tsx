@@ -33,6 +33,14 @@ export default function CookiesPage() {
           propio dominio, sin llamadas a terceros.
         </li>
       </ul>
+      <h2>Contador de visitas</h2>
+      <p>
+        Contamos cuántas veces se abre cada página y desde qué web se llega
+        (por ejemplo, un buscador), para saber si OpoLab se usa. Es un
+        contador propio y sin cookies: solo guarda el día, la página y un
+        número. No guarda tu dirección IP ni nada que te identifique, y no
+        pasa por ninguna empresa de fuera.
+      </p>
       <p>
         Si algún día añadimos una herramienta que use cookies no
         imprescindibles, te pediremos permiso antes y actualizaremos esta

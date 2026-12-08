@@ -447,8 +447,13 @@ Todo sale de las sesiones marcadas como hechas en Hoy o Calendario.
 
 - ✅ "Cuéntanos qué falla": enlace al pie de cada pantalla, con su
   formulario (⚠️ sin probar en opolab.net).
-- Panel de administración: pantallas vacías. Los temarios se cargan a mano
-  por Dani. Lo siguiente que se hace es ver la lista de espera.
+- ✅ Panel de control de administrador en `/admin` (8 de diciembre; solo
+  lo ve la cuenta de Dani): si algo está caído (portada, temarios
+  públicos, entrar, base de datos, cuentas, correo, SQL sin ejecutar),
+  visitas por día, lista de espera, cuentas y uso, mensajes e interés.
+  Las visitas se cuentan con un contador propio, sin cookies. ❌ Las
+  pantallas de Especialidades, Temas y Usuarios siguen vacías: los
+  temarios se cargan a mano con SQL.
 - ✅ Aviso legal, privacidad y cookies, y páginas de error propias (hechos
   el 26 de noviembre).
 - El Coach de exposición con IA, que será la parte de pago. La Parte B
