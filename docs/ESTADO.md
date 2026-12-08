@@ -268,7 +268,15 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
 - [x] **Panel de control de administrador** (pedido por Dani el 8 de
       diciembre: "un dashboard solo para mí: si hay algo caído, cómo
       están las visitas, si alguien se ha apuntado"). Hecho ese día en
-      local. **Sin subir y con su SQL sin ejecutar.**
+      local. Subido ese día (commit `2412465`). **Su SQL sigue sin
+      ejecutar.** En opolab.net tras subir: compila (`npm run build`),
+      la portada, `/temario/biologia-y-geologia` y `/login` responden,
+      `/cookies` enseña "Contador de visitas", `/admin` sin sesión manda
+      a `/login` y `/api/visita` responde 204. Dani no sabía cuál es su
+      cuenta de administrador: se mira en Supabase con
+      `select email, role from public.profiles order by role, email;`
+      y se da el rol con `update public.profiles set role = 'admin'
+      where email = '…';`.
       - Está en `/admin` (antes era una pantalla vacía). Solo entra la
         cuenta con rol de administrador; a cualquier otra la manda a
         Inicio (comprobado con la cuenta de prueba).
@@ -316,8 +324,7 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
         errores de consola; `/api/visita` responde 204. **Sin probar**:
         el panel con datos reales (hace falta la cuenta de Dani), el
         contador guardando visitas (hace falta el SQL y estar en
-        opolab.net) y `npm run build` (había otro servidor de
-        desarrollo abierto en la carpeta).
+        opolab.net).
       - No hace, y sería lo siguiente: avisos por correo cuando algo se
         cae, registro de errores de la app, y las pantallas de
         Usuarios, Especialidades y Temas, que siguen vacías.
