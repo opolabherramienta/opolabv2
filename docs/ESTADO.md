@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (lo último: 69 páginas públicas de temario en `/temario`; antes, primera tanda de SEO y GEO, con preguntas frecuentes en la portada, datos estructurados y `llms.txt`; antes, `robots`, `sitemap` e imagen para compartir, commit 4cb60c9; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (lo último: calculadora de bolas pública en `/calculadora-de-bolas` y 69 páginas públicas de temario en `/temario`; antes, primera tanda de SEO y GEO, con preguntas frecuentes en la portada, datos estructurados y `llms.txt`; antes, `robots`, `sitemap` e imagen para compartir, commit 4cb60c9; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -151,7 +151,7 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
           pasar la portada por la "Prueba de resultados enriquecidos" de
           Google.
         - Lo que más pesa y falta (decide Dani): (las páginas de
-          temario por especialidad ya están, ver abajo) el Sorteo o calculadora de bolas en una página pública, la
+          temario y la calculadora de bolas ya están, ver abajo) la
           página de la convocatoria de Castilla-La Mancha 2027, y que el
           titular grande de la portada ("Algo se está cociendo en el
           laboratorio") no dice qué es OpoLab. GEO fuera de la web:
@@ -200,6 +200,30 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
           tarda días o semanas). **Sin probar**: las 69 una a una en
           opolab.net (se generan todas con la misma plantilla y la
           compilación las hizo todas).
+      - **Calculadora de bolas pública** (8 de diciembre; es el "algo
+        que se pruebe sin cuenta" de la lista de Opolevel):
+        `opolab.net/calculadora-de-bolas`. El mismo bombo del Sorteo de
+        dentro, sin cuenta: el visitante dice cuántos temas tiene su
+        temario (de 10 a 100) y cuántos lleva, pone las bolas con − y +
+        (empieza en 4) y gira. Debajo, cómo se hace la cuenta y ejemplos
+        con 75 temas y 3, 4 y 5 bolas, para que Google y las IA tengan
+        texto que citar. Cada página de temario enlaza a ella con sus
+        temas ya puestos (`?temas=71`). Enlazada desde la portada, el pie
+        de las páginas públicas, el sitemap y `llms.txt`.
+        - Código: `app/calculadora-de-bolas/page.tsx`,
+          `components/draw/public-draw.tsx`, `lib/exam/public-draw.ts`,
+          y `components/draw/draw-client.tsx` con el modo "public" (sin
+          enlaces a Ajustes ni a Tus temas).
+        - Probado: 126 pruebas (1 nueva), tipos, estilo y compilación;
+          en local, en escritorio y móvil (375 px, sin desbordar): con
+          `?temas=49` carga 49, el bombo gira y saca 4 bolas, sin errores
+          de consola.
+      - **Ojo, otra sesión trabaja a la vez en esta carpeta** (8 de
+        diciembre): panel de administración y contador de visitas
+        (`app/api/visita`, `components/analytics`, `components/admin`,
+        `lib/admin`, `supabase/proposals/20261208_panel_admin.sql`,
+        cambios en `app/layout.tsx` y `app/admin/page.tsx`). Esta sesión
+        no ha tocado ni subido nada de eso.
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
@@ -1193,8 +1217,8 @@ noviembre; antes estaba para después; es lo más grande)
   12,99 € al mes. Está pensado para maestros: en Secundaria es flojo, y
   ahí y en el planificador gana OpoLab. Lo que se trae, sin hacer:
   - Antes de abrir o con la apertura:
-    - [ ] Algo que se pruebe sin cuenta: el Sorteo o la calculadora de
-          bolas en una página pública (va con H1).
+    - [x] Algo que se pruebe sin cuenta: la calculadora de bolas con
+          el bombo, en `/calculadora-de-bolas` (8 de diciembre).
     - [ ] Línea de tiempo en la portada: organizar gratis desde el
           primer día, Pro para ensayar cerca del examen.
     - [ ] Decir que OpoLab complementa a la academia y al preparador,

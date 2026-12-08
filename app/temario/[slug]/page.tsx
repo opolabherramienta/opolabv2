@@ -119,10 +119,16 @@ export default async function TemarioPage({ params }: Props) {
                 : `al ${Math.round(item.target * 100)} %, ${item.topics}`,
             )
             .join("; ")}
-          . En OpoLab pones tus bolas y tus temas, y giras el bombo para verlo.
+          .
         </p>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Button href={joinHref}>{joinLabel}</Button>
+          <Link
+            className="font-bold text-violet-700 underline underline-offset-2"
+            href={`/calculadora-de-bolas?temas=${total}`}
+          >
+            Gira el bombo con otros números
+          </Link>
         </div>
       </section>
 

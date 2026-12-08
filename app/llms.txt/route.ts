@@ -29,6 +29,7 @@ export function GET() {
     "",
     `- [Portada](${siteUrl}): qué es OpoLab, cómo funciona y lista de espera`,
     `- [Temarios de oposiciones de Secundaria](${siteUrl}/temario): los temarios oficiales de las 69 especialidades, cada uno en su página (${siteUrl}/temario/biologia-y-geologia, por ejemplo), con la lista de temas y la probabilidad de que salga uno en el sorteo según cuántos se lleven`,
+    `- [Calculadora de bolas](${siteUrl}/calculadora-de-bolas): probabilidad de que en el sorteo salga al menos un tema de los que se llevan, según los temas del temario y las bolas que saca el tribunal; gratis y sin cuenta`,
     `- [Aviso legal](${siteUrl}/aviso-legal)`,
     `- [Privacidad](${siteUrl}/privacidad)`,
     `- [Cookies](${siteUrl}/cookies)`,

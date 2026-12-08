@@ -327,6 +327,12 @@ export function Teaser() {
             >
               Ver los temarios de las 69 especialidades
             </Link>
+            <Link
+              className="mt-3 ml-5 inline-flex font-bold text-violet-700 underline underline-offset-2"
+              href="/calculadora-de-bolas"
+            >
+              Calculadora de bolas
+            </Link>
           </div>
         </div>
       </section>

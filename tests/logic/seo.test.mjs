@@ -128,3 +128,22 @@ test('Temarios públicos: están en el sitemap, fuera de lo cerrado, y no chocan
   assert.match(page, /puede tener alguna errata/);
   assert.doesNotMatch(page, /\d\s*€/);
 });
+
+test('Calculadora pública: está en el sitemap, no choca con el Sorteo privado y usa la cuenta de la app', () => {
+  assert.ok(site.publicPages.includes('/calculadora-de-bolas'));
+  assert.ok(site.crawlerOffLimits.includes('/sorteo'));
+  const page = fs.readFileSync('app/calculadora-de-bolas/page.tsx', 'utf8');
+  assert.match(page, /chanceOfOwnTopic/);
+  assert.doesNotMatch(page, /href="\/(ajustes|temas|sorteo)"/);
+  const wrapper = fs.readFileSync('components/draw/public-draw.tsx', 'utf8');
+  assert.match(wrapper, /ballsSource="public"/);
+  const limits = load('lib/exam/public-draw.ts');
+  assert.equal(limits.parsePublicTopics('49'), 49);
+  assert.equal(limits.parsePublicTopics(['71', '3']), 71);
+  for (const bad of [undefined, '', 'abc', '9', '101', '49.5']) assert.equal(limits.parsePublicTopics(bad), 75, String(bad));
+  // The page runs on the server: it must not read numbers out of a client file.
+  assert.doesNotMatch(page, /import \{[^}]*[A-Z_]{4,}[^}]*\} from "@\/components\/draw\/public-draw"/);
+  // 75 temas y 4 bolas: las cifras que la página enseña son las de siempre.
+  assert.equal(Math.round(draw.chanceOfOwnTopic(75, 25, 4) * 100), 81);
+  assert.equal(draw.topicsForChance(75, 4, 0.9), 33);
+});

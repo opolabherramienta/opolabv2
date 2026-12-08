@@ -50,7 +50,10 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
   especialidades) y una página por cada una con todos sus temas y la
   probabilidad de que salga uno según cuántos lleves (con 4 bolas).
   ⚠️ 68 temarios están sin revisar; cada página pide avisar de erratas.
-- ❌ Páginas por comunidad o convocatoria y Sorteo público (fase H1).
+- ✅ Calculadora de bolas pública, sin cuenta
+  (`opolab.net/calculadora-de-bolas`): el bombo del Sorteo con los temas
+  y las bolas que diga el visitante.
+- ❌ Páginas por comunidad o convocatoria (fase H1).
 
 **Entrar y contraseña**
 - ✅ Entrar con correo y contraseña. "He olvidado mi contraseña" manda un

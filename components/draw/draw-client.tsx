@@ -30,6 +30,8 @@ const sourceNotes = {
   own: "Las que pusiste en Ajustes.",
   community: "Las que saca tu comunidad.",
   default: "Contamos 4 mientras no sepamos las de tu comunidad.",
+  // The public calculator: nobody is signed in, there is no Ajustes.
+  public: "Pon con − y + las que saca tu tribunal (en Castilla-La Mancha, 4).",
 } as const;
 
 function isMine(ball: DrawBall) {
@@ -191,7 +193,7 @@ export function DrawClient({
           </div>
         </div>
         <p className="mt-1 text-sm text-slate-500">
-          {drawn === examBalls ? (
+          {drawn === examBalls || ballsSource === "public" ? (
             sourceNotes[ballsSource]
           ) : (
             <>
@@ -303,13 +305,16 @@ export function DrawClient({
                       : `¡Sale un tema tuyo! Elegirías el ${hits[0].number}.`
                     : `¡Salen ${hits.length} temas tuyos! Podrías elegir entre ellos.`}
               </p>
-              <ul className="mx-auto mt-3 max-w-md space-y-1 text-left text-sm text-slate-600">
-                {result.map((ball) => (
-                  <li className={isMine(ball) ? "font-semibold text-slate-900" : ""} key={ball.id}>
-                    <span className="font-bold">{ballName(ball)}.</span> {ball.title}
-                  </li>
-                ))}
-              </ul>
+              {/* The public calculator has no titles to show: the balls say it all. */}
+              {ballsSource === "public" ? null : (
+                <ul className="mx-auto mt-3 max-w-md space-y-1 text-left text-sm text-slate-600">
+                  {result.map((ball) => (
+                    <li className={isMine(ball) ? "font-semibold text-slate-900" : ""} key={ball.id}>
+                      <span className="font-bold">{ballName(ball)}.</span> {ball.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </>
           ) : null}
           {tally.draws > 1 ? (
@@ -326,7 +331,12 @@ export function DrawClient({
         {/* The odds with the topics they have */}
         <Card>
           <h2 className="text-xl font-extrabold text-slate-950">Tus posibilidades</h2>
-          {mine === 0 ? (
+          {mine === 0 && ballsSource === "public" ? (
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              Con cero temas ninguna bola es tuya. Sube arriba cuántos temas llevas y aquí verás
+              qué probabilidad tienes de que salga uno.
+            </p>
+          ) : mine === 0 ? (
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Aún no has elegido temas, así que ninguna bola es tuya.{" "}
               <Link className="font-bold text-violet-700 underline" href="/temas">

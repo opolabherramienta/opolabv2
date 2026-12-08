@@ -22,7 +22,7 @@ export function faqItems(open: boolean): FaqItem[] {
     {
       question: "¿Cuántos temas hay que estudiar para que salga uno en el sorteo?",
       answer:
-        "Depende de cuántos temas tenga tu temario y de cuántas bolas saque el tribunal. Con un temario de 75 temas y 4 bolas, si llevas 20 temas tienes un 72 % de probabilidad de que salga al menos uno de los tuyos; con 30 temas, un 88 %; y a partir de 33 temas pasas del 90 %. OpoLab hace esa cuenta con tus números y te deja girar el bombo para verlo.",
+        "Depende de cuántos temas tenga tu temario y de cuántas bolas saque el tribunal. Con un temario de 75 temas y 4 bolas, si llevas 20 temas tienes un 72 % de probabilidad de que salga al menos uno de los tuyos; con 30 temas, un 88 %; y a partir de 33 temas pasas del 90 %. OpoLab hace esa cuenta con tus números y te deja girar el bombo para verlo; sin cuenta, en opolab.net/calculadora-de-bolas.",
     },
     {
       question: "¿Cómo organiza OpoLab los repasos?",
