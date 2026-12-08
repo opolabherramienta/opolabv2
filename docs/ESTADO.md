@@ -117,9 +117,12 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
         pidiendo entrar. **Sin probar**: pegar el enlace en WhatsApp (si
         ya se compartió antes, WhatsApp puede tardar en cambiar la vista
         previa).
-      - Ya se puede, **solo Dani**: darse de alta en Google Search
-        Console con opolab.net y enviar `https://opolab.net/sitemap.xml`.
-        Sin eso Google acaba llegando, pero más tarde.
+      - Google Search Console: Dani se dio de alta el 8 de diciembre y
+        pasó el archivo de verificación, que está en
+        `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
+        Google retira la verificación). Falta, **solo Dani**: pulsar
+        "Verificar" en Search Console y, en "Sitemaps", enviar
+        `https://opolab.net/sitemap.xml`.
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
       aviso del día de la apertura (audiencia de Resend y enlace de
       baja). Ojo: el plan gratuito de Resend limita los envíos por día
