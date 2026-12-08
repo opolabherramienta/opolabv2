@@ -59,7 +59,6 @@ export default async function TemariosPage({
         available={!interestResult.error}
         failed={params.error === "1"}
         interested={Boolean(interestResult.data)}
-        specialtyName={specialtyName}
         whatsappUrl={whatsappLink(
           process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
           storeWhatsappMessage(specialtyName),

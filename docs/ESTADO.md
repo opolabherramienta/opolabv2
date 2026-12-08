@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", hecho en local sin commit. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -1523,6 +1523,48 @@ para antes de enero, de lo rápido a lo largo: 12, 6, 7, 5, 10, 13, 8
       progreso y no solo sume XP.
       Hecho el 1 de diciembre de 2026 (paso A8), sin commit ni prueba con
       cuenta real.
+
+- [ ] **20. Temarios: texto más general y nombres que no se confundan** (Silvia, 8 de diciembre de 2026, contado por Dani). Tipo: idea.
+      Dos cosas sobre la pantalla Temarios ("Próximamente").
+      a) El texto dice "Hoy OpoLab te organiza el temario de Biología y
+      Geología" y pide que sea más general, porque estarán todos los
+      temarios. Cómo está hoy: la frase no es fija, pone la especialidad
+      de quien la mira (Silvia ve Biología porque es la suya; uno de
+      Historia vería Historia). Aun así, mientras solo Biología tenga
+      temario real (entrada 2), a los demás les promete organizar un
+      temario que son 5 temas de relleno. Propuesta de Claude: quitar la
+      especialidad de esa frase ("OpoLab ya te organiza tu temario. Lo
+      siguiente es dártelo ya desarrollado...") y dejar "los de tu
+      especialidad" solo en el aviso.
+      b) Cree que no se entiende el nombre: en el menú hay "Temas" (los
+      tuyos, para estudiar) y "Temarios" (donde se venderán), y se
+      parecen demasiado. Pide que lo de estudiar se llame "Tus temas",
+      para que quede claro que Temarios es donde se compra.
+      Valoración de Claude: esfuerzo pequeño (horas). Gratis (son
+      textos). Encaja antes de enero, porque es la pantalla con la que se
+      mide el interés en comprar. Arrastra: menú de ordenador y "Más" del
+      móvil, la página de privacidad ("Avísame en Temarios"), la pantalla
+      de administración "Interés en temarios", `docs/MAPA-FUNCIONAL.md` y
+      la portada o el vídeo si nombran las pantallas.
+      Decide Dani: si cambia solo "Temas" a "Tus temas", o también
+      "Temarios" a algo que suene a comprar ("Temas desarrollados",
+      "Tienda de temas").
+      Falta saber: confirmar con Silvia que lo que quiere llamar "Tus
+      temas" es la pantalla Temas de hoy y no la de Temarios; y qué
+      nombre le pondría ella a la de vender.
+      Hecho el 8 de diciembre de 2026, en local, sin commit (Dani dijo
+      "cámbialo"). a) La frase es ahora "OpoLab ya te organiza tu
+      temario. Lo siguiente es dártelo ya desarrollado...", sin
+      especialidad (la especialidad sigue yendo en el mensaje de
+      WhatsApp). b) El menú dice "Tus temas" (en la barra de abajo del
+      móvil, "Temas", porque no cabe más); el título de la pantalla y la
+      pestaña del bombo, que decían "Mis temas", dicen también "Tus
+      temas", y el aviso de Calendario "Elige en Tus temas...". "Temarios"
+      se queda con su nombre hasta que Dani decida. No se toca la nota
+      "Marcado como estudiado en Temas.": está guardada en sesiones ya
+      creadas y la app la compara tal cual. Tipos, lint y 115 pruebas
+      bien; visto en la vista previa en ordenador y móvil. Falta subirlo;
+      la portada, el vídeo y el correo no nombran "Temas" como pantalla.
 
 ### Revisado
 

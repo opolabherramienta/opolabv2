@@ -73,7 +73,7 @@ export default function TemasPreviewPage() {
     <div className="space-y-8">
       <PageHeader
         description="Vista previa con datos de ejemplo. Los cambios no se guardan."
-        title="Mis temas"
+        title="Tus temas"
       />
       <TopicsClient initialTopics={topics} userId="preview" />
     </div>

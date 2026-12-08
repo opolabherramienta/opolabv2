@@ -1498,7 +1498,7 @@ export function CalendarClient({
                   </select>
                   {topicOptions.length === 0 ? (
                     <span className="text-xs font-normal text-slate-500">
-                      Elige en Temas los que llevas y saldrán aquí.
+                      Elige en Tus temas los que llevas y saldrán aquí.
                     </span>
                   ) : null}
                 </label>

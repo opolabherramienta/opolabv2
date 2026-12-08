@@ -147,7 +147,7 @@ export default async function TemasPage() {
     <div className="space-y-8">
       <PageHeader
         description="Selecciona los temas de tu especialidad y actualiza tu progreso personal."
-        title="Mis temas"
+        title="Tus temas"
       />
 
       {loadError ? (

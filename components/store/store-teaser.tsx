@@ -5,7 +5,6 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 
 type StoreTeaserProps = {
-  specialtyName: string | null;
   /** True when the user already asked to be told. */
   interested: boolean;
   /** False while the SQL of fase F has not been run: nothing can be noted. */
@@ -42,7 +41,6 @@ export function StoreTeaser({
   available,
   failed = false,
   interested,
-  specialtyName,
   whatsappUrl,
 }: StoreTeaserProps) {
   return (
@@ -55,7 +53,7 @@ export function StoreTeaser({
           Temas desarrollados, listos para estudiar
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-white/90">
-          Hoy OpoLab te organiza el temario{specialtyName ? ` de ${specialtyName}` : ""}. Lo siguiente es
+          OpoLab ya te organiza tu temario. Lo siguiente es
           dártelo ya desarrollado, para que no tengas que escribir cada tema desde cero. Todavía no
           están: dinos que los quieres y te avisamos el día que lleguen los de tu especialidad.
         </p>

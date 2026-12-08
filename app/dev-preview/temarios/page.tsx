@@ -21,7 +21,6 @@ export default async function DevPreviewTemariosPage({
       <StoreTeaser
         available
         interested={params.apuntado === "1"}
-        specialtyName={specialtyName}
         whatsappUrl={
           params.whatsapp === "0" ? null : whatsappLink("34600000000", storeWhatsappMessage(specialtyName))
         }

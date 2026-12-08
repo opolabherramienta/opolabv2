@@ -5,7 +5,7 @@ import { Sidebar, type SidebarItem } from "@/components/layout/Sidebar";
 const items: SidebarItem[] = [
   { href: "/dev-preview/inicio", label: "Inicio", icon: "home" },
   { href: "/dev-preview/hoy", label: "Hoy", icon: "check" },
-  { href: "/dev-preview/temas", label: "Temas", icon: "balls" },
+  { href: "/dev-preview/temas", label: "Tus temas", icon: "balls", shortLabel: "Temas" },
   { href: "/dev-preview/practicos", label: "Prácticos", icon: "flask" },
   { href: "/dev-preview/calendario", label: "Calendario", icon: "calendar", shortLabel: "Agenda" },
   { href: "/dev-preview/progreso", label: "Progreso", icon: "chart" },

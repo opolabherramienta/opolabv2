@@ -7,7 +7,7 @@ import { DailyCheckIn } from "@/components/rewards/DailyCheckIn";
 const privateItems: SidebarItem[] = [
   { href: "/dashboard", label: "Inicio", icon: "home" },
   { href: "/hoy", label: "Hoy", icon: "check" },
-  { href: "/temas", label: "Temas", icon: "balls" },
+  { href: "/temas", label: "Tus temas", icon: "balls", shortLabel: "Temas" },
   { href: "/practicos", label: "Prácticos", icon: "flask" },
   { href: "/calendario", label: "Calendario", icon: "calendar", shortLabel: "Agenda" },
   { href: "/progreso", label: "Progreso", icon: "chart" },

@@ -668,7 +668,7 @@ export function TopicsClient({ initialTopics, userId }: TopicsClientProps) {
             >
               {[
                 { value: true, label: "Elegir temas" },
-                { value: false, label: "Mis temas" },
+                { value: false, label: "Tus temas" },
               ].map((option) => (
                 <button
                   aria-pressed={isPicking === option.value}

@@ -82,10 +82,10 @@ Cosas a saber:
 
 ## El menú
 
-- Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Sorteo,
+- Ordenador: Inicio, Hoy, Tus temas, Prácticos, Calendario, Progreso, Sorteo,
   Simulacro, Parte B, Clasificación, Temarios, OpoLab Pro (desde la fase
   G, también en el "Más" del móvil), Ajustes y Cerrar sesión.
-- Móvil: abajo Inicio, Hoy, Temas, Prácticos y Agenda (el calendario);
+- Móvil: abajo Inicio, Hoy, Temas (es "Tus temas", acortado), Prácticos y Agenda;
   arriba, el botón "Más" abre un menú con Progreso, Sorteo, Simulacro,
   Parte B, Clasificación, Temarios y Ajustes (desde la fase F, 8 de
   diciembre: antes eran iconos sueltos y ya no cabían). Cerrar sesión solo
@@ -176,14 +176,14 @@ Lo que toca hoy, lo atrasado y un vistazo a mañana.
   (ver Simulacro).
 - ❌ Crear, editar o borrar sesiones (eso en Calendario), ver el tema.
 
-## Temas
+## Tus temas (antes "Temas")
 
 Elegir qué temas llevas y apuntar cómo los tienes.
 - ✅ El bombo con todas las bolas (75 en Biología y Geología). Colores: gris
   sin elegir, blanco elegido, amarillo en marcha, azul estudiado, verde
   dominado.
 - ✅ El bombo tiene dos modos: "Elegir temas" (todas las bolas; tocar una
-  la elige o la quita) y "Mis temas" (solo las tuyas; tocar abre el tema).
+  la elige o la quita) y "Tus temas" (solo las tuyas; tocar abre el tema).
 - ✅ Filtros: los míos (el de entrada si ya has elegido), en marcha,
   estudiados, dominados, no los llevo y todos.
 - ✅ En cada tema: "Lo llevo", "Resumen hecho", "Estudiado", contadores de
