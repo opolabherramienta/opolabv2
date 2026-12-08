@@ -22,7 +22,7 @@ test('la bienvenida dice lo mismo en HTML y en texto', () => {
   for (const phrase of [
     'Ya estás en la lista de OpoLab',
     'El planificador será gratis',
-    'Coach de pago',
+    'OpoLab Pro, de pago, con un Coach',
     'responde a este mensaje',
     'Responsable: ALHAJA PRODUCCIONES SC',
   ]) {

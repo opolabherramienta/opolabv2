@@ -45,6 +45,11 @@ export default function PrivacidadPage() {
           que quieres que te escribamos y la especialidad que tenías entonces.
         </li>
         <li>
+          <strong>Aviso de OpoLab Pro:</strong> si pulsas «Avísame» en OpoLab
+          Pro, que quieres que te escribamos, la especialidad que tenías
+          entonces y, si lo eliges, el precio que te parece razonable.
+        </li>
+        <li>
           <strong>Mensajes que nos envías</strong> desde «Cuéntanos qué falla»:
           el texto y la pantalla desde la que escribes.
         </li>
@@ -89,8 +94,9 @@ export default function PrivacidadPage() {
           «Salir en la clasificación» en Ajustes.
         </li>
         <li>
-          <strong>Avisarte cuando haya temarios</strong> si pulsaste «Avísame»:
-          con tu consentimiento, que retiras en la misma pantalla.
+          <strong>Avisarte cuando haya temarios o llegue OpoLab Pro</strong> si
+          pulsaste «Avísame»: con tu consentimiento, que retiras en la misma
+          pantalla.
         </li>
         <li>
           <strong>Mantener el servicio seguro y arreglar fallos:</strong> por

@@ -16,6 +16,7 @@ const privateItems: SidebarItem[] = [
   { href: "/parte-b", label: "Parte B", icon: "board" },
   { href: "/clasificacion", label: "Clasificación", icon: "trophy" },
   { href: "/temarios", label: "Temarios", icon: "book" },
+  { href: "/pro", label: "OpoLab Pro", icon: "star" },
   { href: "/ajustes", label: "Ajustes", icon: "settings" },
 ];
 

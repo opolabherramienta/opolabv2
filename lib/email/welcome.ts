@@ -50,7 +50,7 @@ const facts = [
 
 const price = {
   title: "¿Y cuánto costará?",
-  body: "El planificador será gratis. Más adelante llegará un Coach de pago para ensayar la exposición del tema; todavía no tiene precio, y te lo contaremos antes de que salga.",
+  body: "El planificador será gratis. Más adelante llegará OpoLab Pro, de pago, con un Coach para ensayar la exposición. Todavía no tiene precio; lo contaremos antes de que salga, y lo gratis seguirá siéndolo.",
 };
 
 const cta = "Ver OpoLab en un minuto";

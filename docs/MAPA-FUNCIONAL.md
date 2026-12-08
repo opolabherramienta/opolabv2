@@ -83,7 +83,8 @@ Cosas a saber:
 ## El menú
 
 - Ordenador: Inicio, Hoy, Temas, Prácticos, Calendario, Progreso, Sorteo,
-  Simulacro, Parte B, Clasificación, Temarios, Ajustes y Cerrar sesión.
+  Simulacro, Parte B, Clasificación, Temarios, OpoLab Pro (desde la fase
+  G, también en el "Más" del móvil), Ajustes y Cerrar sesión.
 - Móvil: abajo Inicio, Hoy, Temas, Prácticos y Agenda (el calendario);
   arriba, el botón "Más" abre un menú con Progreso, Sorteo, Simulacro,
   Parte B, Clasificación, Temarios y Ajustes (desde la fase F, 8 de
@@ -299,7 +300,24 @@ Quién ha sumado más esta semana (hecho el 8 de diciembre, fase F).
   `NEXT_PUBLIC_WHATSAPP_NUMBER` en Vercel); sin número, no hay botón.
 - ✅ Dani ve en `/admin/interes-temarios` cuántos se han apuntado por
   especialidad.
-- ❌ No hay temas, precios ni compra: eso va con la fase G (pagos).
+- ❌ No hay temas, precios ni compra: se venderán sueltos, después de
+  abrir, cuando haya un temario completo (decidido en la fase G).
+
+## OpoLab Pro
+
+"Próximamente": la parte de pago (hecho el 8 de diciembre, fase G). OpoLab
+abre gratis; no se cobra nada hasta que exista el Coach.
+- ✅ Cuenta que todo lo de hoy es gratis y lo seguirá siendo, y que Pro
+  llegará con un Coach para ensayar la exposición. Sin precio.
+- ✅ "Avísame cuando llegue": te apunta con tu especialidad; se puede
+  quitar. Antes, opcional, "¿Cuánto te parecería razonable?" (menos de
+  10 €, de 10 a 15, de 15 a 25 o más de 25 al mes). ⚠️ Necesita su SQL;
+  sin él dice que muy pronto te podrás apuntar.
+- ✅ Dani ve en `/admin/interes-pro` cuántos se han apuntado, qué precio
+  les parece razonable y de qué especialidades son.
+- ✅ La portada (antes y después de abrir) y el correo de bienvenida
+  dicen lo mismo: "¿Y cuánto cuesta?".
+- ❌ No hay Coach, precios ni cobros (Stripe): después de abrir.
 
 ## Prácticos
 

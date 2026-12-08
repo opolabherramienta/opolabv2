@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -16,6 +16,100 @@ el 23 de noviembre). Al abrir, lo que tiene que estar bien es esa comunidad:
 número de bolas del sorteo, fechas de su convocatoria y textos. El resto de
 comunidades puede esperar (el opositor elige cuántas bolas salen). Las
 especialidades no: se abre con las 69 (decidido el 27 de noviembre).
+
+## Lo que queda para abrir (repaso del 8 de diciembre)
+
+Pedido por Dani el 8 de diciembre al empezar la fase G: repasar todo lo
+pendiente para abrir cuanto antes. Esta lista manda sobre el mapa de
+abajo, que se conserva por el detalle. Fases A a F: cerradas y publicadas.
+
+**0. Fase G: decidido por Dani el 8 de diciembre: se abre gratis y sin
+cobros.** Stripe y el Coach van después de abrir (propuesta completa en
+"Fase G"). Siguen sin decidir los precios (propuesta: 9,99 € al mes o
+pase de 59 €; a Dani le parece poco, ver "Cómo quedó la fase G"). G2
+hecho el 8 de diciembre en local: el modelo contado en la portada y el
+correo y la pantalla "OpoLab Pro, próximamente" con "Avísame", con su
+SQL ejecutado y probada con la cuenta de prueba. **Falta subirlo (sin
+commit) y el estudio de mercado del precio que pidió Dani.** Después, la fase H (Dani, 8 de diciembre:
+se hará más adelante, no ahora); de ella, antes de abrir
+solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
+
+**1. Solo Dani (nada de esto necesita a Claude)**
+
+- [ ] Supabase: pasar a plan Pro (unos 25 $ al mes) antes de abrir. En
+      el gratuito el proyecto se pausa tras una semana sin uso y no hay
+      copias diarias.
+- [ ] Vercel: pasar a Pro (unos 20 $ al mes). El plan Hobby es solo para
+      uso personal no comercial.
+- [ ] Decidir si el registro confirma el correo. Recomendación de
+      Claude: sí, enviando con Resend (ya configurado), para frenar
+      cuentas falsas y que la clasificación no se llene de ellas.
+- [ ] Confirmar que están ejecutados `20261126_feedback.sql` y
+      `20261126_borrar_cuenta.sql` (el 26 de noviembre dijo que estaban
+      bien; no consta que se ejecutaran).
+- [ ] Crear la cuenta de Silvia (cómo, en el bloque 2 del mapa) y que
+      haga B4: poner sus franjas, recalcular y decir si los repasos se
+      parecen a como estudia.
+- [ ] Revisar textos escritos por Claude: portada y correo, privacidad
+      (apartado "Qué ven otras personas"), Temarios (tres promesas) y el
+      grupo "Asignaturas de ESO y Bachillerato".
+- [ ] Castilla-La Mancha: fechas de su convocatoria y textos (con
+      Silvia). Las bolas ya están.
+- [ ] Mandar un WhatsApp de prueba desde Temarios y ver a qué teléfono
+      llega; abrir `/admin/interes-temarios` con su cuenta.
+- [ ] Borrar de `waitlist` las tres filas de prueba y decidir si se
+      manda la bienvenida a quien se apuntó antes del 24 de noviembre.
+- [ ] `www.opolab.net`: registro DNS en Namecheap y añadirlo en Vercel.
+- [ ] `recharts` y `sonner` en `package.json` (sin subir y sin uso,
+      comprobado el 8 de diciembre): Claude recomienda quitarlos.
+
+**2. Claude, antes de la beta** (unas 4 o 5 sesiones)
+
+- [ ] Camino de una cuenta nueva de principio a fin, en móvil y
+      escritorio: registro (con el modo "próximamente" quitado en
+      local), configuración inicial, primeros pasos, plan, recuperar la
+      contraseña en opolab.net y borrar la cuenta. Es lo que nunca se ha
+      probado entero y lo primero que verá quien llegue.
+- [ ] La portada de después de abrir, el correo de bienvenida y el
+      formulario, para que cuenten lo que hay hoy (Sorteo, simulacro con
+      reloj, Parte B, clasificación, premios, PDF) y lo que se decida en
+      la fase G sobre el precio.
+- [ ] `robots`, `sitemap` e imagen para compartir (no existen,
+      comprobado el 8 de diciembre). Es el principio de H1, que conviene
+      adelantar porque Google tarda semanas.
+- [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
+      aviso del día de la apertura (audiencia de Resend y enlace de
+      baja). Ojo: el plan gratuito de Resend limita los envíos por día
+      (100, dato de memoria: confirmarlo); si la lista pasa de ahí, un
+      mes de plan de pago o enviar en varios días.
+- [ ] Avisos de errores en producción y una analítica sin cookies
+      (altas, planes creados). Hay que abrirles la CSP y cambiar la
+      política de cookies.
+- [ ] Del planificador, lo que más se nota: aviso de "tu plan está
+      desactualizado" al cambiar franjas, temas o fecha; y repartir por
+      la semana los temas nuevos, que hoy caen juntos el primer día.
+- [ ] Limpieza que queda: `README.md`, copiar los SQL ejecutados a
+      `supabase/migrations/`.
+
+**3. Beta** (una o dos semanas)
+
+- [ ] Silvia y de 5 a 10 opositores, con cuentas creadas a mano o con el
+      registro abierto solo para ellos. Arreglar lo que salga.
+
+**4. Lo último, con las pantallas quietas**
+
+- [ ] Vídeo de presentación con capturas nuevas y vídeo vertical.
+- [ ] El día de abrir: quitar `NEXT_PUBLIC_SITE_MODE=teaser`, fusionar
+      `opolab-v2` en `main` y mandar el aviso a la lista.
+
+**Puede ir después de abrir:** el Coach y Stripe (si Dani acepta la
+propuesta de la fase G), vender temarios, H2 a H4, días bloqueados,
+exportar a Google Calendar, PWA y el resto de "Debilidades detectadas".
+
+Cómo lo ve Claude: sin cobros el día 1, lo que separa de abrir son las
+decisiones de Dani, unas 4 o 5 sesiones de Claude y la beta. Con cobros
+el día 1 hay que sumar el Coach (probarlo con Silvia y construirlo),
+Stripe y las condiciones de contratación: varias semanas más.
 
 ## Mapa de lo pendiente (24 de noviembre)
 
@@ -123,8 +217,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 - [ ] Aviso del día del lanzamiento: sin empezar. Hará falta pasar la lista
       a una audiencia de Resend y enlace de baja.
 - [ ] `www.opolab.net` no existe (registro DNS y añadirlo en Vercel).
-- [ ] Título de la pestaña en la portada: sale el genérico, no "Abrimos en
-      enero de 2027".
+- [x] Título de la pestaña en la portada: "OpoLab · Abrimos en enero de
+      2027" (hecho el 26 de noviembre).
 - [ ] Dani revisa los textos "enero de 2027" y "desde Castilla-La Mancha".
 - [ ] Dani borra la fila de prueba `prueba-claude@example.com` de `waitlist`.
 - [ ] Ver en pantalla el mensaje del sexto intento del formulario.
@@ -166,7 +260,8 @@ está en las secciones de más abajo. Al retomar, empezar por "Lo siguiente".
 **4. Beta y lanzamiento** (sin empezar)
 
 - [ ] Beta cerrada con Silvia y 5 a 10 opositores de Biología.
-- [ ] Botón "Cuéntanos qué falla" dentro de la app.
+- [x] Botón "Cuéntanos qué falla" dentro de la app (26 de noviembre;
+      falta confirmar que su SQL está ejecutado).
 - [ ] Aviso a la lista de espera el día de la apertura.
 - [x] Decidir qué especialidades se enseñan al abrir (Dani, 27 de
       noviembre): todas, las 69 del Excel de Silvia.
@@ -853,15 +948,133 @@ noviembre; antes estaba para después; es lo más grande)
 **Fase G. Pagos: revisión con Claude antes de abrir** (pedido por Dani el
 27 de noviembre)
 
-- [ ] G1 Cuando se vaya a abrir, Claude revisa con Dani toda la parte de
+- [x] G1 (8 de diciembre: Dani decide abrir gratis y sin cobros; precios
+      sin decidir.) Cuando se vaya a abrir, Claude revisa con Dani toda la parte de
       pago y propone cómo la plantearía: qué es gratis y qué de pago
       (punto de partida: "Siguientes pasos", punto 8), precios, mensual o
       por convocatoria, prueba gratis, venta de temas, el Coach, y cómo se
       cobra (Stripe), con lo que cuesta cada cosa (IA, Supabase, Stripe).
       Decide Dani.
-- [ ] G2 Lo que salga de G1: pagos, textos legales (condiciones de
-      contratación, devoluciones) y lo que arrastre en la portada y el
-      correo.
+- [x] G2 Lo que salga de G1. Hecho el 8 de diciembre, en local: pantalla
+      "OpoLab Pro, próximamente" con "Avísame" y el modelo contado en la
+      portada y el correo (detalle en "Cómo quedó la fase G"). Pagos y
+      condiciones de contratación: después de abrir, con el Coach.
+
+**Cómo quedó la fase G** (8 de diciembre, Fable)
+
+- Decidido por Dani el 8 de diciembre: se abre gratis y sin cobros. Los
+  precios siguen sin decidir; a Dani 9,99 € al mes le parece poco.
+  Opinión de Claude: probablemente lo es. Un preparador o una academia
+  cuestan de 80 a 150 € al mes y el Coach hace una parte de eso; tras IVA
+  y comisión, de 9,99 € quedan unos 7,80 €. Rango más razonable para
+  empezar: de 14,99 a 19,99 € al mes y un pase hasta el examen de 79 a
+  99 €. Es más fácil bajar un precio o hacer una oferta que subirlo. No
+  hay que decidirlo ahora: la pantalla nueva pregunta el precio.
+- Pantalla OpoLab Pro (`/pro`, en el menú con una estrella): cuenta que
+  lo de hoy es gratis y lo seguirá siendo y que Pro llegará con el Coach,
+  sin precio. "Avísame cuando llegue" apunta a la persona con su
+  especialidad y, si quiere, con el precio al mes que le parece razonable
+  (menos de 10 €, de 10 a 15, de 15 a 25, más de 25). Se puede quitar.
+  Dani ve el recuento en `/admin/interes-pro`.
+- Portada y correo: bloque "¿Y cuánto cuesta?" en la portada de antes de
+  abrir y en la de después (`components/landing/pricing-note.tsx`), con
+  las mismas palabras que el correo de bienvenida: el planificador es
+  gratis, OpoLab Pro llegará de pago con el Coach, todavía no tiene
+  precio y lo gratis seguirá siéndolo. **Esa última frase es una promesa:
+  que Dani la confirme.**
+- Privacidad: el aviso de Pro, en los datos que se guardan y en su base
+  (consentimiento). La fecha del texto sigue siendo 8 de diciembre.
+- Precios, dicho por Dani el 8 de diciembre: le parecen bien los de
+  Claude como punto de partida (de 14,99 a 19,99 € al mes; pase hasta el
+  examen de 79 a 99 €) y quiere **varios niveles de precio, como
+  Netflix**. Idea de Claude, sin decidir: como mucho dos niveles de pago
+  más el pase, separados por uso y no por funciones sueltas (por ejemplo,
+  Pro con unas pocas exposiciones al mes y Pro+ con muchas más, la
+  corrección del tema escrito y la defensa de la programación).
+- [ ] **Estudio de mercado extenso del precio** (pedido por Dani el 8 de
+  diciembre): qué cobran y cómo las academias, preparadores, apps de
+  oposiciones y herramientas con IA parecidas; niveles; mensual, anual o
+  por convocatoria; qué va en cada nivel; y qué dice el recuento de
+  `/admin/interes-pro`. Sale de él la tabla de precios definitiva.
+  Conviene hacerlo antes de rehacer la portada y el vídeo, porque decide
+  qué se promete como gratis; no frena la apertura, porque no se cobra
+  hasta que exista el Coach.
+- SQL: `supabase/proposals/20261208_fase_g_interes_pro.sql`, ejecutado
+  por Dani el 8 de diciembre. Crea la tabla `pro_interest` con sus
+  permisos (cada persona solo lo suyo; la cuenta admin lee todo). Con la
+  cuenta de prueba, en local contra la base de datos real y sin errores
+  de consola: "Avísame" con "De 15 a 25 €" apunta, al recargar sigue
+  apuntado, quitarse lo borra, y `/admin/interes-pro` echa a quien no es
+  administrador. La cuenta queda sin apuntar.
+- Probado el 8 de diciembre: tipos, estilo, compilación y las 115 pruebas automáticas
+  (5 nuevas: opciones de precio iguales en la app y en el SQL, permisos
+  de la tabla, la ruta pide entrar, y que portada, correo y pantalla
+  dicen lo mismo y sin cifras). Visto en `/dev-preview/pro` (con
+  `?apuntado=1` y `?sinsql=1`), en escritorio y en móvil (375 px, sin
+  desbordar), y el bloque del precio en `/proximamente`, sin errores de
+  consola. **Sin probar:** `/admin/interes-pro` con la cuenta de Dani, la
+  portada de después de abrir (en local sale la de antes) y el correo
+  enviado de verdad.
+- Con commit el 8 de diciembre ("Fase G: ..."), **sin subir** a GitHub:
+  al subirlo sale a opolab.net. El estudio de mercado lo hace Dani en
+  otro chat.
+- Arrastra (sin hacer): el vídeo no habla de precio; nada más.
+
+**Propuesta de Claude para G1** (8 de diciembre, Fable; pendiente de que
+Dani decida)
+
+- De dónde se parte: hoy no hay nada que cobrar. El Coach no está
+  construido ni probado con exposiciones de Silvia, y los temarios
+  desarrollados no están escritos. Todo lo que existe es, por el criterio
+  de Dani del 24 de noviembre, la parte gratuita. En el código no hay
+  nada de pagos ni de planes.
+- Recomendación: **abrir gratis y sin cobros**, con el modelo decidido y
+  contado en la portada ("gratis; OpoLab Pro llegará con el Coach"), y
+  montar Stripe cuando el Coach funcione. Cobrar el día 1 obligaría a
+  esperar al Coach o a poner detrás de un pago cosas que hoy son gratis,
+  y eso frena justo lo que sirve para captar.
+- Qué es gratis, para siempre: todo lo que organiza (temas, plan, Hoy,
+  calendario, PDF, Sorteo, simulacro con reloj, Parte B, clasificación,
+  premios).
+- Qué es de pago, "OpoLab Pro": lo que corrige y cuesta dinero cada vez
+  que se usa. Primero el Coach de exposición (tema, unidad didáctica y
+  defensa de la programación, sobre el ensayo de la Parte B); después,
+  corrección del tema escrito y preguntas de repaso.
+- Precio (propuesta de partida, sin estudio de mercado): mensual a
+  9,99 € y un "pase hasta el examen" de un solo pago a 59 €, porque el
+  opositor piensa en convocatorias, no en meses. Para la lista de espera,
+  precio de lanzamiento del pase a 39 €. IVA incluido.
+- Prueba gratis: una o dos exposiciones con el Coach sin tarjeta, mejor
+  que "7 días gratis", porque lo que cuesta es cada uso.
+- Tope de uso: unas 20 exposiciones al mes por persona. Cada exposición
+  de media hora (transcribir el audio y corregirla) costará de 0,20 a
+  0,40 €: es una estimación, se mide al probar el Coach con Silvia.
+- Temarios: venta suelta por especialidad, pago único, fuera de la
+  suscripción. Solo cuando haya uno completo y con los derechos claros
+  (¿los escribe Silvia?). Mientras, "Avísame" mide qué especialidades
+  lo piden.
+- Cómo se cobra: Stripe Checkout (la tarjeta se escribe en la página de
+  Stripe, no en OpoLab), su portal para darse de baja y un aviso de
+  Stripe a la app que activa el plan. Comisión: en torno al 1,5 % +
+  0,25 € con tarjetas europeas corrientes (dato de terceros, confirmar
+  en stripe.com/es/pricing). De 9,99 € quedan unos 7,80 € tras IVA y
+  comisión, antes del coste de la IA.
+- Costes fijos al abrir: Supabase Pro (unos 25 $ al mes) y Vercel Pro
+  (unos 20 $; Hobby no permite uso comercial). Con Resend, de 45 a
+  65 $ al mes. Lo cubren 7 u 8 suscriptores mensuales.
+- Legal al cobrar, con quien lleve las cuentas: condiciones de
+  contratación, desistimiento de 14 días (se renuncia al empezar a usar
+  el servicio, con casilla), IVA del 21 % y facturas. Verifactu: para
+  sociedades la fecha publicada es el 1 de enero de 2027 (Real
+  Decreto-ley 15/2025); una fuente habla de otro aplazamiento a 2028.
+  Confirmarlo con el gestor.
+- Qué trabajo es cada camino:
+  - Abrir gratis: contar el modelo en la portada y el correo, y una
+    pantalla "OpoLab Pro, próximamente" con "Avísame" (como Temarios).
+    Media sesión. Stripe y el Coach, después de abrir.
+  - Cobrar el día 1: Coach (pruebas con Silvia, cuenta de IA, de 2 a 4
+    sesiones), Stripe (cuenta de Dani con los datos de la sociedad, 2
+    sesiones) y textos legales. Varias semanas más.
 
 **Fase H. Darse a conocer y vender** (pedido por Dani el 1 de diciembre de
 2026; va de la mano de G, y lo de H1 y H2 conviene empezarlo antes de

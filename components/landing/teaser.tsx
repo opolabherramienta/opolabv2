@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/LegalPage";
 import { WaitlistForm } from "@/components/landing/waitlist-form";
+import { PricingNote } from "@/components/landing/pricing-note";
 import { Ball, type BallState } from "@/components/ui/Ball";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -323,8 +324,12 @@ export function Teaser() {
         </div>
       </section>
 
+      <div className="pt-16 sm:pt-20">
+        <PricingNote tense="future" />
+      </div>
+
       {/* Closing call */}
-      <section className="px-5 py-16 sm:py-20">
+      <section className="px-5 pb-16 sm:pb-20">
         <div className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] bg-boli px-6 py-14 text-center text-white shadow-[0_8px_0_var(--color-boli-edge)] sm:py-20">
           <span aria-hidden className="absolute -top-16 -left-10 h-52 w-52 rounded-full bg-white/10" />
           <span aria-hidden className="absolute -right-12 -bottom-20 h-64 w-64 rounded-full bg-aprobado/40" />

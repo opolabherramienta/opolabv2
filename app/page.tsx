@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/LegalPage";
+import { PricingNote } from "@/components/landing/pricing-note";
 import { Ball, ballStateLabels, type BallState } from "@/components/ui/Ball";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -349,6 +350,8 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      <PricingNote tense="present" />
 
       {/* Closing call */}
       <section className="px-5 pb-20">

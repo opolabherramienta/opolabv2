@@ -14,6 +14,7 @@ const items: SidebarItem[] = [
   { href: "/dev-preview/parte-b", label: "Parte B", icon: "board" },
   { href: "/dev-preview/clasificacion", label: "Clasificación", icon: "trophy" },
   { href: "/dev-preview/temarios", label: "Temarios", icon: "book" },
+  { href: "/dev-preview/pro", label: "OpoLab Pro", icon: "star" },
 ];
 
 export default function DevPreviewLayout({
