@@ -33,8 +33,10 @@ SQL ejecutado, probada con la cuenta de prueba y subida (commit
 `014983c`): fase G cerrada. El estudio de mercado del precio está hecho
 (`docs/ESTUDIO-PRECIOS.md`, 8 de diciembre) y Dani aprobó la tabla ese
 día: Pro 14,99 €, Pro+ 29,99 € y pase hasta el examen 119 € (89 € de
-lanzamiento). **Falta decidir cuándo se publican** y lo que se trae de
-Opolevel (`docs/COMPETENCIA-OPOLEVEL.md`). Después, la fase H (Dani, 8 de diciembre:
+lanzamiento). **Decidido por Dani el 8 de diciembre: los precios se
+publican cuando haya Coach**, no antes; hasta entonces la portada, el
+correo y `/pro` siguen diciendo "todavía no tiene precio". Queda lo que
+se trae de Opolevel (`docs/COMPETENCIA-OPOLEVEL.md`). Después, la fase H (Dani, 8 de diciembre:
 se hará más adelante, no ahora); de ella, antes de abrir
 solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
 
@@ -1075,9 +1077,10 @@ noviembre; antes estaba para después; es lo más grande)
     gestor).
   - Arrastra (sin hacer): portada, correo de bienvenida y `/pro` siguen
     diciendo "todavía no tiene precio" y sin cifras, y una prueba
-    automática comprueba que no las haya. Falta que Dani diga si los
-    precios se publican ya o cuando exista el Coach; al publicarlos
-    cambian los tres, la prueba y el vídeo. La pregunta del precio en
+    automática comprueba que no las haya. Decidido por Dani el 8 de diciembre: se
+    publican cuando exista el Coach (motivo, de Claude: enseñar 14,99 €
+    sin nada que probar solo invita a compararlo con los 12,99 € de
+    Opolevel). Al publicarlos cambian los tres, la prueba y el vídeo. La pregunta del precio en
     "Avísame" puede seguir: sirve para contrastar.
 - **Opolevel, competidor directo** (dicho por Dani el 8 de diciembre;
   análisis de Claude ese día en `docs/COMPETENCIA-OPOLEVEL.md`, leyendo
