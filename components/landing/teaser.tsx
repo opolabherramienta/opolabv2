@@ -3,6 +3,7 @@ import { LegalLinks } from "@/components/legal/LegalPage";
 import { WaitlistForm } from "@/components/landing/waitlist-form";
 import { Faq } from "@/components/landing/faq";
 import { PricingNote } from "@/components/landing/pricing-note";
+import { Timeline } from "@/components/landing/timeline";
 import { Ball, type BallState } from "@/components/ui/Ball";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -338,6 +339,7 @@ export function Teaser() {
       </section>
 
       <div className="pt-16 sm:pt-20">
+        <Timeline open={false} />
         <PricingNote tense="future" />
       </div>
 

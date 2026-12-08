@@ -218,6 +218,19 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
           en local, en escritorio y móvil (375 px, sin desbordar): con
           `?temas=49` carga 49, el bombo gira y saca 4 bolas, sin errores
           de consola.
+        - En opolab.net tras subir (commit `b8ebf37`): la calculadora
+          responde, con `?temas=49` carga 49, las páginas de temario
+          enlazan a ella con sus temas, el sitemap lista 75 direcciones y
+          `/sorteo` sigue pidiendo entrar. Pedida su indexación en
+          Search Console.
+      - **Línea de tiempo en la portada** (8 de diciembre; otros dos
+        puntos de la lista de Opolevel): bloque "Contigo desde el primer
+        día hasta el examen" en la portada de antes y de después de
+        abrir (`components/landing/timeline.tsx`), con tres pasos
+        (organiza gratis, comprueba que llegas, ensaya con OpoLab Pro
+        cerca del examen) y la frase "OpoLab no sustituye a tu academia
+        ni a tu preparador". Sin precios. Textos de Claude: que Dani los
+        revise. Visto en local, sin errores de consola.
       - **Ojo, otra sesión trabaja a la vez en esta carpeta** (8 de
         diciembre): panel de administración y contador de visitas
         (`app/api/visita`, `components/analytics`, `components/admin`,
@@ -1219,10 +1232,11 @@ noviembre; antes estaba para después; es lo más grande)
   - Antes de abrir o con la apertura:
     - [x] Algo que se pruebe sin cuenta: la calculadora de bolas con
           el bombo, en `/calculadora-de-bolas` (8 de diciembre).
-    - [ ] Línea de tiempo en la portada: organizar gratis desde el
-          primer día, Pro para ensayar cerca del examen.
-    - [ ] Decir que OpoLab complementa a la academia y al preparador,
-          no los sustituye (portada y H3).
+    - [x] Línea de tiempo en la portada: organizar gratis desde el
+          primer día, Pro para ensayar cerca del examen (8 de diciembre).
+    - [x] Decir que OpoLab complementa a la academia y al preparador,
+          no los sustituye: en la línea de tiempo y en las preguntas
+          frecuentes de la portada (8 de diciembre). Queda para H3.
     - [ ] Página de la convocatoria de Castilla-La Mancha 2027 con las
           plazas por especialidad, con fecha de revisión (va con H1).
   - Con el Coach:
