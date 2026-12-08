@@ -44,8 +44,8 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 - ✅ "Preguntas frecuentes" al final de la portada (ocho preguntas; se
   abren al tocarlas) y las mismas en el formato que lee Google.
 - ✅ `opolab.net/llms.txt`: resumen para ChatGPT, Gemini y compañía.
-- ⚠️ Google Search Console: archivo de verificación subido; falta que
-  Dani verifique y envíe el sitemap.
+- ✅ Google Search Console: opolab.net verificado y sitemap enviado (8 de
+  diciembre). ❌ Bing Webmaster Tools (Dani).
 - ❌ Páginas públicas por especialidad o comunidad (fase H1).
 
 **Entrar y contraseña**

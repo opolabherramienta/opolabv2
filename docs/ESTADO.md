@@ -163,11 +163,27 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
-        Google retira la verificación). Falta pulsar "Verificar" en Search Console y, en
-        "Sitemaps", enviar `https://opolab.net/sitemap.xml`: Claude lo
-        hace en el navegador de la app en cuanto Dani termine de iniciar
-        sesión en Google (el 8 de diciembre se quedó en la pantalla de
-        Google que ofrece crear una llave de acceso, que decide Dani).
+        Google retira la verificación). Hecho por Claude el 8 de diciembre en el navegador de la app,
+        con la sesión de Google de Dani: propiedad `https://opolab.net/`
+        verificada ("Archivo HTML"), `sitemap.xml` enviado (recién
+        enviado sale "No se ha podido obtener"; es lo habitual hasta que
+        Google lo lee: mirarlo en unos días en Search Console >
+        Sitemaps) y pedida la indexación de la portada, que ya estaba en
+        Google, para que recoja el título y las preguntas nuevas.
+      - GEO, aclarado por Dani el 8 de diciembre: lo que quiere es que
+        las IA recomienden OpoLab, sabiendo que es difícil. Lo de dentro
+        de la web está hecho (preguntas citables, datos estructurados,
+        `llms.txt`, y `robots` deja pasar a sus rastreadores). Lo que
+        falta y más cuenta: 1) **Bing Webmaster Tools** (solo Dani: en
+        bing.com/webmasters, "Importar desde Google Search Console";
+        ChatGPT y Copilot buscan con Bing); 2) que otros sitios hablen
+        de OpoLab (foros y grupos de opositores, Reddit, blogs,
+        academias, la ficha de Instagram con la misma frase que la web);
+        3) páginas con datos que las IA citen: temarios por
+        especialidad, calculadora de bolas y convocatoria de Castilla-La
+        Mancha; 4) comprobarlo cada mes preguntando a ChatGPT, Gemini,
+        Perplexity y Claude "qué planificador hay para oposiciones de
+        Secundaria" y apuntando si sale.
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
       aviso del día de la apertura (audiencia de Resend y enlace de
       baja). Ojo: el plan gratuito de Resend limita los envíos por día
