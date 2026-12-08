@@ -93,3 +93,38 @@ test('SEO: los datos para buscadores llevan las mismas preguntas que la página 
   assert.ok(fs.existsSync('public/logo-opolab.png'));
   assert.ok(fs.existsSync('app/llms.txt/route.ts'));
 });
+
+// Public syllabus pages: /temario and /temario/<especialidad>.
+const catalog = load('lib/specialties/catalog.ts');
+const syllabusData = JSON.parse(fs.readFileSync('lib/specialties/temarios-data.json', 'utf8'));
+
+test('Temarios públicos: los 69 con todos sus temas, los mismos que cuenta el catálogo', () => {
+  const slugs = Object.keys(catalog.SPECIALTY_CATALOG);
+  assert.equal(slugs.length, 69);
+  assert.deepEqual(Object.keys(syllabusData).sort(), [...slugs].sort());
+  let total = 0;
+  for (const slug of slugs) {
+    const topics = syllabusData[slug].topics;
+    assert.equal(topics.length, catalog.SPECIALTY_CATALOG[slug].topics, slug);
+    assert.ok(topics.every((title) => typeof title === 'string' && title.trim().length > 3), slug);
+    total += topics.length;
+  }
+  assert.equal(total, 4755);
+});
+
+test('Temarios públicos: Biología es la versión revisada, no la del Excel con erratas', () => {
+  const text = syllabusData['biologia-y-geologia'].topics.join(' ');
+  assert.doesNotMatch(text, /Gemorfolog|platelmitos|los sistema morfoclim/);
+  assert.match(text, /Geomorfolog/);
+});
+
+test('Temarios públicos: están en el sitemap, fuera de lo cerrado, y no chocan con la pantalla privada Temarios', () => {
+  assert.ok(site.publicPages.includes('/temario'));
+  assert.ok(!site.crawlerOffLimits.includes('/temario'));
+  assert.ok(site.crawlerOffLimits.includes('/temarios'));
+  assert.match(fs.readFileSync('app/sitemap.ts', 'utf8'), /\/temario\/\$\{slug\}/);
+  const page = fs.readFileSync('app/temario/[slug]/page.tsx', 'utf8');
+  assert.match(page, /generateStaticParams/);
+  assert.match(page, /puede tener alguna errata/);
+  assert.doesNotMatch(page, /\d\s*€/);
+});

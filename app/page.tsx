@@ -382,6 +382,9 @@ export default function Home() {
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-slate-200 bg-white px-5 py-6 text-sm font-medium text-slate-500">
         <Logo height={30} />
         <p>Hecho por y para opositores.</p>
+        <Link className="underline underline-offset-2 hover:text-violet-700" href="/temario">
+          Temarios
+        </Link>
         <LegalLinks />
         <Link className="font-bold text-violet-700" href="/login">
           Iniciar sesión

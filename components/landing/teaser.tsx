@@ -321,6 +321,12 @@ export function Teaser() {
               propias de cada comunidad. Empezamos por Castilla-La Mancha. ¿Te
               examinas en otra? Apúntate y dínoslo.
             </p>
+            <Link
+              className="mt-3 inline-flex font-bold text-violet-700 underline underline-offset-2"
+              href="/temario"
+            >
+              Ver los temarios de las 69 especialidades
+            </Link>
           </div>
         </div>
       </section>
@@ -354,6 +360,9 @@ export function Teaser() {
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-slate-200 bg-white px-5 py-6 text-sm font-medium text-slate-500">
         <Logo height={30} />
         <p>Hecho por y para opositores.</p>
+        <Link className="underline underline-offset-2 hover:text-violet-700" href="/temario">
+          Temarios
+        </Link>
         <LegalLinks />
         <Link className="font-bold text-violet-700" href="/login">
           Ya tengo acceso

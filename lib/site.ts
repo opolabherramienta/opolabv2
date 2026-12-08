@@ -7,8 +7,11 @@ export const siteUrl = "https://opolab.net";
 
 export const siteName = "OpoLab";
 
+/** Where the public pages ask people to write (errata, questions). */
+export const contactEmail = "opolabherramienta@gmail.com";
+
 /** Pages anyone can read without an account: the ones worth listing. */
-export const publicPages = ["/", "/aviso-legal", "/privacidad", "/cookies"];
+export const publicPages = ["/", "/temario", "/aviso-legal", "/privacidad", "/cookies"];
 
 /**
  * Paths crawlers have no business in: everything behind the login (the

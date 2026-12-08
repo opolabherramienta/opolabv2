@@ -227,7 +227,28 @@ def main(xlsx: str) -> None:
 
     write_sql(specialties)
     write_ts(specialties)
+    write_public(specialties)
     print(f"{len(specialties)} especialidades, {sum(len(s['topics']) for s in specialties)} temas")
+
+
+def write_public(specialties) -> None:
+    """Los enunciados para las páginas públicas /temario/<especialidad>.
+
+    Biología y Geología no sale del Excel (trae erratas): sale del SQL del
+    23 de noviembre, que es la versión revisada que está en la app.
+    """
+    data = {}
+    for s in specialties:
+        topics = [title for _, title in s["topics"]]
+        if s["slug"] in KEEP_TOPICS:
+            sql = (SQL_DIR / "20261123_biologia_geologia_temario.sql").read_text(encoding="utf-8")
+            rows = re.findall(r"^\s*\((\d+), '((?:[^']|'')*)'\)", sql, flags=re.M)
+            assert [int(n) for n, _ in rows] == list(range(1, 76)), "Biología: numeración rota"
+            topics = [title.replace("''", "'") for _, title in rows]
+        data[s["slug"]] = {"norm": s["norm"], "topics": topics}
+    assert sum(len(d["topics"]) for d in data.values()) == 4755
+    path = ROOT / "lib" / "specialties" / "temarios-data.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def write_sql(specialties) -> None:

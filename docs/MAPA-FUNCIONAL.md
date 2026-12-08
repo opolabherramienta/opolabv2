@@ -46,7 +46,11 @@ tiene cuenta (Dani, Silvia, la beta) entra por "Ya tengo acceso".
 - ✅ `opolab.net/llms.txt`: resumen para ChatGPT, Gemini y compañía.
 - ✅ Google Search Console: opolab.net verificado y sitemap enviado (8 de
   diciembre). ❌ Bing Webmaster Tools (Dani).
-- ❌ Páginas públicas por especialidad o comunidad (fase H1).
+- ✅ Temarios públicos, sin cuenta: `opolab.net/temario` (las 69
+  especialidades) y una página por cada una con todos sus temas y la
+  probabilidad de que salga uno según cuántos lleves (con 4 bolas).
+  ⚠️ 68 temarios están sin revisar; cada página pide avisar de erratas.
+- ❌ Páginas por comunidad o convocatoria y Sorteo público (fase H1).
 
 **Entrar y contraseña**
 - ✅ Entrar con correo y contraseña. "He olvidado mi contraseña" manda un
@@ -471,4 +475,6 @@ que cambiarlos también ahí; una prueba lo vigila); Parte B en
 menú "Más" del móvil en `components/layout/Sidebar.tsx`. Buscadores: `lib/site.ts`
 (dirección, páginas públicas y rutas cerradas), `app/robots.ts`,
 `app/sitemap.ts`, `app/opengraph-image.tsx`, `lib/faq.ts`,
-`lib/structured-data.ts`, `components/landing/faq.tsx` y `app/llms.txt/route.ts`.
+`lib/structured-data.ts`, `components/landing/faq.tsx` y `app/llms.txt/route.ts`. Temarios
+públicos: `app/temario/`, `components/temario/PublicFrame.tsx`,
+`lib/specialties/public.ts` y `lib/specialties/temarios-data.json`.

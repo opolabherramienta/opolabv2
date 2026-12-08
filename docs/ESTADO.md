@@ -1,7 +1,7 @@
 # OpoLab Planner: estado y siguientes pasos
 
 Documento de relevo. Una sesión nueva debe leer esto antes de tocar nada.
-Última actualización: 8 de diciembre de 2026 (lo último: primera tanda de SEO y GEO, con preguntas frecuentes en la portada, datos estructurados y `llms.txt`; antes, `robots`, `sitemap` e imagen para compartir, commit 4cb60c9; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
+Última actualización: 8 de diciembre de 2026 (lo último: 69 páginas públicas de temario en `/temario`; antes, primera tanda de SEO y GEO, con preguntas frecuentes en la portada, datos estructurados y `llms.txt`; antes, `robots`, `sitemap` e imagen para compartir, commit 4cb60c9; detalle en "Lo que queda para abrir", bloque 2. Antes, el mismo día: buzón de Silvia: entrada 20, texto de Temarios más general y "Temas" pasa a "Tus temas", subido el 8 de diciembre con el commit ae70d2c y comprobado en opolab.net. Antes, el mismo día, fase G empezada: propuesta de pago de Claude escrita en "Fase G", pendiente de que Dani decida, y repaso de todo lo que queda para abrir en "Lo que queda para abrir". Antes, el mismo día: fase F hecha en local: clasificación semanal con apodos, pantalla Temarios "próximamente" con "Avísame" y WhatsApp, y Parte B con programación, unidades, sorteo y ensayo con reloj. Dani ejecutó su SQL, está probada con la cuenta de prueba y subida el 8 de diciembre con el commit a31fa80 y comprobada en opolab.net, con el botón de WhatsApp. La fase E quedó cerrada el 4 de diciembre con el commit ab0e286).
 
 ## Qué es
 
@@ -150,16 +150,46 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
           diciendo "abre el registro en enero de 2027". **Sin probar**:
           pasar la portada por la "Prueba de resultados enriquecidos" de
           Google.
-        - Lo que más pesa y falta (decide Dani): una página pública por
-          especialidad con su temario oficial (69 páginas para búsquedas
-          como "temario oposiciones Biología Secundaria"; ojo, 68
-          temarios vienen de academias y nadie ha revisado sus erratas),
-          el Sorteo o calculadora de bolas en una página pública, la
+        - Lo que más pesa y falta (decide Dani): (las páginas de
+          temario por especialidad ya están, ver abajo) el Sorteo o calculadora de bolas en una página pública, la
           página de la convocatoria de Castilla-La Mancha 2027, y que el
           titular grande de la portada ("Algo se está cociendo en el
           laboratorio") no dice qué es OpoLab. GEO fuera de la web:
           menciones en foros, Reddit y blogs de opositores (H2), que no
           se hacen desde el código.
+      - **Páginas públicas de temario** (decidido por Dani el 8 de
+        diciembre: las 69 de golpe, con nota para avisar de erratas).
+        Hecho y subido ese día:
+        - `opolab.net/temario`: índice con las 69 especialidades por los
+          mismos grupos que la app. `opolab.net/temario/<especialidad>`
+          (por ejemplo `/temario/biologia-y-geologia`): título "Temario
+          de oposiciones de…", la norma que lo fija, la probabilidad de
+          que salga un tema llevando 10, 15, 20, 25, 30 o 40 (con 4
+          bolas, "como en Castilla-La Mancha"), cuántos hacen falta para
+          el 50, 75 y 90 %, la lista completa de temas y un botón a la
+          lista de espera (a "Crear cuenta gratis" cuando se abra). Sin
+          cuenta, y Google puede leerlas: están en el sitemap (74
+          direcciones) y en `llms.txt`.
+        - Ojo con el nombre: `/temario` (público) no es `/temarios`
+          (la pantalla de dentro, "próximamente").
+        - Los enunciados salen de `lib/specialties/temarios-data.json`,
+          que escribe `scripts/generar-temarios.py` desde el Excel;
+          Biología, de su SQL revisado del 23 de noviembre. No leen la
+          base de datos: **si se corrige un tema en Supabase, hay que
+          corregirlo también en el Excel (o en ese archivo) y volver a
+          generar**, o la página pública y la app dirán cosas distintas.
+        - Erratas: cada página dice "puede tener alguna errata… dínoslo",
+          con un enlace que abre un correo a opolabherramienta@gmail.com.
+          Los 68 temarios que no son Biología siguen sin revisar.
+        - Enlazadas desde la portada (bloque "Las 69 especialidades" y
+          pie). Textos de Claude: que Dani y Silvia los revisen. Las
+          bolas de otras comunidades no se saben: la página cuenta
+          siempre con 4.
+        - Probado: 125 pruebas (3 nuevas: los 69 con todos sus temas,
+          Biología sin las erratas del Excel, sitemap), tipos, estilo y
+          compilación (102 páginas); visto en local en escritorio y en
+          móvil (375 px, sin desbordar con el nombre más largo), sin
+          errores de consola; una dirección inventada da 404.
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
