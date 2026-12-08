@@ -142,6 +142,14 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
         - `opolab.net/llms.txt` (`app/llms.txt/route.ts`): resumen en
           texto para ChatGPT, Gemini, Perplexity y Claude, con las mismas
           preguntas. Cambia solo al quitar el modo "próximamente".
+        - Probado: 122 pruebas (3 nuevas), tipos, estilo y compilación;
+          las preguntas vistas en local en escritorio y en móvil (375
+          px), sin errores de consola. En opolab.net tras subir (commit
+          `9786cb2`): título nuevo, las ocho preguntas, los datos
+          estructurados (cuatro bloques, oferta "PreOrder") y `llms.txt`
+          diciendo "abre el registro en enero de 2027". **Sin probar**:
+          pasar la portada por la "Prueba de resultados enriquecidos" de
+          Google.
         - Lo que más pesa y falta (decide Dani): una página pública por
           especialidad con su temario oficial (69 páginas para búsquedas
           como "temario oposiciones Biología Secundaria"; ojo, 68
@@ -155,9 +163,11 @@ solo H1 (SEO) y lo básico de H2; H3 y H4 pueden ir con la beta o después.
       - Google Search Console: Dani se dio de alta el 8 de diciembre y
         pasó el archivo de verificación, que está en
         `public/googlef28db241101dcc1d.html` (no borrarlo: si desaparece,
-        Google retira la verificación). Falta, **solo Dani**: pulsar
-        "Verificar" en Search Console y, en "Sitemaps", enviar
-        `https://opolab.net/sitemap.xml`.
+        Google retira la verificación). Falta pulsar "Verificar" en Search Console y, en
+        "Sitemaps", enviar `https://opolab.net/sitemap.xml`: Claude lo
+        hace en el navegador de la app en cuanto Dani termine de iniciar
+        sesión en Google (el 8 de diciembre se quedó en la pantalla de
+        Google que ofrece crear una llave de acceso, que decide Dani).
 - [ ] `/admin/lista-espera` (total, reparto, altas por día, CSV) y el
       aviso del día de la apertura (audiencia de Resend y enlace de
       baja). Ojo: el plan gratuito de Resend limita los envíos por día
